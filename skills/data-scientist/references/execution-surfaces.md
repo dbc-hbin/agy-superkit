@@ -1,9 +1,10 @@
 # Execution surfaces on AGY
 
-Choose the cheapest installed engine that can answer exactly. Use native `run_command` for a
-project-local Python or Node script, following the actual command/output/completion schema.
-Batch related queries in one process. AGY Dynamic Workflows orchestrates child agents; it is
-not an unrestricted Python data kernel or a generic named-tool Eval bridge.
+Choose the cheapest installed engine that can answer exactly. Run a project-local
+Python or Node script through native `run_command`, routed by
+[code mode](../../code-mode/SKILL.md) when the workflow exposes that tool.
+Follow its actual command/output/completion schema and batch related queries in
+one process. Workflow tool orchestration does not create a persistent data kernel.
 
 ## Python
 

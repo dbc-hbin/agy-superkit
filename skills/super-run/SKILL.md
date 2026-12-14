@@ -25,8 +25,8 @@ resume paused work, and an old transcript does not authorize replay.
 ## Execute and verify
 
 - Preserve the plan's dependencies, write scopes and user-specified ordering.
-  Use native tools or [code mode](../code-mode/SKILL.md) when independent work
-  benefits; keep tightly coupled changes under one owner.
+  Use [code mode](../code-mode/SKILL.md) for supported operations and batch only
+  independent work; keep tightly coupled changes under one owner.
 - Delegate Moonshot engineering through the [OMP lane skill](../moonshot/SKILL.md).
   Do not replace that lane with an AGY workflow worker.
 - Keep each implementation slice and its meaningful proof together. Record

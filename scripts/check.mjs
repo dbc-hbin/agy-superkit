@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 const errors = [];
+const linkedMarkdown = new Set();
 const skills = `
   super superstack super-plan super-run super-research super-graph
   assess-change-impact audit-agent-guidance check-and-diagram-formal-models
@@ -88,18 +89,18 @@ function checkLink(file, line, raw) {
   const path = fileUrl ? fileURLToPath(raw) : resolve(dirname(join(root, file)), target);
   if (!inside(path)) return fail(file, `local link escapes the package: ${raw}`, line);
   if (!existsSync(path)) return fail(file, `local link does not exist: ${raw}`, line);
-  if (!inside(realpathSync(path))) fail(file, `local link resolves outside the package: ${raw}`, line);
+  if (!inside(realpathSync(path))) return fail(file, `local link resolves outside the package: ${raw}`, line);
+  if (statSync(path).isFile() && /\.md$/i.test(path)) linkedMarkdown.add(relative(root, path));
 }
 
-function checkMarkdown(file, links) {
+function checkMarkdown(file, active = true) {
   const text = readFileSync(join(root, file), 'utf8');
   for (const [line, value] of visibleLines(text)) {
-    for (const match of value.matchAll(/\b(?:skill|help|local|agent):\/\/[^\s\x60"'<>()[\]{}]*/gi)) {
+    if (active) for (const match of value.matchAll(/\b(?:skill|help|local|agent):\/\/[^\s\x60"'<>()[\]{}]*/gi)) {
       if (file !== 'skills/moonshot/references/omp-lane.md' || match[0] !== 'skill://moonshot') {
         fail(file, `unsupported active URI ${match[0]}`, line);
       }
     }
-    if (!links) continue;
     const prose = value.replace(/(`+).*?\1/g, '');
     for (const match of prose.matchAll(/!?\[[^\]\n]*\]\(/g)) {
       checkLink(file, line, destination(prose.slice(match.index + match[0].length)));
@@ -145,13 +146,15 @@ try {
     const file = `skills/${name}/SKILL.md`;
     if (!existsSync(join(root, file))) { fail(file, 'missing native entry'); continue; }
     if (!statSync(join(root, file)).isFile() || !inside(realpathSync(join(root, file)))) { fail(file, 'entry must be a file inside the package'); continue; }
-    const text = checkMarkdown(file, true);
+    const text = checkMarkdown(file);
     const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text)?.[1] || '';
     const declaredName = /^name:\s*(['"]?)([a-z0-9-]+)\1\s*(?:#.*)?$/m.exec(frontmatter)?.[2];
     if (declaredName !== name) fail(file, `frontmatter name must be ${name}`);
     if (!/^disable-model-invocation:\s*true\s*(?:#.*)?$/m.test(frontmatter)) fail(file, 'explicit-only invocation must be preserved');
   }
-  for (const file of ['rules/AGENTS.md', 'skills/super/references/agy-contract.md', 'skills/moonshot/references/omp-lane.md']) checkMarkdown(file, false);
+  for (const file of ['rules/AGENTS.md', 'skills/super/references/agy-contract.md', 'skills/moonshot/references/omp-lane.md', 'README.md', 'README.ko.md']) checkMarkdown(file);
+  // Follow referenced Markdown too; historical notices are not active tool instructions.
+  for (const file of linkedMarkdown) checkMarkdown(file, false);
 } catch (error) {
   errors.push(error.message);
 }
@@ -161,5 +164,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else {
   console.log('Package check passed: native AGY validation; 56 skills; 24 principles; 1 rule; no agents, hooks, MCP servers or sidecars.');
-  console.log('Active entry names, explicit invocation and package-local links are valid. Root AGENTS.md is contributor guidance only.');
+  console.log(`Active entry names, explicit invocation and local links through ${linkedMarkdown.size} referenced Markdown files are valid. Root AGENTS.md is contributor guidance only.`);
 }

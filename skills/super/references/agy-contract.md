@@ -82,7 +82,8 @@ another session, or create an OMP process to obtain additional authority.
 
 ## Code execution
 
-Use ../../code-mode/SKILL.md. Native Python Dynamic Workflows support agent
-orchestration; universal named-tool Eval parity is not established. Direct
-native tools and MCP remain direct operations. SDK workflows.call_tool is a
-different, restricted interface and is not injected into CLI scripts.
+Follow [code mode](../../code-mode/SKILL.md) for native tool execution and agent
+orchestration. Tool names in procedures identify the underlying operation;
+invoke it through `run_workflow` and `call_tool` when the current host lists it.
+Use the rule's direct-call exceptions for setup, interaction or unavailable
+tools. The CLI bridge is native; it needs no Python SDK import or custom Eval.

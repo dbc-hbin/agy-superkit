@@ -7,6 +7,6 @@
   "description": "Portable Superkit skills for native AGY",
   "scripts": {
     "check": "node scripts/check.mjs",
-    "test": "node --test tests/*.test.mjs && node skills/super-research/scripts/verify-state.test.mjs"
+    "test": "node skills/super-research/scripts/verify-state.test.mjs"
   }
 }

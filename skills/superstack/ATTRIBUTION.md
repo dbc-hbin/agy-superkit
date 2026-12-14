@@ -1,4 +1,4 @@
-> Upstream attribution retained below. Host-specific behavior describes the OMP source; active AGY behavior is defined by this package's skills and native AGY contract.
+> Upstream attribution retained below. Host-specific behavior describes the OMP source; active AGY behavior is defined by this package's skills and [native AGY contract](../super/references/agy-contract.md).
 
 # Superstack attribution
 
@@ -43,7 +43,7 @@ The upstream `poteto-mode`, `poteto-help` and `setup-pstack` are represented by 
 - **Tools and delegation.** Use advertised OMP tools and native task or Eval agent controls, configured roles/models/effort, result waiting and depth limits. Cursor model slugs, `poteto-agent`, worker bootstraps and cloud-agent requirements are not copied. If a required independent phase cannot run, report that gap.
 - **Scope.** The user's current request and established authorization govern edits, evaluation runs, persistence and external actions. Reading a source or selecting a playbook grants no extra authority. Do not repeat an approval already given; do not infer an unattended run, automatic PR, merge or message from an ordinary task.
 - **Evidence and replies.** Preserve baseline identity, comparable inputs, actual consumer proof and missing-run accounting. A supported diagram, unit check or self-report is not automatically a formal proof, independent review or live result. Reuse valid evidence. Poteto requires naming principles that shaped a decision and were read in full. Superkit also names applied skills at the user's request, tied to this turn's concrete choices and evidence. The Superstack entry policy owns this reporting rule.
-- **Host state.** OMP owns modes, goals, approvals, workers and settings. Superstack supplies procedures and does not reproduce a scheduler or install tools. See the [OMP contract](../super/references/omp-contract.md) for unresolved lifecycle questions.
+- **Host state.** OMP owns modes, goals, approvals, workers and settings. Superstack supplies procedures and does not reproduce a scheduler or install tools. See the [source OMP contract](https://github.com/dbc-hbin/omp-superkit/blob/4d45a1a3323546301fd552462b01ca7379f3366c/skills/super/references/omp-contract.md) for the original lifecycle contract.
 
 ## Intentional compatibility removals
 
@@ -53,7 +53,7 @@ The former `superstack/references/{perf-issue,hillclimb,compare,pr-verification}
 
 ## Moonshot
 
-The standalone [Moonshot skill](../moonshot/SKILL.md) adapts [Henry2012/Moonshot Engineering at `d45569b`](https://github.com/Henry2012/moonshot-engineering-skill/blob/d45569b31fc9b25c3630260e016fefc62fe5d748/skills/moonshot-engineering/SKILL.md). Its [MIT license](../moonshot/LICENSE.md) accompanies it. The native [`moonshot-task` worker](../../agents/moonshot-task.md) adapts the four explicitly requested engineering modes to bounded delegated work. This replaces the earlier adaptation of [Likely7/Moonshot-skill at `a5f6d56`](https://github.com/Likely7/Moonshot-skill/blob/a5f6d5612632a0c44af8dd2509ff695431b5a67d/skills/moonshot/SKILL.md).
+The standalone [Moonshot skill](../moonshot/SKILL.md) adapts [Henry2012/Moonshot Engineering at `d45569b`](https://github.com/Henry2012/moonshot-engineering-skill/blob/d45569b31fc9b25c3630260e016fefc62fe5d748/skills/moonshot-engineering/SKILL.md). Its [MIT license](../moonshot/LICENSE.md) accompanies it. The source [`moonshot-task` worker](https://github.com/dbc-hbin/omp-superkit/blob/4d45a1a3323546301fd552462b01ca7379f3366c/agents/moonshot-task.md) adapts the four explicitly requested engineering modes to bounded delegated work; it is not included in the AGY plugin. This replaces the earlier adaptation of [Likely7/Moonshot-skill at `a5f6d56`](https://github.com/Likely7/Moonshot-skill/blob/a5f6d5612632a0c44af8dd2509ff695431b5a67d/skills/moonshot/SKILL.md).
 
 ## Root cause and fix integrity
 

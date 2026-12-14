@@ -15,5 +15,8 @@ source links and notices; those links do not install or activate upstream code.
 
 The Moonshot procedure is adapted as an OMP lane delegation contract. This
 package supplies no Moonshot agent, no model override and no standalone AGY
-Moonshot execution path. Native code-mode support is additive and uses AGY's
-workflow interpreter and advertised tools rather than an embedded evaluator.
+Moonshot execution path. Native code mode is an always-on rule over AGY's
+run_workflow/call_tool bridge, with a small explicit guide. It ships no runner
+or evaluator. Portable decision-hook policies live in the native rule; OMP
+branch admission, continuation controls and release notifications are not
+reimplemented. See the README compatibility table for those host differences.

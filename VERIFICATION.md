@@ -2,86 +2,105 @@
 
 ## Scope and source
 
-- New repository: /Users/hanbinnoh/Documents/agy-superkit.
-- Plugin implementation commit: 7277416c82e78adabb7e54a55854373e6ebb2893.
-- Companion Superagent commit: 34533c9efaa98b6f1cced886fdce00b2ae3d0446,
-  on debloat/moonshot-20261213.
-- Source: omp-superkit v0.7.1 at
-  4d45a1a3323546301fd552462b01ca7379f3366c. The source checkout was left clean.
+Reviewed and updated the AGY plugin in
+`/Users/hanbinnoh/Documents/agy-superkit`, starting from
+`e5c4352`. Compared the entire skill inventory and portable runtime policies
+against omp-superkit v0.7.1 at
+`4d45a1a3323546301fd552462b01ca7379f3366c`. The OMP checkout remained clean.
 
-The package adapts all 55 source skill entries, adds native code-mode, retains
-24 principle references, and ships one native rule. Model profiles and the
-Moonshot task agent are excluded. Moonshot coordinates managed OMP lanes only.
+This report covers the revision containing this file. The earlier companion
+Superagent integration evidence remains in the starting revision's report;
+the companion was not changed or retested in this pass.
 
-## Environment
+## Inventory
 
-| Component | Observed version |
+| Item | Result |
 | --- | --- |
-| Native AGY CLI | 1.5.30 |
-| Node.js | 24.16.0 |
-| Python | 3.15.2 |
-| Bun | 1.4.4 |
-| Stock OMP used by the companion gate | 19.6.1 |
+| Upstream skill entries | All 55 retained |
+| Native skill entries | 56, including the small code-mode guide |
+| Decision principle references | All 24 retained |
+| Upstream files under skills/ | 549 |
+| Current files under skills/ | 557 |
+| Omitted upstream skill asset | Only super/references/omp-contract.md, replaced by agy-contract.md |
+| Plugin components | 56 skills, 1 rule, 0 agents, 0 hooks, 0 MCP servers, 0 sidecars |
+
+The nine added skill assets are the code-mode guide, the AGY contract, the OMP
+lane contract, two Frontend split references and four Visual QA split
+references. No original skill directory or required supporting asset was lost.
+
+## Native code-mode evidence
+
+Observed tools: AGY CLI **1.5.30**, Node.js **24.16.0** and Python **3.15.2**.
+
+The installed `/Users/hanbinnoh/.local/bin/agy` embeds
+`assets/shared/skills/run-workflow/SKILL.md`. Its tool-calling section documents
+`call_tool(name, **args)`, an awaited string result, `ToolError`, and explicit
+logging of results. The native tool description supplies the eligible tools;
+the bridge is conditional on the current session's capability.
+
+The same instructions establish exactly one of `Script`/`ScriptPath`,
+`Description`, `Args`, optional `Cwd`, and `WaitMsBeforeAsync` up to 10000,
+along with `parallel(items, fn)`, `pipeline` and native agents. They also
+document ephemeral branch/share workspaces. Static review checked the guide's
+single-call and batch examples against these native signatures.
+
+[Plugin rules](https://antigravity.google/docs/build-plugins/) and
+[rule activation](https://antigravity.google/docs/rules/) establish automatic
+loading of rules/AGENTS.md. [Current workflow documentation](https://antigravity.google/docs/dynamic-workflows/)
+describes AGY-managed Python and native approval behavior. The package leaves
+interpreter startup and approvals to AGY instead of copying stale restrictions
+from the embedded skill.
+
+These observations confirm native implementation support and instruction
+compatibility, not an executed provider workflow or universal session availability.
+
+## Corrections made
+
+- Native code mode is the default for every eligible operation, including one
+  tool call. Direct exceptions cover setup/control, required interaction and
+  unavailable bridge tools; denial/cancellation cannot trigger a fallback.
+- Removed the 51-line review wrapper and its 99-line fake-global test. The
+  code-mode guide is 62 lines, down from 111. No replacement runtime was added.
+- Restored conditional pre-edit, recurrence and consumer-risk routes, explicit
+  user ordering, semantic Moonshot selection and selected Superstack continuity.
+- Preserved managed OMP Moonshot ownership and current model inheritance.
+- Required patches/evidence to survive native ephemeral workspace cleanup before
+  a worker finishes; a temporary path alone is insufficient.
+- Fixed two attribution links to intentionally excluded OMP files and stale
+  code-mode references. The link checker now follows referenced Markdown.
+- Updated the English README and added the matching Korean README, including
+  explicit host differences and the distinction between policy and enforcement.
 
 ## Executed checks
 
-| Command or boundary | Result |
+| Check | Observed result |
 | --- | --- |
-| node scripts/check.mjs | Passed real native AGY plugin validation, inventory, explicit-entry and package-local link checks |
-| Native components | 56 skills, 1 rule, 0 agents, 0 hooks, 0 MCP servers, 0 sidecars |
-| npm test | Passed the grouped native-workflow contract test and retained Research checkpoint assertions |
-| Code-mode contract | Actual shipped Python script executed nine times with offline native globals |
-| Companion: bun --no-env-file run check | Passed TypeScript checking after the eighth command was added |
-| Companion: bash scripts/test-omp.sh --installed | 22 host Rust tests, 138 gateway Rust tests and 79 Bun tests passed; 2,841 Bun assertions |
-| Companion: git diff --check | Passed before commit |
-| Git asset inventory | All 568 implementation files tracked before this verification note; no missing materialized assets |
+| npm run check | PASS: actual native AGY validator, skill/principle inventory, explicit-entry metadata and local links through 221 referenced Markdown files |
+| npm test | PASS: retained Research checkpoint assertions |
+| git diff --check | PASS |
+| Upstream inventory comparison | PASS: 55 source skill entries and 24 principles present; sole replaced contract explained above |
+| Link regression negative control | PASS: current checker rejects the old package's two broken attribution links |
+| Independent source/API review | Completed: skill assets, runtime policy and native workflow contracts reviewed; final native workspace finding corrected |
+| English/Korean documentation review | Completed: equivalent scope, routing, exclusions and verification limits |
 
-The final plugin check and test run took 0.989 seconds. The final companion
-gate, including all eight command names, took 69.116 seconds and finished at
-2026-12-14 20:27:10 KST. Its OMP_TEST_COMMAND pointed to the stock 19.6.1
-executable at /tmp/omp-hybrid.ZL1awX/stock-19.6.1/omp.
+For the link negative control, the starting Git revision was exported into a
+temporary directory and checked with the current checker and Korean README.
+The checker returned a nonzero result naming only the removed omp-contract.md
+and moonshot-task.md targets. The temporary directory was removed. The current
+package passed the same check.
 
-The workflow test covers parallel and sequential execution, input order,
-structured blocked results, invalid/empty/oversized arguments and native
-permission failure preventing later sequential work. It does not replace
-native provider execution.
+The native validator's exact warning that root AGENTS.md is contributor
+guidance is accepted; the active rule is rules/AGENTS.md. Other warnings and
+errors fail the package check. The optional missing-logo note is informational.
 
-The companion checks cover original-owner admission, exact spaces and newlines,
-separate source context, inert quoted/unknown commands, unavailable commands,
-derived input rejection, early session advertisements, dynamic removal and
-resume. The eight supported written entries are /super, /super-plan, /super-run,
-/super-graph, /super-research, /superstack, /moonshot and /code-mode.
+## Limits
 
-## Findings resolved
+The code-mode default is an always-on instruction policy. It does not hide
+direct tools or enforce a tool-level gate. No live AGY provider/workflow run,
+global plugin installation, production restart, Discord delivery or remote
+publication was performed.
 
-- AGY truncates oversized skill bodies at 24,000 bytes. Frontend and Visual QA
-  entries were split into linked references, preserving the required procedures
-  and removing native size warnings.
-- Native /code-mode admission was initially absent from the companion bridge.
-  It now uses the same original-owner and session-advertisement checks as
-  /moonshot; no general slash-command passthrough was added.
-- Git ignore rules covered 159 required materialized frontend assets. Those
-  exact assets are tracked so a clone retains the selected source data.
-- The new port introduces no whitespace defects. Six byte-identical upstream
-  reference assets retain 91 pre-existing whitespace findings; their supplied
-  Markdown formatting and script bodies were not mass-rewritten.
-
-The native validator's exact warning that root AGENTS.md is not a plugin rule
-is accepted: that file is contributor guidance, and the actual rule lives in
-rules/AGENTS.md. Its missing-logo note is intentional. Other errors and warnings
-fail the package gate.
-
-## Boundaries not exercised
-
-No global plugin installation, production restart, remote publication, live AGY
-provider turn, real Discord delivery, or paid agent task was performed. Native
-plugin validation proves package discovery, not successful skill activation by
-a provider. ACP interaction checks use the repository's controlled peer.
-
-Specialist browser, debugger, data-science and memory capabilities remain
-conditional on the hosting session and project dependencies. This package does
-not implement a universal OMP Eval replacement, new memory-write permissions,
-or another session/retry owner.
-
-Re-run the documented checks from the Git checkout. Native installation uses
-the AGY command shown in README.md and is separate from these checks.
+OMP branch admission, automatic goal/mode transitions, continuation recovery
+and update notifications are not claimed as equivalent. The README maps each
+difference explicitly. Specialist runtime integrations remain conditional on
+the real host and project; native validation cannot prove those live integrations.

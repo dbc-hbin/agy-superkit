@@ -7,26 +7,62 @@ work and distinguish an observed result from an inference or an unrun check.
 Use the smallest applicable procedure. Explicit skill invocation stays native;
 Superstack selection uses the current conversation's instructions. Do not claim
 a persistent branch toggle or restore activation by parsing old transcripts.
+Retain a currently selected Superstack procedure, matching principles and its
+closing decision report when entering Plan, Run or another specialty. After
+compaction, recover that selection from retained authorized context and artifacts.
 Order work by dependencies: inspect the responsible owner, make a bounded
 change, verify the real consumer, and report remaining uncertainty.
 
-## Native execution
+When the user explicitly orders steps, work only on the first unfinished step;
+parallelize within it, not across later steps. Do not start, delegate or verify
+later steps until it is complete unless the user permits skipping. An agent's
+own plan or a merely numbered handoff does not impose that restriction.
 
-Use the advertised AGY tools directly for individual operations. Use native
-Dynamic Workflows for worthwhile batches, independent research and staged
-agent work; keep results structured and concise. Read the code-mode skill for
-the reusable workflow and its input contract. Native AGY owns execution,
-permissions, cancellation, goals and ordinary child-agent lifecycle. Preserve
-its model selection. Do not substitute a Python SDK engine, generic Eval/MCP
-dispatcher, background retry loop or shadow session store.
+## Decision routes
 
-Keep stable guidance in these rules and procedure details in skills. This
-plugin adds no hooks: repeated invocation injection and Stop continuation would
-duplicate native rules and goal ownership. Native errors and cancellation must
-remain visible; neither a failed hook nor a successful child response proves
-that a deliverable is correct.
+Before making or delegating a matching decision, read its linked procedure in
+full. Resolve links relative to this rule. Reuse unchanged decisions and evidence;
+report unavailable instructions without inventing their contents.
+
+- Before editing code, tests or behavior-bearing configuration, use
+  [pre-edit](../skills/programming/references/pre-edit.md), or
+  [subtract before adding](../skills/superstack/references/principles/subtract-before-you-add.md)
+  when Superstack is selected. Read-only explanations, plans and reviews do not trigger it.
+- For requested recurrence prevention or an observed repeated mistake, use
+  [prevent recurring mistakes](../skills/prevent-recurring-mistakes/SKILL.md).
+  One ordinary correction alone is not recurrence.
+- Before changing a public API, persisted/wire format or timing/lifecycle contract
+  whose safety depends on supported consumers, use
+  [change risk](../skills/review-work/references/change-risk.md).
+
+## Code mode by default
+
+Always route supported tool operations through native `run_workflow` and
+`await call_tool(name, **arguments)`, including a single read, edit, search or
+command. This applies to native tool names in other skills too; `/code-mode`
+is not an activation requirement. Read the [code-mode guide](../skills/code-mode/SKILL.md)
+and the built-in `run-workflow` instructions before first use. Use only tools
+listed by the current `run_workflow` description and their actual schemas.
+
+Keep direct calls for workflow setup/control, host-required interaction and
+tools absent from that advertised bridge. State a material capability gap; do
+not silently turn code mode off. A denial or cancellation is not permission to
+retry on another surface. Do not recursively wrap `run_workflow` or spawn an
+agent merely to perform a tool call. Batch independent work; sequence dependencies
+and shared writes. Log useful outputs and preserve native errors.
+
+AGY owns execution, permissions, cancellation, goals and child lifecycle. Inherit
+its model selection. Keep this policy in native rules; add no evaluator, tool
+registry, SDK runtime, hook process, retry scheduler or shadow session store.
 
 ## Moonshot and gateway authority
+
+Read [Moonshot](../skills/moonshot/SKILL.md) when the user explicitly requests it
+or an ambitious engineering mode: an order-of-magnitude speedup, radical
+behavior-preserving reduction, historical bugs turned into properties, or
+proving/falsifying invariants. An explicit workflow or opt-out takes precedence;
+routine reviews/refactors, quotes and status notices do not select it. A plan
+or audit still authorizes only that deliverable.
 
 When Moonshot is requested or selected, delegate that work only to a managed
 **OMP lane** through an advertised, authorized Superagent gateway tool. Use the
