@@ -1,0 +1,46 @@
+---
+name: visualize
+description: "Build a self-contained HTML chart, table, diagram or dashboard, verify it in the browser, and deliver it as a supported inline embed or artifact link."
+disable-model-invocation: true
+---
+
+# Visualize
+
+Resolve references relative to this skill directory through the advertised file-reading tool. Follow sibling Markdown links for other skills. Skill labels are not shell commands or a promise of gateway slash-command admission.
+
+A generated page is verified in the browser and shared from the reply, in a theme-aware style, and is read in a few seconds. It earns its place only by being clearer than the paragraph it replaces. This skill owns what is particular to such a page. The data work belongs to `../data-scientist/SKILL.md` and the design work to `../frontend/SKILL.md`: load those skills for their parts instead of improvising them here.
+
+## The loop
+
+Do these in order. Never show a page you have not looked at.
+
+1. **Data: read `../data-scientist/SKILL.md`.** Record input provenance, query/aggregation, grain, filters, counts, units and caveats. Compute every figure near its source at the grain the reader needs: SQL aggregation in its database, or an available verified engine over files (DuckDB/Polars when installed, exact stdlib for small data). Return only the aggregates the chart draws. Follow `../data-scientist/references/visualization.md` for chart selection, figure disclosures and chart quality. Keep the query: every number on the page must trace back to it.
+2. **Design: read `../frontend/SKILL.md`.** Use it for hierarchy, type, spacing and states, including its simple-artifact exception for design-system, Lighthouse and research gates. The page brings no palette or fonts of its own and uses host-compatible semantic properties with standalone light/dark fallbacks (below). Explicit user and project requirements still apply.
+3. **Build one self-contained page** under the constraints below. Give each role its own CSS class, prefixed or scoped under its chart's parent selector; never share a short global class between unrelated roles such as KPI grids and bar segments.
+4. **Scan the rendered page.** Save the HTML file and run [frontend's default web scan](../frontend/references/perfection/detect.md#default-web-scan) on it. Carry the findings and viewport coverage into visual QA.
+5. **Preview and look.** Follow `../browser/SKILL.md` to open the actual generated file through an advertised browser capability on a task-owned page when permitted; record the actual backend. Use `../visual-qa/references/browser-setup.md` to verify viewport, theme, semantic state and computed geometry. Inspect actual screenshot files in light and dark at the intended desktop width and 390 CSS px. Follow the [browser diagnostic guide](../browser/references/network.md#cursor-based-console-and-error-evidence) for console/error evidence; record unavailable access or history gaps, fix defects and recapture. An authorized native display is a display fallback, not an emulation substitute. For a technical file-URL limitation (not a denial), use an available local static server through native `run_command` with its advertised asynchronous completion contract, record its handle/URL and close only that owned server after review; do not build a rendering engine.
+   In each of those four views, measure every bar chart's largest bar's rendered height
+   against `value / axisMax * plotHeight`, and compare each legend swatch's computed color
+   with the actual series' computed color. Inspect the whole first and last axis labels for
+   clipping. Record the measurements with the captures. Fix discrepancies and recapture the
+   affected views before showing it.
+6. **Show it.** After browser QA, use the current client's documented artifact delivery or preview capability and link the exact verified HTML file. Native AGY does not promise inline iframe rendering. If a live preview is unavailable, deliver the file through the supported file/link route. Include actual capture paths and coverage either way. Do not call a nonexistent display tool or claim inline rendering without evidence. Then write only what the page does not say.
+
+## Constraints of the HTML page
+
+- **No network.** Inline every script, style, font and image (`data:` URIs); the artifact must remain usable offline, so a CDN library leaves a blank chart. Draw with hand-written SVG when a library cannot be inlined.
+- **Theme-compatible semantics.** Do not assume the host injects HTML theme values. Use `:root { color-scheme: light dark; }` and complete standalone fallbacks; external host values may override them. Color through custom properties: `--background`, `--foreground`, `--muted`, `--muted-foreground`, `--card`, `--border`, `--primary`, `--accent`, `--destructive`, `--warning`, `--success`, the series colors `--chart-1` to `--chart-6`, and `--font-sans`, `--font-mono`, `--radius`. Do not assume those properties exist in a file browser. Supply fallbacks for every used color, font and radius, including both themes: `var(--chart-2, light-dark(#0d9488, #2dd4bf))`.
+- **Compact artifact, not nested cards.** Fluid width, no outer padding, border or banner. Give charts fixed pixel heights, not heights that scale with the width. Draw bars as HTML elements in a fixed-height plot container, each sized as `value / axisMax * 100%` of that container. A fluid SVG stretched with `preserveAspectRatio="none"` stretches text and strokes too. Put axis labels in HTML, positioned by percentage: center inner labels on their ticks, align the first label's left edge and the last label's right edge with the chart edges.
+- **Readable without scripts.** The initial paint must work with JavaScript disabled. Put the figure itself in markup or SVG, and use scripts only for interaction.
+- **Traceable.** Show how the numbers were computed in a small, muted "How this was computed" block (the query or aggregation), and state caveats near the figure when they change how a number reads: dropped rows, a small sample or a partial window.
+- **Designed empty and error states.** No data, or a failed query, is stated in the same visual language, never as a blank frame.
+- **Links.** Use ordinary browser links with visible destination/context; do not claim a host confirmation intercept. Keep data out of link addresses.
+
+## Before you show it
+
+- Axis labels carry units, numbers use tabular figures and a sensible precision, and nothing clips at 390 px.
+- The series colors separate in both themes, and the console is clean.
+
+## Browser artifact contract
+
+Include a meaningful document title, UTF-8 and viewport metadata, accessible SVG title/description or an equivalent data table, and static markup for the actual chart at first paint. Verify the rendered figure with scripts disabled, not merely an empty SVG container that a script later fills. No fetch, remote fonts, CDN libraries, network image URLs or runtime-generated chart dependency is allowed. Theme checks are four actual captures (desktop/390 x light/dark) with verified media settings; a filename saying dark is not evidence. A missing required capture blocks verified delivery, while missing console access is reported explicitly. The embed or final link must target the file actually written and opened.

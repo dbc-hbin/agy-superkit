@@ -1,0 +1,207 @@
+# Frontend Design References — Index
+
+All reference files live flat in this directory. Three layers:
+- **Layer 0 — design system architecture** (1 file): the conditional design-system gate. Defines `DESIGN.md` structure, creation workflow, validation rules. Load when the scoped Phase 0 gate applies and no design system exists, or when extracting a design system.
+- **Layer A — taste skills:** 10 skill references for style, image workflows, and Stitch export, plus the worked Stitch example.
+- **Layer B — design systems:** 69 Open Design brand references and OMP's local Aside reference.
+
+**Resolve Phase 0 scope first.** Greenfield, explicit design-system/high-craft, and concrete-reference work follow the gate in the sibling `README.md`; ordinary existing-UI changes follow current rendered UI and component patterns without creating `DESIGN.md` or selecting a new brand direction. When a new direction is required, most non-trivial tasks load **one Layer A + one Layer B** together. Specialized phases (interaction and motion, app-shell layout, URL clones, real-product screen research) load the matching operating reference routed by `README.md`. [Anti-slop review](anti-slop.md) is a bundled procedure for new directions and redesigns, not another Layer A style or Layer B brand. Rendered visual QA and accessibility/behavior checks remain required.
+
+---
+
+## Layer 0 — Design System Architecture (1)
+
+| File | Purpose | Load when |
+|---|---|---|
+| `design-system-architecture.md` | Defines the `DESIGN.md` structure — 8 sections plus a greenfield-only `## 0. Research Log` (atmosphere, color tokens, typography scale, spacing system, components, motion, depth, accessibility constraints & accepted debt). Creation workflow for new and existing projects. Validation rules and memory management. | The scoped Phase 0 Design System Gate applies and no `DESIGN.md` exists. Also load when the requested work extracts a design system from existing code; absence alone is not a trigger. |
+
+---
+
+## Layer A — Taste Skills (9)
+
+Materialized from [taste-skill](https://github.com/Leonxlnx/taste-skill), [taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics), and [imagegen-skills](https://github.com/Leonxlnx/imagegen-skills). These are bundled references, not installed skills. See [Taste Skill in AGY](README.md#taste-skill-in-agy) for what the Markdown-only port can use.
+
+### Style, implementation, and export references
+
+| File | Purpose | Load when |
+|---|---|---|
+| `taste-skill.md` | Company-site guidance on plain copy, real product imagery, and deliberate page rhythm. The upstream commands require the separate full kit. | A marketing-site build or redesign that fits this approach. Never use it as the default for an app, dashboard, or neutral UI. |
+| `image-to-code-skill.md` | Work from an image reference or create concepts before implementing a chosen design. | The user supplies an image reference, asks for a concept before code, or a specific design decision needs image drafts. |
+| `soft-skill.md` | Soft contrast, generous whitespace, and calm motion. | An explicitly requested calm, soft, refined aesthetic. Apple Liquid Glass has a separate web and native route. |
+| `minimalist-skill.md` | Editorial product UI inspired by Notion/Linear. Restrained monochrome palette, crisp structure, generous whitespace. | The user says "minimal", "clean", "Notion-style", "Linear-style", "editorial", "boring is good", "remove decoration". |
+| `brutalist-skill.md` | BETA. Mechanical visual language. Swiss typography, sharp contrast, raw structure, experimental composition. | The user says "brutalist", "raw", "Swiss", "experimental", "industrial", "unstyled", "anti-design". |
+| `stitch-skill.md` | Google Stitch-compatible semantic design rules. Includes the extra DESIGN.md export format; a complete worked export ships alongside as `stitch-design-example.md`. | The user is working with Google Stitch, or explicitly wants Stitch-format output, or wants a DESIGN.md alongside the code. |
+
+### Image-generation skills (do NOT write code, only produce reference imagery)
+
+| File | Purpose | Load when |
+|---|---|---|
+| `imagegen-frontend-web.md` | Generates Awwwards-level website design reference *images*. Strong typography, generous spacing, anti-slop visual discipline. | "Generate a mockup", "design reference image", "show me what it could look like", before any code. Pair with `image-to-code-skill.md` for the full image-to-code flow. |
+| `imagegen-frontend-mobile.md` | Generates premium mobile app screen concepts and flows. iOS, Android, cross-platform. Phone mockup framing, multi-screen consistency. | Mobile app screen mockups, app flow images, iOS/Android UI references — image only, no code. |
+| `imagegen-brandkit.md` | Generates premium brand-kit overview images: logo concepts, color systems, typography specimens, mockups, identity boards. | Brand identity moodboard, logo direction, full brand-kit board. Image only. |
+
+### Layer A stacking rules
+
+1. **At most one style reference at a time** (`taste-skill`, `minimalist-skill`, `brutalist-skill`, `soft-skill`). Choose only when the brief calls for it.
+2. **Start redesigns with [anti-slop review](anti-slop.md).** Audit the current surface before choosing a style reference.
+3. **`stitch-skill.md` stacks with any style reference.** It adds an export format, not visual direction.
+4. **`image-to-code-skill.md` pairs with one imagegen skill** for the full flow.
+5. **Standalone imagegen routes are image-only.** Use the image-to-code route when the requested workflow ends in code.
+
+---
+
+## Operating references — interaction, layout, and research workflows (project-original)
+
+These project-original references cover specialized phases. They stack with the applicable style and brand references and are not counted in Layer A.
+
+| File | Purpose | Load when |
+|---|---|---|
+| `interaction-skill.md` | Motion and interaction mechanics, with beui.dev as an optional source. | Animated controls, transitions, gestures, or state feedback. |
+| `ambience-skill.md` | Atmosphere, reveal, scroll, and surface effects, with React Bits as an optional source. | Hero atmosphere, typographic reveals, visual storytelling, or decorative surface effects. |
+| `../web/liquid-glass.md` | Web refraction and fallbacks. | Apple Liquid Glass in the browser or a webview. |
+| `../native/apple-liquid-glass.md` | Apple system materials and native verification. | Apple Liquid Glass in SwiftUI, UIKit, or AppKit. |
+| `../web/stack-guidance.md` | Version-aware framework guidance. | Tailwind configuration or tokens, shadcn components or registries, or Starlight themes or layouts. |
+| `layout-skill.md` | Layout mechanics: scroll ownership, the two silent CSS contracts, named primitives, content-stress matrix. Zero visual direction. | App shells, dashboards, split panes, or a layout that breaks under real content. |
+| `lazyweb.md` | Curl-only real-product screen research for design direction. | Shipped-product examples can resolve an open design decision. |
+| `stylegallery.md` | Curl-only lookup of named spatial pattern contracts: primary problem, constraints, scroll ownership, anti-patterns. | A concrete spatial problem needs a documented pattern, alongside `layout-skill.md` mechanics. |
+| `clone-from-url.md` | Runtime extraction workflow (browser + `getComputedStyle`) for cloning a named site. | A live site or URL is the visual reference. |
+
+---
+
+## Layer B — Design Systems (70)
+
+The manifest materializes 69 brand references from [Open Design](https://github.com/nexu-io/open-design/tree/main/design-systems). `aside.md` is OMP's own reference, not an upstream file. See [Attribution](../../ATTRIBUTION.md) for provenance.
+
+### How to use
+
+When the user says **"make it look like [Brand]"**, **"[Brand]-style"**, **"like [Brand]'s site"**, or shows that brand's site as a reference, load the corresponding `<brand>.md` file for the project's design direction. Add one matching Layer A style reference when the scope calls for it.
+
+Each file ships with: visual theme, hex color palette + semantic roles, full type hierarchy, button/card/input/nav specs with hover/active states, spacing scale, shadow system, do/don't list, breakpoints, and a ready-to-use agent prompt.
+
+### AI & LLM Platforms (12)
+
+| File | Aesthetic |
+|---|---|
+| `claude.md` | Anthropic's AI assistant. Warm terracotta accent, parchment canvas, literary salon mood, clean editorial layout. |
+| `cohere.md` | Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic. |
+| `elevenlabs.md` | AI voice platform. Dark cinematic UI, audio-waveform aesthetics. |
+| `minimax.md` | AI model provider. Bold dark interface with neon accents. |
+| `mistral.ai.md` | Open-weight LLM provider. French-engineered minimalism, purple-toned. |
+| `ollama.md` | Run LLMs locally. Terminal-first, monochrome simplicity. |
+| `opencode.ai.md` | AI coding platform. Developer-centric dark theme. |
+| `replicate.md` | Run ML models via API. Clean white canvas, code-forward. |
+| `runwayml.md` | AI video generation. Cinematic dark UI, media-rich layout. |
+| `together.ai.md` | Open-source AI infrastructure. Technical, blueprint-style design. |
+| `voltagent.md` | AI agent framework. Void-black canvas, emerald accent, terminal-native. |
+| `x.ai.md` | Elon Musk's AI lab. Stark monochrome, futuristic minimalism. |
+
+### Developer Tools & IDEs (8)
+
+| File | Aesthetic |
+|---|---|
+| `aside.md` | AI browser agent. Bright product-app marketing, custom display type, soft squircle controls, browser-product framing. |
+| `cursor.md` | AI-first code editor. Sleek dark interface, gradient accents. |
+| `expo.md` | React Native platform. Dark theme, tight letter-spacing, code-centric. |
+| `lovable.md` | AI full-stack builder. Playful gradients, friendly dev aesthetic. |
+| `raycast.md` | Productivity launcher. Sleek dark chrome, vibrant gradient accents. |
+| `superhuman.md` | Fast email client. Premium dark UI, keyboard-first, purple glow. |
+| `vercel.md` | Frontend deployment platform. Black and white precision, Geist font. |
+| `warp.md` | Modern terminal. Dark IDE-like interface, block-based command UI. |
+
+### Backend, Database & DevOps (8)
+
+| File | Aesthetic |
+|---|---|
+| `clickhouse.md` | Fast analytics database. Yellow-accented, technical documentation style. |
+| `composio.md` | Tool integration platform. Modern dark with colorful integration icons. |
+| `hashicorp.md` | Infrastructure automation. Enterprise-clean, black and white. |
+| `mongodb.md` | Document database. Green leaf branding, developer documentation focus. |
+| `posthog.md` | Product analytics. Playful hedgehog branding, developer-friendly dark UI. |
+| `sanity.md` | Headless CMS. Red accent, content-first editorial layout. |
+| `sentry.md` | Error monitoring. Dark dashboard, data-dense, pink-purple accent. |
+| `supabase.md` | Open-source Firebase alternative. Dark emerald theme, code-first. |
+
+### Productivity & SaaS (7)
+
+| File | Aesthetic |
+|---|---|
+| `cal.md` | Open-source scheduling. Clean neutral UI, developer-oriented simplicity. |
+| `intercom.md` | Customer messaging. Friendly blue palette, conversational UI patterns. |
+| `linear.app.md` | Project management for engineers. Ultra-minimal, precise, purple accent. |
+| `mintlify.md` | Documentation platform. Clean, green-accented, reading-optimized. |
+| `notion.md` | All-in-one workspace. Warm minimalism, serif headings, soft surfaces. |
+| `resend.md` | Email API for developers. Minimal dark theme, monospace accents. |
+| `zapier.md` | Automation platform. Warm orange, friendly illustration-driven. |
+
+### Design & Creative Tools (6)
+
+| File | Aesthetic |
+|---|---|
+| `airtable.md` | Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic. |
+| `clay.md` | Creative agency. Organic shapes, soft gradients, art-directed layout. |
+| `figma.md` | Collaborative design tool. Vibrant multi-color, playful yet professional. |
+| `framer.md` | Website builder. Bold black and blue, motion-first, design-forward. |
+| `miro.md` | Visual collaboration. Bright yellow accent, infinite canvas aesthetic. |
+| `webflow.md` | Visual web builder. Blue-accented, polished marketing site aesthetic. |
+
+### Fintech & Crypto (7)
+
+| File | Aesthetic |
+|---|---|
+| `binance.md` | Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency. |
+| `coinbase.md` | Crypto exchange. Clean blue identity, trust-focused, institutional feel. |
+| `kraken.md` | Crypto trading platform. Purple-accented dark UI, data-dense dashboards. |
+| `mastercard.md` | Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth. |
+| `revolut.md` | Digital banking. Sleek dark interface, gradient cards, fintech precision. |
+| `stripe.md` | Payment infrastructure. Signature purple gradients, weight-300 elegance. |
+| `wise.md` | International money transfer. Bright green accent, friendly and clear. |
+
+### E-commerce & Retail (5)
+
+| File | Aesthetic |
+|---|---|
+| `airbnb.md` | Travel marketplace. Warm coral accent, photography-driven, rounded UI. |
+| `meta.md` | Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs. |
+| `nike.md` | Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography. |
+| `shopify.md` | E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type. |
+| `starbucks.md` | Coffee retail flagship. Four-tier earth-green system, warm cream canvas, SoDoSans typography. |
+
+### Media & Consumer Tech (11)
+
+| File | Aesthetic |
+|---|---|
+| `apple.md` | Consumer electronics. Premium white space, SF Pro, cinematic imagery. |
+| `ibm.md` | Enterprise technology. Carbon design system, structured blue palette. |
+| `nvidia.md` | GPU computing. Green-black energy, technical power aesthetic. |
+| `pinterest.md` | Visual discovery platform. Red accent, masonry grid, image-first. |
+| `playstation.md` | Gaming console retail. Three-surface channel layout, cyan hover-scale interaction. |
+| `spacex.md` | Space technology. Stark black and white, full-bleed imagery, futuristic. |
+| `spotify.md` | Music streaming. Vibrant green on dark, bold type, album-art-driven. |
+| `theverge.md` | Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type. |
+| `uber.md` | Mobility platform. Bold black and white, tight type, urban energy. |
+| `vodafone.md` | Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands. |
+| `wired.md` | Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links. |
+
+### Automotive (6)
+
+| File | Aesthetic |
+|---|---|
+| `bmw.md` | Luxury automotive. Dark premium surfaces, precise German engineering aesthetic. |
+| `bugatti.md` | Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type. |
+| `ferrari.md` | Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness. |
+| `lamborghini.md` | Luxury automotive. True black cathedral, gold accent, LamboType custom Neo-Grotesk. |
+| `renault.md` | French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons. |
+| `tesla.md` | Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans. |
+
+### Mood-based shortcuts (when user describes feeling, not naming a brand)
+
+- **"Premium / luxurious / expensive"** → `apple.md`, `stripe.md`, `vercel.md`, `linear.app.md`
+- **"Editorial / paper-like / readable"** → `notion.md`, `wired.md`, `claude.md`
+- **"Brutal / Swiss / industrial"** → `nike.md`, `bugatti.md`, `vodafone.md`
+- **"Dark cinematic"** → `runwayml.md`, `elevenlabs.md`, `superhuman.md`, `shopify.md`
+- **"Terminal / developer-native"** → `vercel.md`, `warp.md`, `voltagent.md`, `ollama.md`
+- **"AI browser / agentic browser / product-app launch"** → `aside.md`, `raycast.md`, `superhuman.md`
+- **"Warm / approachable / soft"** → `airbnb.md`, `notion.md`, `intercom.md`, `mastercard.md`
+- **"Data-dense / dashboard"** → `sentry.md`, `kraken.md`, `posthog.md`, `clickhouse.md`
+- **"Bold / sporty / monochrome punch"** → `nike.md`, `uber.md`, `tesla.md`, `binance.md`
+- **"Playful / colorful / friendly"** → `figma.md`, `airtable.md`, `zapier.md`, `lovable.md`

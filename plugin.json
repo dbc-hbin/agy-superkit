@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-superkit",
+  "displayName": "AGY Superkit",
+  "version": "0.1.0",
+  "description": "Native AGY skills and code workflows with Moonshot delegated to managed OMP lanes.",
+  "license": "MIT"
+}

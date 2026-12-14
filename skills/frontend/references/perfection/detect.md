@@ -1,0 +1,64 @@
+# frontend-detect: the after-build lint
+
+`scripts/detect/` is a typed TypeScript SDK that renders a page and lints what the browser actually drew: contrast against the painted background, legibility, spacing, overflow, missing images, runtime errors, and declared design tokens. The rule logic is ported from the detector of [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, Copyright 2025 Paul Bakaus) plus one reflow check from [changeroa/StyleGallery](https://github.com/changeroa/StyleGallery) (MIT); see `ATTRIBUTION.md` section 7.
+
+It needs a rendered page and catches what source cannot show: a 4.2:1 table header in dark mode, an h1 followed by an h3, a heading that wraps one word onto its last line, a card that overflows at 390.
+
+## Default web scan
+
+Set `FRONTEND_DIR` to the absolute `frontend` directory, two levels above the directory containing this `detect.md`. Use the observed file path from `read`; standalone Visual QA opens this bundled document directly and does not need to load the `frontend` skill. Do not assume that `FRONTEND_DIR` is set. Run:
+
+```bash
+bun "$FRONTEND_DIR/scripts/detect/cli.ts" --reflow --json <url-or-html-files>
+```
+
+This scans 1440 and 390 px, plus reflow at 320, 375, 768, 1024 and 1440 px with a stress string at 320 px. For partial coverage or page states the CLI cannot reach, use the SDK on the required real render with the applicable configuration. If the renderer cannot start or reach a required state, record `blocked_capability`, not a pass. Apply [the finding rules](#reading-the-result).
+
+## Run it
+
+The SDK needs a compatible installed Bun with `Bun.WebView` and an available renderer: system WebKit on macOS or installed Chrome/Chromium elsewhere. AGY does not supply Bun or a browser through this plugin. A missing prerequisite blocks the scan; do not install it implicitly.
+
+From code (the primary interface), bind `FRONTEND_DIR` to the same absolute frontend path in the JavaScript context. Importing `index.ts` does nothing until you call a function:
+
+```ts
+const detect = await import(`${FRONTEND_DIR}/scripts/detect/index.ts`)
+const findings = await detect.detectPage({ kind: "url", url: "http://localhost:5173/settings" }, {
+  viewports: [{ width: 1440, height: 900 }, { width: 390, height: 844 }],
+  reflow: true,
+  config: { designTokens: { fonts: ["Inter"], radii: [8, 12] } },
+})
+if (detect.hasFailures(findings)) console.log(detect.formatFindingsText(findings))
+```
+
+- `detectPage(target, options)`: `target` is `{ kind: "url", url }` or `{ kind: "html", html }`. Renders at each viewport (default 1440 and 390) and returns sorted, de-duplicated findings.
+- `detectFiles(paths, options)`: HTML files are rendered; CSS/SCSS/Less, JSX/TSX, Vue, Svelte and Astro files run the source-text rules.
+- `lintSnapshot(snapshot, options)` / `lintSources(files, options)`: the pure rule engines, for a snapshot captured with `collectPageSnapshot`. Use the project's actual renderer/collector interface on authorized state. An AGY browser tool does not imply access to a raw Puppeteer page, so do not pass native handles to this SDK without an explicitly supported adapter. The default renderer below remains available for ordinary local rendered-page lint.
+- `renderer`: pass your own `Renderer` to reuse a browser you already drive; the default is `Bun.WebView` (system WebKit on macOS, installed Chrome/Chromium elsewhere; `createWebViewRenderer({ backend: "chrome" })` matches the upstream engine most closely).
+- Every finding carries `ruleId`, `severity` (`error`, `warning`, `advisory`), `category`, `message`, `fixHint`, and a `location`: an element (`selector`, `rect`, `viewport`), a source position (`file`, `line`, `column`), or the page.
+
+From a shell, the CLI is a thin wrapper over the same calls:
+
+```bash
+bun "$FRONTEND_DIR/scripts/detect/cli.ts" [--json] [--reflow] [--config detect.json] <file-or-dir-or-url>...
+```
+
+Exit 0: no error or warning findings. Exit 1: at least one. Exit 2: usage error or a page that failed to render.
+
+## Config
+
+`--config` (or `options.config`) takes JSON:
+
+| Key | Meaning |
+|---|---|
+| `rules` | `{ "<rule-id>": "error" \| "warning" \| "advisory" \| "off" }` per rule |
+| `designTokens` | `{ fonts, colors, radii, fontSizes }`; the `design-system-*` rules report values outside them and stay silent without them |
+
+Waive one element with `data-detect-ignore="<rule-id> <rule-id>"` on it or an ancestor (upstream's `data-impeccable-ignore` is honoured too). A waiver needs the reason in `DESIGN.md`.
+
+## Reading the result
+
+- `error` and `warning` fail the gate: fix them before `/visual-qa`. `low-contrast` is an error here, stricter than upstream, because a contrast failure is never a taste call.
+- `advisory` findings are review prompts, such as a short final heading line or a size outside declared design tokens. Check the rendered result before changing it.
+- A finding you believe is wrong: rerun at the viewport it names and read the computed values it quotes. Waive it with the attribute only when `DESIGN.md` explains why.
+
+Style-only detectors and the draft-guard scripts have been removed. Fonts, palettes, gradients, contours, shadows and copy patterns do not fail this gate by themselves. Remove obsolete `allowFonts` and `allowEasings` config keys; use `designTokens` only when checking choices the project explicitly declared. Design review still compares the actual render with the brief and reference.

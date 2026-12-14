@@ -1,0 +1,79 @@
+# designpowers Routing Contract
+
+`designpowers` supplements the existing frontend skill when the request needs a design deliverable covered by a lane. The table applies only after the [Designpowers entry criteria](README.md) are met. It does not add a lane to routine implementation, planning, or visual QA.
+
+## Phase Routing
+
+| User intent or workflow phase | Load or instruct | Required handoff from designpowers |
+|---|---|---|
+| Design discovery or persona study needed for a plan | `/super-plan` plus `lane-a-direction.md` when planning applies | Provide design discovery inputs, target users, open decisions, and design constraints. |
+| Approved work with Designpowers design constraints | `/super-run` plus `lane-b-execution.md` when execution planning applies | Include the existing design constraints in worker assignments. |
+| Implementing a specific Designpowers design deliverable | Frontend design and QA under the normal scope; add `lane-b-execution.md` if needed | Preserve the frontend design, implementation, and verification contract. |
+| Heuristic critique or synthetic persona testing | `lane-c-review.md`, with `/visual-qa` for applicable rendered evidence | Capture the relevant UI or states before making a design judgment. |
+| Design debt, retrospective, or handoff | `lane-d-memory.md`; use `/review-work` separately when applicable | Include the existing brief, relevant visual artifacts, unresolved debt, and any accepted accessibility debt. |
+
+## Planning Through `/super-plan`
+
+When planning is needed, `designpowers` supplies design-specific context and lets `/super-plan` own the plan artifact. Do not write a separate design plan. The `/super-plan` plan should receive:
+
+- product or page goal;
+- primary tasks and user journeys;
+- inclusive personas and assistive or cognitive constraints;
+- taste direction, anti-references, and brand/design-system constraints;
+- content tone and plain-language requirements;
+- motion, responsive, and adaptive-interface requirements;
+- verification expectations: frontend checks, visual QA artifacts, persona walkthroughs, and review-work sign-off;
+- explicit Must Not Have constraints, including prohibited bridge/canvas tooling.
+
+## Execution Through `/super-run`
+
+When a plan is approved or selected, `/super-run` remains the orchestrator. `designpowers` only enriches worker prompts with design context from `doc/frontend-design/state.md` and the selected plan. Worker prompts should carry:
+
+- the exact plan checkbox and files in scope;
+- design-state constraints that affect the task;
+- required frontend `design` and `perfection` loading for UI implementation;
+- required `/visual-qa` loading for rendered visual proof;
+- the design debt rule: unresolved accessibility debt cannot disappear into a summary.
+
+Direct implementation outside `/super-run` is not part of this routing contract when a `/super-plan` plan is active.
+
+## UI Build Through Frontend `design` And `perfection`
+
+The frontend skill owns actual UI build quality. `designpowers` may point it at:
+
+- user taste and anti-reference notes;
+- target personas and task success criteria;
+- content tone, error-state, loading-state, and empty-state expectations;
+- cognitive accessibility and adaptive preference requirements;
+- design token and design-system constraints.
+
+`designpowers` must not replace the frontend `DESIGN.md` gate, taste routing, React tooling, Lighthouse 100 workflow, browser QA, or performance discipline.
+
+## Visual Checks Through `/visual-qa`
+
+`/visual-qa` owns objective rendered evidence. Run it before accepting visual or design-quality claims. `designpowers` adds design judgment only after that evidence exists:
+
+- accessibility review with WCAG plus cognitive accessibility concerns;
+- heuristic review of task flow and feedback states;
+- synthetic persona walkthroughs against the same build;
+- debt capture for unresolved design or accessibility gaps.
+
+The same build must satisfy objective visual evidence and design judgment, unless remaining gaps are explicitly recorded and accepted by the user.
+
+## Final Review Through `/review-work`
+
+Use `/review-work` as the final gate for significant implementation work. The review packet should include:
+
+- original goal and design constraints;
+- changed files and diff;
+- `doc/frontend-design/state.md` path when used;
+- frontend design/perfection verification outputs;
+- `/visual-qa` artifact paths;
+- persona walkthrough results;
+- design debt entries and any explicit accessibility-debt acknowledgement.
+
+`designpowers` does not approve its own work. It prepares design context so `/review-work` can evaluate whether the delivered UI satisfies the full request.
+
+## Prohibited Routes
+
+The following are guardrails only: framesmith, Figma bridge tooling, `figma-bridge`, canvas adapters, and `canvas_evaluate` are not available integration paths. Do not add scripts, hooks, a scheduler, fake direct calls, or a competing planner/build harness.
