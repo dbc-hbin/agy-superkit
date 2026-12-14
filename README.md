@@ -51,13 +51,16 @@ does not silently discard their later instructions.
 
 ## Validation and installation
 
-Requires a native AGY CLI on PATH and Node.js. Python 3 is needed for the offline
-workflow contract test. No npm dependency installation is required.
+Requires a native AGY CLI on PATH and Node.js. Git and Python 3 are needed for
+the offline checkpoint and workflow tests. Run these checks from the Git
+checkout. No npm dependency installation is required.
 
 ~~~sh
 node scripts/check.mjs
 npm test
 ~~~
+
+See [VERIFICATION.md](VERIFICATION.md) for executed results and their limits.
 
 If AGY is not on PATH, set AGY_SUPERKIT_CLI to the intended executable for check.
 The package gate uses the real native validator and rejects all errors and
