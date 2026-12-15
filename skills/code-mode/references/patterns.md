@@ -47,14 +47,23 @@ the native strings and `results` includes each selected ID, bytes, line count,
 count of lines matching the needle or diagnostic pattern, omitted lines and
 samples `[one-based output line, text, clipped]`. Across all sources the script
 samples failure signals first, then literal matches, warnings and finally
-ordinary first and last lines. Each line counts once, even if clipped. Use
-the ID to recover the original spec and map output lines to the actual source
+ordinary first and last lines. Each line counts once, even if clipped.
+
+Distinct samples take priority over repeats. Group adjacent identical candidates
+within one source, keeping short pairs separate if a range would not save bytes.
+Optional `runs` entries are inclusive `[first, last]` ranges: `[3,7]` means five identical
+lines starting at output line 3. Equality uses the full line before clipping.
+`signals` counts occurrences, not groups. `omitted` counts lines without their own
+sample, including repeats. If a range does not fit, the repeated lines remain
+omitted. Missing ranges do not prove uniqueness. Reread for missing evidence.
+
+Use the ID to recover the original spec and map output lines to the actual source
 range. For example, output line 3 of an unnumbered slice starting at source
 line 80 is line 82. LF, CRLF and CR delimit lines. A form feed stays on its
 source line. Never apply this offset to a decorated result.
 
-If an item has no sample, a clipped match, missing context or omitted lines,
-request a narrower read around the relevant symbol or range at the same revision.
+If clipping or omissions leave a question unanswered, request a narrower read
+at the same revision. Do not reread lines covered by an unclipped run.
 For oversized logs, use the native result handle or artifact **if returned**.
 If no handle exists, say which evidence is missing. Do not invent a page key,
 repeat a side effect or assume the plugin retains results. When the source

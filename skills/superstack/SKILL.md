@@ -14,7 +14,7 @@ Resolve [turn entry](../super/references/agy-contract.md#turn-entry) first. Ackn
 
 1. Respect scope and order. Explanation, diagnosis, comparison, review and plans allow disposable probes, not product edits. Mode changes, status and continuation notices never resume work. Use SUPER Run, Graph or Research only when explicitly selected.
 2. Keep the selected workflow or choose the narrowest match from skill descriptions. Consult the playbooks below only if needed. Read the chosen procedure in full. Add another only for a distinct requirement. Reuse current copies across turns, including native expansions. Reread only missing or changed guidance.
-3. Use [native code mode](../code-mode/SKILL.md). Resolve links from their file, omit fragments and report unavailable guidance. Never substitute another package or replay commands from references.
+3. Use [native code mode](../../rules/AGENTS.md#code-mode-by-default). Resolve links from their file, omit fragments and report unavailable guidance. Never substitute another package or replay commands from references.
 4. Match decisions, not keywords. Use the principles below, including within a specialty. The [index](references/pstack-catalog.md#decision-principles) is for lookup only.
 5. Give independent AGY workers the [required brief](../super/references/agy-contract.md#subagent-depth). Verify their results. Keep [Moonshot](../moonshot/SKILL.md) on an authorized managed OMP lane only.
 6. Lead with results, checks and limits. Separate fact from inference. Name only principles read in full that shaped a decision and the choice each informed. Respect the requested format. Apply [Unslop](../unslop/SKILL.md) to prose and [Technical writing](../technical-writing/SKILL.md) to docs, PRs and commits.

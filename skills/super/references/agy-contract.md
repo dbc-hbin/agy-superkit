@@ -149,12 +149,10 @@ another session, or create an OMP process to obtain additional authority.
 
 ## Code execution
 
-Follow [code mode](../../code-mode/SKILL.md) for native tool execution and agent
-orchestration. The current `run_workflow` description and advertised schemas
-override examples. Use `await call_tool(name, **parameters)` for eligible
-operations. If the bridge is absent, use only available direct tools under the
-[rule's exceptions](../../../rules/AGENTS.md#code-mode-by-default). Never work
-around a denial. No Python SDK import or custom evaluator is required.
+Follow the [code-mode rule](../../../rules/AGENTS.md#code-mode-by-default),
+including its direct-call exceptions. The current `run_workflow` description
+and advertised schemas override examples. Never work around a denial.
+No Python SDK import or custom evaluator is required.
 
 | Procedure needs | When the current session advertises this contract |
 | --- | --- |

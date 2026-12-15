@@ -46,26 +46,25 @@ from this rule. Report missing guidance. Notices grant no authority.
 
 ## Code mode by default
 
-Always route supported tool operations through native `run_workflow` and
-`await call_tool(name, **arguments)`, including a single read, edit, search or
-command. This applies to native tool names in other skills too; `/code-mode`
-is not an activation requirement. Read the [code-mode guide](../skills/code-mode/SKILL.md)
-and the built-in `run-workflow` instructions before first use. Use only tools
-listed by the current `run_workflow` description and their actual schemas.
+Use native `run_workflow` and `await call_tool(name, **arguments)` for every
+supported operation, even one read, edit, search or command in another skill.
+Read AGY's built-in `run-workflow` instructions before first use. Follow the live
+bridge list and schemas. For a simple call, use a short inline script with data
+in `Args`. No slash command or extra guide is needed for simple calls.
 
-Keep direct calls for workflow setup/control (including reading the bridge
-instructions needed to start it), host-required interaction and
-tools absent from that advertised bridge. State a material capability gap; do
-not silently turn code mode off. A denial or cancellation is not permission to
-retry on another surface. Do not recursively wrap `run_workflow` or spawn an
-agent merely to perform a tool call.
+Call directly only for setup/control, required interaction or tools absent from
+the bridge. Report material gaps. Never retry a denial or cancellation elsewhere,
+wrap `run_workflow` recursively or delegate just to make a tool call.
 
-Keep related search, selection, inspection and quick checks in one workflow
-when the next step needs data rather than judgment. Parallelize independent
-reads. Preflight every target before a multi-file change, then write in order.
-Keep intermediate output local. Return bounded evidence with source locations,
-omissions and how to retrieve more. Preserve native failures and reconcile
-partial effects before retrying. Track long jobs to native completion.
+Keep related calls together until a decision, approval or native wait. Parallelize
+independent reads. Filter locally and log evidence once: source locations, errors,
+warnings, omissions and how to get more. Verify terminal status and inner results.
+Preserve failures and reconcile partial effects before retrying. Preflight all
+targets before ordered writes. Track long jobs to completion.
+
+For batches, reviews, diagnostics, long jobs, MCP or delegation, use the
+[code-mode guide](../skills/code-mode/SKILL.md) and only the relevant pattern.
+Reuse current guidance.
 
 AGY owns execution, permissions, cancellation, goals and child lifecycle. Inherit
 its model selection. The stateless turn reminder grants no permissions. Do not

@@ -39,7 +39,9 @@ instructions. Use the current workflow description's advertised tools and their
 schemas: availability can differ between CLI, ACP and remote sessions. The
 [code-mode guide](skills/code-mode/SKILL.md) links to a native read workflow
 and [patterns for review, edits, diagnostics and long jobs](skills/code-mode/references/patterns.md).
-The built-in instructions remain the API reference.
+Simple calls need only the rule and AGY's built-in instructions. Larger tasks
+load the relevant pattern on demand. The read workflow prioritizes distinct
+samples and groups consecutive repeats when that saves space.
 
 To measure routing, calls per workflow, output bytes, turns, failures, retries
 and verified outcomes, follow the [offline measurement guide](skills/code-mode/references/measurement.md).
