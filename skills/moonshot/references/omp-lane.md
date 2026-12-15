@@ -25,7 +25,7 @@ Conceptual argument shape (replace every placeholder with observed values):
   "preset": "<discovered authorized OMP preset>",
   "modelReason": "<why this native selection fits the request>",
   "kickoff": "<brief user-facing statement of the delegated objective>",
-  "brief": "Read native skill://moonshot and use its procedure for this task. Target: <literal user bar>. Scope: <owned paths>. Baseline: <verified evidence or first measurement>. Preserve: <required behavior>. Limits: <authorized effects>. Return evidence against the full target.",
+  "brief": "Read native skill://moonshot. Mode: <mode>. Target: <literal user bar>. Scope: <owned paths or history>. Baseline: <verified result or first check>. Preserve: <contracts>. Limits: <permissions and budget>. Ruled out: <options and evidence>. Verify each result at the real entry point. Keep the full target, update the gap and test the strongest remaining approach within this assignment. Stop at the agreed goal, exhausted options or limits. Return the four Moonshot sections plus Next ambition: evidence-backed stretch target, best candidate, decisive check and permissions, or none with reasons.",
   "acceptance": ["<observable original completion criterion>"]
 }
 ~~~
@@ -47,11 +47,15 @@ request, not the latest arbitrary lane.
 
 lane_message takes id, text and the original sourceId of that clarification.
 For a new Moonshot assignment to an existing lane, text contains the explicit
-native Moonshot instruction and the complete bounded task. Omit workflow.
+native Moonshot instruction and the same complete brief as a new start, including
+the updated baseline and remaining gap. Omit workflow.
 Its identity is handoff:<sourceId>:<laneId>; preserve returned inputId, state and
 queueHolds. Do not use a made-up source ID to force a retry.
 
 Start already submits the task: never follow it with a duplicate lane_message.
+The [challenge loop](../SKILL.md#challenge-each-result) belongs inside the OMP
+assignment. A lane report is not a new owner input. If further work needs a new
+assignment and no authorized source exists, report the proposed next step.
 Normal progress/final lane reports are delivered back to HEAD for synthesis on
 their recorded conversation. A native AGY child is not a managed lane.
 An explicit watch subscription is optional and not needed for ordinary reports.

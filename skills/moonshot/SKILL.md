@@ -6,15 +6,16 @@ disable-model-invocation: true
 
 # Moonshot through an OMP lane
 
-AGY is the coordinator. Delegate Moonshot experiments and implementation to a
-managed OMP lane and synthesize its evidence for the user. This package does
-not provide a Moonshot agent or an AGY standalone execution path.
+AGY HEAD owns the user's target, challenges results and checks acceptance.
+Only a managed OMP lane runs Moonshot investigations, experiments and edits.
+This package provides neither a Moonshot agent nor a standalone execution path.
 
 ## Admission
 
 Use only the user's explicit Moonshot request or an explicitly selected ambitious
 engineering mode. Ordinary fixes, small features and quoted mentions do not
 activate it. A plan-only request returns a delegation plan without starting work.
+An audit authorizes evidence and recommendations, not implementation.
 
 Read the [OMP lane contract](references/omp-lane.md) before dispatch. Require the
 advertised Superagent management tools and the original authenticated source ID.
@@ -22,51 +23,62 @@ If this is a standalone AGY conversation, an AGY lane or an unprivileged native
 child without that capability, report that OMP delegation is unavailable. Do not
 execute Moonshot locally, spawn an AGY child, or launch an OMP CLI as a fallback.
 
-## Build the assignment
+## Brief OMP on the selected mode
 
-Preserve the user's literal target, scope, constraints and acceptance evidence.
-Select the applicable mode and pass its full bar to OMP:
+Send the user's literal target in every assignment. Narrow the work, never the
+target. Combine modes only on request. Ask OMP to use its native Moonshot skill:
 
 | Mode | OMP assignment and required evidence |
 | --- | --- |
-| Performance | Measure the real workload first, compare structural alternatives, and report comparable completed-work latency/throughput/resource results plus correctness. Read the [benchmark checklist](../debugging/references/methodology/benchmark-checklist.md). |
-| Behavior-preserving reduction | Identify real callers and critical flows, remove structural excess in coherent slices, and report actual source deltas and preserved behavior. |
-| Bug history to properties | Inspect the specified history, derive root-cause classes, and run properties or seeded cases tied to those fixes. |
-| Invariant audit | State each invariant and scope; classify proved, falsified or unverified with an argument, counterexample or exact missing evidence. |
+| Performance | Measure the real workload. Locate the bottleneck and rank two to four structural options by potential gain, cost and risk. Recheck equivalent completed work and correctness using the [benchmark checklist](../debugging/references/methodology/benchmark-checklist.md). |
+| Behavior-preserving reduction | Trace callers and protect critical flows. Cut dead paths, wrappers, then duplicate designs in verified slices. Report net line and file deltas. |
+| Bug history to properties | Group scoped fixes by cause. Run a property or seeded check for each class. Cite the fixes and reproduce any counterexamples. |
+| Invariant audit | State each assumption and scope. Mark it **Proved** with an argument and source, **Falsified** with a reproducer or **Unverified** with the missing evidence. |
 
-Give the existing workspace, disjoint write scope, verified baseline or first
-measurement to perform, refuted alternatives, tools/side-effect bounds and
-completion criteria. The method remains open; a narrower slice does not lower
-the target. Delegation does not authorize publication, spending or destructive
-actions beyond the original request.
+Pin the workspace, owned paths, preserved behavior, baseline or first check,
+refuted options, budget and acceptance criteria. Leave the method open. Require
+a staged plan before sweeping cuts or rewrites. Delegation adds no permissions.
 
-## Delegate and coordinate
+## Delegate once
 
-1. Reuse an explicitly selected, correctly bound OMP lane when suitable.
-   Otherwise discover allowed OMP selections and create one source-bound lane.
-   Set engine to omp explicitly; inherit an authorized native preset/model choice.
-2. The OMP brief requests its native Moonshot skill. Do not create a new AGY
-   agent definition or send Moonshot as an unsupported workflow enum.
-3. Preserve the returned lane/input identity. A successful start queues work
-   once; do not immediately send a second copy of that task.
-4. Let normal lane progress reach HEAD. Summarize material progress, blockers
-   and remaining acceptance for the user. Inspect a specific lane when a
-   decision needs fresh state; do not add a polling scheduler.
-5. Clarifications use the same lane and their actual original source ID.
-   Reconcile queue holds or uncertain delivery instead of replaying the task.
-6. Check the returned artifact and decisive proof before accepting the result.
-   HEAD may inspect evidence and perform an authorized acceptance check; the
-   Moonshot implementation and experiments remain with OMP.
+Reuse the selected, correctly bound OMP lane or start one with engine `omp`
+and an authorized native preset or model. Put the search below in the **initial
+brief**, not a workflow enum. OMP leads its own iterations within that assignment.
+Start already queues the task. Preserve lane and input IDs, reconcile holds or
+uncertain delivery and let progress reach HEAD without polling or replay.
 
-Use a genuinely supported next OMP assignment when the original bar is unmet,
-within the same scope and budget. Never turn a pause, a status question or a
-worker recommendation into new execution authority.
+## Challenge each result
+
+1. **Verify the gain.** Require OMP to rerun the decisive check at the real
+   entry point. HEAD inspects the artifact, command and observed result and
+   repeats an authorized acceptance check when available. Flag unverified claims.
+2. **Raise the next objective.** Compare the best verified result with the
+   original target. Ask what prevents a larger gain. A limit on one component
+   is not a limit on the whole system. Require **Next ambition**: a stretch
+   target justified by evidence, the strongest remaining approach, a check that
+   could refute it and any extra permission needed. For audits, challenge the
+   weakest premise. For `none`, require the alternatives ruled out.
+3. **Push past partial wins.** OMP tests the strongest remaining candidate with
+   the original target, updated baseline and rejected approaches. Do not settle
+   for a safe gain, an attempt count or an unsupported claim of impossibility.
+   HEAD challenges `none` against the evidence. A new assignment or clarification
+   requires an authorized original source ID under the same lane contract.
+
+Example challenge for a 10× target: "800 ms to 400 ms is 2×. The goal is still
+80 ms. What could remove the remaining 320 ms? Test the strongest alternative
+on the same workload and show that the outputs still match."
+
+Stop at the agreed goal unless the user requested further optimization. If no
+worthwhile candidate remains, report what ruled the others out. Pause at scope,
+permission or budget limits. A report, status question or pause never authorizes
+more work.
 
 ## Report
 
 Return **Target and baseline**, **Structural options or findings**,
 **Outcome and proof**, and **Remaining ceiling and risks**. State what OMP
 reported versus what HEAD independently checked, the original target's remaining
-gap, lane identity and any unresolved holds. A worker return alone is not proof.
+gap, lane identity and any unresolved holds. Include the strongest further
+target as a proposal under risks, not a new acceptance condition.
 
 Source: [upstream attribution](../superstack/ATTRIBUTION.md#moonshot).
