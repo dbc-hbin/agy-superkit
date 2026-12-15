@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Moonshot through an OMP lane
 
+Before the first decision, apply [turn entry](../super/references/agy-contract.md#turn-entry) with any active Superstack selection.
+
 AGY HEAD owns the user's target, challenges results and checks acceptance.
 Only a managed OMP lane runs Moonshot investigations, experiments and edits.
 This package provides neither a Moonshot agent nor a standalone execution path.

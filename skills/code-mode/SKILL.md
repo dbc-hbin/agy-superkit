@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Native code mode
 
+Before the first decision, apply [turn entry](../super/references/agy-contract.md#turn-entry) with any active Superstack selection.
+
 Use the built-in `run-workflow` instructions and current `run_workflow` tool
 description as the API reference. The plugin's [always-on rule](../../rules/AGENTS.md#code-mode-by-default)
 selects this path; `/code-mode` is an optional explicit entry. No bundled runner
@@ -15,7 +17,10 @@ or review-specific script is needed.
 
 1. Read the current workflow description's `call_tool` list and the selected
    tool's schema. Discover MCP tools through the native discovery interface;
-   do not copy a tool registry or assume every session exposes the bridge.
+   follow [native MCP dispatch](../super/references/agy-contract.md#session-scoped-mcp-connections).
+   The [operation examples](../super/references/agy-contract.md#code-execution)
+   are conditional, not a registry. If the bridge or a tool is absent, use only
+   the rule's permitted direct route and disclose material gaps.
 2. Pass exactly one of `Script` or absolute `ScriptPath`, plus `Description`,
    to `run_workflow`. Pass data in `Args` (available as `args`). Set `Cwd` only
    when a different absolute working directory is needed. A short operation may
@@ -66,7 +71,8 @@ No session collection runs by default.
 
 Use native `agent`, `parallel` and `pipeline` for actual independent assignments,
 following the built-in schema and [dispatch procedure](../run-parallel-work-batch/references/native-dispatch.md).
-Give each worker its scope, inputs and result schema; inherit the current model.
+Pass the [worker brief](../super/references/agy-contract.md#subagent-depth) in
+the prompt, not just the schema. Inherit the current model.
 For reviews, specify read-only scope and require findings plus evidence. Native
 agent completion is not verification of the deliverable.
 

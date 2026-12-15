@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # SUPER
 
+Before the first decision, apply [turn entry](references/agy-contract.md#turn-entry) with any active Superstack selection.
+
 Use the original request, scope and evidence as the work contract. Reading or
 quoting this skill does not start a goal. Continue authorized work through its
 actual completion; a completed slice is a progress update, not the whole result.

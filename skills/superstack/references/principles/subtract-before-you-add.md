@@ -11,6 +11,8 @@ Choose the first option that fully satisfies the required contract.
 
 For example, remove a duplicate registration at its owner if two handlers fire the same request. Keep validation for malformed input that can arrive at a real trust boundary. Exercise the original case and the nearest supported case. Revisit the choice when evidence invalidates the approach or the patch grows beyond it.
 
+Before the first write of a multi-file change, [preflight the set](../../../code-mode/references/patterns.md#preflight-a-change-set). A native edit may fail after earlier calls succeeded. Check the diff before planning another attempt.
+
 Use the same test for prompt changes. Cut redundant instructions and templates. Migrate consumers before deleting a reference that carries no unique guidance. Use [Audit agent guidance](../../../audit-agent-guidance/SKILL.md) when the request calls for evidence about removing agent instructions.
 
 [Source and license](../../ATTRIBUTION.md).

@@ -47,8 +47,8 @@ root with your own counts. The command does not read session history.
 
 `/code-mode` is an optional explicit entry. A normal request such as “compare
 these two modules and show the cancellation defects” already uses the default
-routing. No review wrapper, Python SDK, copied tool registry, custom evaluator,
-hook process or workflow daemon is shipped.
+routing. No review wrapper, Python SDK, copied tool registry, custom evaluator
+or workflow daemon is shipped.
 
 Direct calls remain available for workflow setup/control, host-required
 interaction and tools the bridge does not expose. A material capability gap is
@@ -60,6 +60,23 @@ This is an **always-on instruction policy**, not a hard tool-filtering gate.
 owner of that policy. The package does not hide native tools or rewrite calls
 with a hook. Provider adherence and live workflow execution require a live
 session; package validation alone does not establish them.
+
+## How a turn starts and finishes
+
+The [native PreInvocation hook](hooks.json) uses Node.js on PATH. When AGY
+reports invocation zero and a nonempty user input, it adds a short reminder
+pointing to [turn entry](skills/super/references/agy-contract.md#turn-entry).
+It does not copy the prompt, parse transcripts, save session state or start work.
+Later calls in the same invocation sequence add nothing. The rule still applies
+if the hook is disabled. [AGY retains injected messages](https://antigravity.google/docs/hooks/).
+
+Use `/superstack` to select the procedure while that instruction remains in
+context, or say “use Superstack for this comparison” for a bounded selection.
+Asking what it means does not select it. Skill commands stay explicit. A request
+to use a procedure tells the model to read its instructions, not run a command.
+Specialties recheck the selection before decisions. Workers receive a scoped
+brief rather than assuming parent context. Before delivery, the agent checks
+outstanding work and evidence. No Stop hook forces another turn.
 
 ## Moonshot through OMP
 
@@ -84,7 +101,7 @@ OMP process or replace the lane with an AGY child.
 | --- | --- |
 | Provider/model prompt profiles, payload adapters and model-specific code-mode chains | Excluded. AGY owns models and provider requests. |
 | Eval tool projection and custom MCP discovery | Replaced by the native workflow bridge and native MCP discovery; only currently advertised tools are callable. |
-| Decision-guidance context hooks | Portable policy lives in always-on rules; no hook process is needed. |
+| Decision-guidance context hooks | A stateless initial-invocation reminder points to the shared contract. Rules and skills guide decisions without rewriting provider requests. |
 | Branch-local Superstack toggle, filtered catalog and inherited child admission | No equivalent branch-state gate is implemented. Current authorized conversation selection and explicit worker briefs carry the procedure. |
 | Automatic SUPER goal creation and Plan mode transition | Skill expansion alone does not create a goal or enter native plan mode. Use the host's exposed controls. |
 | Stop/resume continuation commands and recovery hooks | No custom continuation engine. Native goals/cancellation own execution; Research/Graph artifacts retain evidence. One-for-one recovery parity is not claimed. |
@@ -117,7 +134,7 @@ agy plugin install /absolute/path/to/agy-superkit
 ~~~
 
 See [VERIFICATION.md](VERIFICATION.md) for executed checks and their limits.
-The package contains **0 agents, 0 hooks, 0 MCP servers and 0 sidecars**.
+The package contains **1 PreInvocation hook, 0 agents, 0 MCP servers and 0 sidecars**.
 Long Frontend and Visual QA entries retain their procedures in linked references
 to stay within AGY's native entry-size limit.
 

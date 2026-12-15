@@ -49,7 +49,7 @@ Use [Reflect on Mnemopi memory](../SKILL.md) for evidence and persistence decisi
 }
 ```
 
-Only successful observed writes belong in memoryChanges/skillChanges. Record failed or unavailable operations in issues; intended changes are not completed ones. An unavailable returned memory id is null and the actual success receipt explains that limitation. A no-op has empty changes, skill operation none, skipped reasons, and no commit.
+Only successful observed writes belong in `memoryChanges` or `skillChanges`. Put unpersisted proposals and their reasons in `skipped`. Report missing capabilities, failures and unknown outcomes in `issues`. Use a null `memoryId` only when a success receipt lacks an ID. For no writes, return an empty `memoryChanges` array, skill operation `none`, empty targets and receipts, and `no commit`.
 
 ## Draft a managed workflow
 

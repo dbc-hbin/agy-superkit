@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Visual QA
 
+Apply [turn entry](../super/references/agy-contract.md#turn-entry) before scoping captures.
+
 Verify the actual rendered surface against the user's intent, applicable platform rules and
 the reference when one exists. A successful build, source review or image-diff number does not
 establish visual or behavioral correctness. This skill supplies the method and a local evidence
@@ -38,9 +40,8 @@ matched. Never fabricate a before capture or resize evidence to force a passing 
 
 ## Execution and evidence
 
-Use the [native capability guide](../code-mode/SKILL.md) and
-[host contract](../super/references/agy-contract.md). The actual assigned worker must be able
-to inspect its images and sources. A native child does not gain managed HEAD/lane authority.
+Follow the [native capability guide](../code-mode/SKILL.md). Check that each assigned
+worker can inspect its images and sources.
 Use one operator per shared page/window. Report an unavailable required capture, image tool,
 independent reviewer or authenticated session as a capability gap.
 

@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Programming
 
+Apply [turn entry](../super/references/agy-contract.md#turn-entry) before choosing the implementation or review approach.
+
 **You own this code.** Fit new behavior into the structure that is there and leave no duplicate or dead code behind. Report defects outside the changed code rather than widening the change.
 
 ## Before writing: load the matching references
@@ -31,7 +33,7 @@ Resolve these resources relative to this skill directory using the advertised fi
 
 **Debloat the proposed change, not the branch.** Apply the host's advertised pre-edit procedure, or read the [ordinary pre-edit procedure](references/pre-edit.md) if no route is advertised. Report unrelated cleanup instead of editing it. Reuse project tools for repeatable transformations or reproductions instead of writing a script by default.
 
-- **Structural search and edits:** Use an advertised structural or language-server tool when available. Otherwise use the project's installed AST tooling through `run_command`, with its actual schema, or make a scoped edit through `edit_file`. Do not assume `ast_grep`, `ast_edit` or an LSP tool is bundled. A text match alone does not prove symbol identity.
+- **Structural search and edits:** Prefer advertised structural or language-server tools. Otherwise use installed project AST tooling through an advertised command tool or inspect the definition and callers in context. A text match alone does not prove symbol identity. [Preflight changes](../code-mode/references/patterns.md#preflight-a-change-set) before using the available edit tool.
 - **LSP recovery:** Check server status and the project's existing configuration first. An empty result while indexing or after startup failure is not proof of absence. Verify on a real source file before retrying the original operation. If the server is unavailable, report the gap and use read-only text or AST inspection where safe. Do not invent configuration schemas. Obtain explicit authorization before installing packages or changing user-level settings.
 
 **Compare designs when ownership is at stake.** If a plausible design moves a boundary or changes who owns mutable state, or the same workaround keeps recurring, read [Compare design ownership](references/implementation-decisions.md#compare-design-ownership). A local function change needs no design document; a plan or comparison does not authorize product edits.

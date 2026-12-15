@@ -4,7 +4,7 @@ The session delta must contain only the real fix, its owner regression where app
 
 ## Phase 9 - Walk the ownership journal
 
-Read the journal and current contents before every cleanup. Remove only instrumentation hunks you inserted via edit. Never git checkout/restore/reset a whole shared file, never wildcard-delete scratch files, never pkill by command name. For a saved original hunk, match its current context and apply the smallest owned reversal; if user edits overlap, preserve them and resolve the conflict explicitly.
+Read the journal and current contents before every cleanup. Remove only your instrumentation hunks with the advertised edit tool. Never git checkout/restore/reset a whole shared file, never wildcard-delete scratch files, never pkill by command name. For a saved original hunk, match its current context and apply the smallest owned reversal; if user edits overlap, preserve them and resolve the conflict explicitly.
 
 Terminate the debugger session; stop only task-owned async process handles. Attached user processes stay alive unless termination was explicitly authorized. Inspect session state/process identity and the exact listener port after cleanup. End only task-owned browser/GUI sessions and profiles without clearing signed-in user data. Restore scoped env overrides to prior values; prefer command-scoped env so restoration is automatic. Remove exact journal-owned fixtures, scratch Ghidra projects, extracted bundles, hooks/shims and core dumps only after ownership confirmation and under host file-deletion policy. Never remove existing global caches, user traces, or certificates by common name.
 

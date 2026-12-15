@@ -1,5 +1,7 @@
 # Separate before serializing shared state
 
+In AGY, parallel calls and workers sharing a workspace can write the same files. Use disjoint ownership or an advertised isolated workspace. Return a patch or durable output before an ephemeral checkout disappears. Sequence shared writes and inspect partial effects after cancellation.
+
 Before adding a lock or queue, trace each reader and writer to the physical write unit. Identify which read, decision and write can overlap. Two workers replacing the same file still share a write target even if they change different fields.
 
 - For independent facts, publish to separately writable keys, files, branches or objects. Combine them at the reader and check that aggregation does not introduce another shared rewrite.

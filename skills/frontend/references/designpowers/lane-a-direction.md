@@ -23,7 +23,7 @@ Prepend this lane to a `/super-plan` planning prompt when the work is UI, UX, pr
 
 ```text
 Load Lane A Direction & Discovery. Use designpowers only as design-process context.
-`/super-plan` remains the planner and must write the final `doc/plans/<slug>.md`.
+[SUPER Plan](../../../super-plan/SKILL.md) owns the canonical plan and its delivery.
 
 Before planning, extract or infer:
 - problem statement, primary users, constraints, out-of-scope
@@ -44,8 +44,8 @@ Add design-specific acceptance criteria to the `/super-plan` plan:
 
 Lane A passes only when the plan has inspectable design context, not vague intent. Required evidence:
 
-- `doc/plans/<slug>.md` names the design brief, personas, success criteria, constraints, and owner decisions.
-- `doc/frontend-design/state.md` contains or references the current brief summary, personas, design principles, taste signals, decisions log, open questions, and design debt register.
+- The canonical plan names the design brief, personas, success criteria, constraints, and owner decisions.
+- When project record edits are authorized, `doc/frontend-design/state.md` contains or references the current brief summary, personas, design principles, taste signals, decisions log, open questions, and design debt register.
 - The plan's verification entries include real-surface QA expectations for UI work, plus persona or ability-spectrum checks for affected flows.
 - Any adopted default is named with the reason it was safe to default instead of asking the user.
 

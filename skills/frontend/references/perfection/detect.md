@@ -6,7 +6,7 @@ It needs a rendered page and catches what source cannot show: a 4.2:1 table head
 
 ## Default web scan
 
-Set `FRONTEND_DIR` to the absolute `frontend` directory, two levels above the directory containing this `detect.md`. Use the observed file path from `read`; standalone Visual QA opens this bundled document directly and does not need to load the `frontend` skill. Do not assume that `FRONTEND_DIR` is set. Run:
+Set `FRONTEND_DIR` to the absolute `frontend` directory, two levels above the directory containing this `detect.md`. Use the absolute path reported by the file reader; standalone Visual QA opens this bundled document directly and does not need to load the `frontend` skill. Do not assume that `FRONTEND_DIR` is set. Run:
 
 ```bash
 bun "$FRONTEND_DIR/scripts/detect/cli.ts" --reflow --json <url-or-html-files>

@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # SUPER Run
 
+Before the first decision, apply [turn entry](../super/references/agy-contract.md#turn-entry) with any active Superstack selection.
+
 Use the user's selected plan within its authorized scope. AGY owns execution,
 permissions, native progress, goals and child lifecycles; this skill adds no
 scheduler or run database. See the [AGY contract](../super/references/agy-contract.md).

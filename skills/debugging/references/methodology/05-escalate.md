@@ -22,7 +22,7 @@ Escalation is for genuine ambiguity, not for skipping investigation. Most "shoul
 
 ## Escalation format
 
-Keep it short. Evidence-dense. One decision, not a status update. The main session uses native blocking `ask` when exposed, with the evidence and options below. If unavailable, ask directly in chat and await the answer. A worker returns the missing decision to the lead instead of asking the user.
+The lead asks for one decision using [native decision forms](../../../super/references/agy-contract.md#native-decision-forms). If no question interface exists, ask in chat. A chat answer cannot replace a required approval. Workers return missing decisions to the lead.
 
 ```markdown
 ## Decision needed

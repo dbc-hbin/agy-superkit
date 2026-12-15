@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Data Scientist: Hybrid-Engine Data Processing
 
-Resolve references from this skill directory through the advertised file-reading tool. Follow sibling Markdown links for other skills. Native slash discovery and gateway command admission are separate; a skill label is not a shell command.
+Apply [turn entry](../super/references/agy-contract.md#turn-entry) before choosing where to run a query.
 
 Answer data questions through the cheapest engine and surface that can prove the answer, and
 decide where the computation should live before touching the data.

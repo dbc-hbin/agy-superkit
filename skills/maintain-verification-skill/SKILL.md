@@ -13,7 +13,7 @@ Keep maintenance edits in the verifier's own guide, feature map and harness. Rec
 ## 1. Audit the feature map and source
 
 1. Match the index to its feature files and correct missing, extra, duplicate or dead entries; don't add a generated inventory.
-2. Read the source for every feature file. Use one read-only worker per file in parallel when native delegation and capacity allow; otherwise collect the same per-file receipts sequentially. Readers neither edit nor drive. Each returns the user-facing behavior, source entry points, likely drift with citations (or none), and one concise live recipe.
+2. Read the source for every feature file. Group files that share an implementation. Parallelize independent reads and [delegate](../super/references/agy-contract.md#subagent-depth) only distinct investigations. Readers neither edit nor drive. For each file, record the user-facing behavior, source entry points, likely drift with citations (or none), and one concise live recipe.
 3. Reconcile every receipt before driving. Spot-check cited drift and merge overlapping recipes into as few app states as practical without losing coverage. Look through recent changes for missing user-facing features; require a concrete source path before adding one.
 
 ## 2. Drive, diagnose and re-prove

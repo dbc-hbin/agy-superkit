@@ -6,6 +6,8 @@ Apply this decision to a state-changing operation that may retry, replay or resu
 2. Enumerate each interruption that could leave a different state. For locks, temporary files, half-written records and job claims, identify what distinguishes abandoned state from live work and how the next attempt reconciles it. For a file replacement, write a temporary file on the same filesystem and atomically rename it where supported.
 3. Submit the same logical request twice and count effects at the real consumer. Interrupt at distinct commit boundaries where feasible, including a partially completed operation and a committed effect whose acknowledgement was lost. Retry with the same identity and verify committed effects occur once and missing effects complete. Submit two independent requests with equal payloads and distinct identities to check both take effect.
 
-Use a test surface that contains the effects. For a queue submission, count accepted jobs for the replay and independent requests. If the consumer or an interruption cannot be observed, identify the unverified boundary.
+Use an authorized test surface that contains the effects. Never replay a live AGY job to test idempotence. Reconcile the original native task or lane identity and actual outputs first. A timeout, lost acknowledgment or partial parallel failure does not prove nothing ran. A refusal or cancellation stops the operation.
+
+For a queue submission, count accepted jobs for the replay and independent requests. If the consumer or an interruption cannot be observed, identify the unverified boundary.
 
 [Source and license](../../ATTRIBUTION.md).

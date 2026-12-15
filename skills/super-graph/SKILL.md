@@ -9,6 +9,8 @@ metadata:
 
 # SUPER Graph
 
+Before the first decision, apply [turn entry](../super/references/agy-contract.md#turn-entry) with any active Superstack selection.
+
 Use for explicitly requested dependency-ordered work. Current native AGY instructions own execution, delegation, roles/models, tools, waiting and verification; see the [host authority boundary](../super/references/agy-contract.md). This skill adds durable graph state, not a DAG SDK or orchestration API. Independent work without graph dependencies needs no SUPER Graph state. Bare SUPER does not activate it.
 
 ## Run identity and ownership

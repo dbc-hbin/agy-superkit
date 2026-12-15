@@ -1,10 +1,10 @@
 # Phase 0 + 1 - Environment assessment and journal setup
 
-Runtime truth starts with identifying the actual process, launcher and working inputs. Discover and read the manifest (Python pyproject/requirements/lock, JS package.json/tsconfig, Rust Cargo/toolchain, Go go.mod, native build configuration), then read the matching runtime reference before attaching. Use find/glob/read for discovery and inspection, grep for literals, and LSP for definitions/callers.
+Runtime truth starts with identifying the actual process, launcher and working inputs. Discover and read the manifest (Python pyproject/requirements/lock, JS package.json/tsconfig, Rust Cargo/toolchain, Go go.mod, native build configuration), then read the matching runtime reference before attaching. Use advertised file search and reading tools. Prefer symbol references when available. Confirm text matches against definitions and callers.
 
 ## Phase 0 - Map the ground truth
 
-Record runtime version, interpreter/binary path and launch command; debug/app ports and existing instances; source maps/DWARF and loaded source paths; required config/env/auth; existing failing test or exact reproduction; watchers and supervisors. Do not stop an existing user process to make room. Use an owned port/profile or attach to the identified process with the authorized scope. Disable only task-owned watchers that would invalidate the session.
+Inspect launch scripts, dependencies, profile flags and source maps. Check installed runtime and adapter versions with the advertised command tool. Record runtime version, interpreter/binary path and launch command; debug/app ports and existing instances; source maps/DWARF and loaded source paths; required config/env/auth; existing failing test or exact reproduction; watchers and supervisors. Do not stop an existing user process to make room. Use an owned port/profile or attach to the identified process with the authorized scope. Disable only task-owned watchers that would invalidate the session.
 
 Bound every observation: stack levels, variable offset/count, byte count, disassembly instruction count, targeted log ranges. Page more only when necessary. An uncertain process identity, missing config, or pending breakpoint is not readiness to investigate the app.
 

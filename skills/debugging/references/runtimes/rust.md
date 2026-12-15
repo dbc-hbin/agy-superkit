@@ -11,7 +11,7 @@ Covers `cargo`, `tokio`, panics, and the fact that you usually don't actually ne
 
 ## Environment detection (Phase 0)
 
-Discover manifests with find/glob and read their actual launch scripts, dependencies, profile flags and source maps. Probe the selected runtime/adapter versions via bash. Check only the observed listener ports with lsof and identify existing owners; do not kill them. Use grep for source literals and LSP for symbol/caller inspection. Read [DAP capability](../tools/dap.md) before launch/attach.
+Follow [environment setup](../methodology/00-setup.md#phase-0---map-the-ground-truth) and check [DAP capability](../tools/dap.md) before a debugger launch or attach.
 
 ---
 

@@ -9,6 +9,8 @@ metadata:
 
 # SUPER Research
 
+Before the first decision, apply [turn entry](../super/references/agy-contract.md#turn-entry) with any active Superstack selection.
+
 ## Activation and authority
 
 Activate only on an explicit `/super-research` or `super-research` invocation, including equivalent invocations selected by the host, or an explicit request for exhaustive research or deep investigation in any language (including the `ultradebate` and `hyperdebate` research requests). Ordinary questions, debugging, and another workflow's context gathering do not activate it; bare SUPER does not select it. On activation include `SUPER RESEARCH MODE ENABLED!`.
@@ -46,7 +48,7 @@ Cover each meaningful axis and source territory; scale breadth to the question r
 
 Choose source access explicitly, including when this skill is invoked directly without the shared SUPER policy. Use the advertised native web search and URL/file-reading capabilities for discovery and source retrieval; follow the actual tool schemas. Before reading JavaScript-rendered content, driving controls, capturing page evidence or accessing an authorized account view, read [browser](../browser/SKILL.md) and its applicable references, then use the active host-selected browser. For blocked, incomplete, historical or platform-specific sources, use [source evidence](../browser/references/source-evidence.md) to verify coverage and provenance.
 
-For delegated web collection and expansion, give the child its source URLs or territory, applicable source-access references, permitted actions and expected evidence. For browser assignments follow [delegated page work](../browser/SKILL.md#delegated-page-work), or keep the observation with the lead if no worker can perform it. Collection workers research their axis and return evidence; they do not activate this orchestration workflow or create another journal.
+For delegated web collection and expansion, include in the [worker brief](../super/references/agy-contract.md#subagent-depth) its source URLs or territory, applicable source-access references, permitted actions and expected evidence. For browser assignments follow [delegated page work](../browser/SKILL.md#delegated-page-work), or keep the observation with the lead if no worker can perform it. Collection workers research their axis and return evidence; they do not activate this orchestration workflow or create another journal.
 
 For a browser-derived claim, inspect the rendered material and relevant document/frame or scroll region, then retain attributable text/HTML, response evidence or screenshots as the claim requires. Record the actual URL, access time, browser/backend, account scope and page state with the observation. A visible excerpt does not establish the unseen rest of a long page or paginated dataset. Preserve relevant captures privately through the host's file tools, release owned tabs after collection, and return precise access/coverage gaps. Rendered HTML can be supplied to the existing format extractor as a saved file; do not invent a browser snapshot/import command.
 

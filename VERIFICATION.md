@@ -1,5 +1,20 @@
 # Verification
 
+## Turn guidance after v0.1.0
+
+The current package includes one native [PreInvocation hook](hooks.json).
+Run `npm run check` for the native inventory, configured command, decision rows
+and linked procedures. To inspect the hook offline from the plugin root:
+
+~~~sh
+printf '%s' '{"hookEventName":"PreInvocation","invocationNum":0,"lastUserInput":"Compare these"}' | node scripts/turn-entry.mjs
+~~~
+
+Expect one `injectSteps` system message referencing the installed turn contract.
+Change the number to 1 for the empty response `{}`. This exercises the command,
+not AGY delivery, compaction, a live child or provider compliance. The following
+sections describe previous revisions, not the current hook count.
+
 ## Native code-mode revision after 2bec0f6
 
 The [guide](skills/code-mode/SKILL.md) now uses a native read-only workflow

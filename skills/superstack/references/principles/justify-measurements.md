@@ -1,5 +1,7 @@
 # Justify a measurement
 
+For AGY workloads, separate submission time from completed work. An async receipt is not a timing sample. Record unavailable counts as unknown and distinguish [projected bytes](../../../code-mode/references/measurement.md) from tokens, latency and cost.
+
 Before collecting data, write down the decision, the result that would change it and the noise floor. If the spread across comparable runs exceeds the apparent effect, report that the difference was unresolved.
 
 For performance, follow the [benchmark checklist](../../../debugging/references/methodology/benchmark-checklist.md). Ask what prevents the result from doubling. Identify a limiting resource or code path from profiles or counters collected during the run.

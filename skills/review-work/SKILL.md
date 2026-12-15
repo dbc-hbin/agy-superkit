@@ -48,7 +48,9 @@ Record verification selected from the task, native capabilities and project requ
 
 ## Phase 2 - Fresh independent review
 
-After QA capture, obtain fresh read-only assessment of the required scopes under the live dispatch contract. Use a compatible advertised specialist when one covers the review; otherwise assign a native read-only worker with the required tools and a self-contained charter. Do not assume an OMP `reviewer` or `security-reviewer` role exists. Preserve specialist native formats; custom JSON never justifies bypassing a matching specialist. Assessors cannot implement fixes, modify inputs, spawn agents or substitute for root QA. Supply self-contained scope/diff, goal/constraints/background, current input identity, history findings, relevant paths, QA matrix and existing artifacts. Missing required specialist capability is a gap. Use the [native dispatch procedure](../run-parallel-work-batch/references/native-dispatch.md) and [native workflow agents](../code-mode/SKILL.md#delegate-only-reasoning-work) for actual execution. The data schema below is only the parent's receipt contract:
+After QA capture, use the [native dispatch procedure](../run-parallel-work-batch/references/native-dispatch.md#2-fan-out) for fresh read-only assessments. Prefer a compatible advertised specialist. Otherwise use a fresh native worker with the required tools. A missing required specialist remains a gap. Do not reuse the implementer's conversation or a previous reviewer's session.
+
+Before launch, give each assessor a [self-contained brief](../super/references/agy-contract.md#subagent-depth) with the Phase 0 goal, exact constraints, background, history findings, assigned scope, final content identity, diff and readable source paths. Include the root's QA matrix, artifact paths and the complete checklist below. Require evidence for coverage, findings and gaps in the specialist's own format. Stop at the assessment. No edits, delegation or replacement of root QA.
 
 The receipt schema below belongs to the parent. Preserve the reviewer's raw terminal response and derive the receipt from its actual findings, assessment and coverage plus the parent's bound input identity and QA records. A native no-findings result is not automatically APPROVE: the parent must establish that the requested scope and applicable QA were covered. Do not invent a reviewer confidence, finding, checked criterion or approval that the response does not support. Missing substantive coverage leaves the gate INCONCLUSIVE; JSON formatting alone is not a failed review.
 
@@ -72,12 +74,7 @@ const reviewReceiptSchema = {
 
 ```
 
-Give the native worker the actual root-owned input artifact path, original goal, constraints,
-current content identity, diff/source paths, QA matrix, no-edit/no-delegation scope and a stop
-condition. Record the actual worker identity rather than inventing a category or model pin.
-Normalize only its terminal response against `reviewReceiptSchema`; confidence stays null
-when absent. Keep raw output and distinguish parent normalization from the reviewer's words.
-A valid schema cannot approve a stale tree or nonexistent evidence.
+Record the actual worker identity and normalize only its terminal response against `reviewReceiptSchema`. Leave confidence null when absent. A valid schema cannot approve a stale tree or nonexistent evidence.
 
 ### Reviewer checklist (complete, not a subset)
 
@@ -102,9 +99,9 @@ Audit existing proof first. If a material suspicion remains, name only the missi
 
 ## Phase 3 - Collect receipts and cleanup
 
-Track actual returned assessment ids and their assigned scopes in the root's pending set. Retain terminal raw responses and normalize supported assessments into the parent-owned receipt; remove only terminal entries. Messages, acknowledgements, silence, timeout and running snapshots are not verdicts. Unsupported coverage remains unresolved. Do not replace a live assessor merely because it is slow.
+Track each required scope with the native identity actually returned. For a workflow batch, map results to the assigned inputs in input order. Use the [native wait contract](../super/references/agy-contract.md#waiting-for-native-results). Retain terminal raw responses and normalize supported assessments into the parent-owned receipt; remove only terminal entries. Messages, acknowledgements, silence, timeout and running snapshots are not verdicts. Unsupported coverage remains unresolved. Do not replace a live assessor merely because it is slow.
 
-After terminal failure or missing substantive assessment, retain current QA; permit at most one replacement for each failed assessment scope with the exact failure context. An explicit native review group does not reset this bound. Do not respawn merely because native output is not workflow JSON. Authorized fixes require fresh affected review with the delta and updated evidence. Report unresolved evidence or capability gaps as INCONCLUSIVE; accepting a disclosed gap does not turn it into PASS.
+After terminal failure or missing substantive assessment, retain current QA; permit at most one authorized replacement for each failed assessment scope with the exact failure context. A batch failure does not reset this bound or authorize retrying a denial or cancellation. Do not respawn merely because native output is not workflow JSON. Authorized fixes require fresh affected review with the delta and updated evidence. Report unresolved evidence or capability gaps as INCONCLUSIVE; accepting a disclosed gap does not turn it into PASS.
 
 For review-only requests, root fixes require separate authorization; for an explicit review-and-fix request, apply only the minimal confirmed blocker fixes described above. Changed content stales dependent QA and approval. Run affected QA/checks and collect a fresh review after fixes. Stop only root-owned service/browser handles, preserve requested artifacts and cleanup receipts; optional owned worktree cleanup waits for terminal reviewer collection and must preserve user work. No force removal.
 

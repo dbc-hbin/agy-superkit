@@ -1,0 +1,11 @@
+{
+  "superkit-turn-entry": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./scripts/turn-entry.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

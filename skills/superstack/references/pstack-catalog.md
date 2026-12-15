@@ -66,6 +66,11 @@ The original `typescript-best-practices` now lives in [Programming's TypeScript 
 
 ## Decision principles
 
+All 24 references use the [AGY execution contract](../../super/references/agy-contract.md#code-execution).
+Read matches before deciding or dispatching, including during specialty work.
+Pass applicable decisions in the [worker brief](../../super/references/agy-contract.md#subagent-depth).
+A principle describes a choice, not a tool grant, approval or instruction to resume.
+
 Start with the choice you are authorized to make. Use the table to find procedures that bear on that choice, not to match words in the prompt or check off principles. Read only matches. Different choices can call for different references, and none may match. Read a match in full using its relative link from this catalog. A full body already read or delivered counts for an unchanged decision. A table entry does not. The source ID is `principle-<filename stem>` unless an original ID is shown.
 
 “Check the CI failure” and “Investigate why CI failed” pose the same question: which step first failed, and which later failures were consequences? Read [fix-root-causes](principles/fix-root-causes.md) to trace the cause, not to authorize an edit. A later “Fix it and add a regression test” changes the decision: follow the pre-edit route, then use [test-behavior-not-implementation](principles/test-behavior-not-implementation.md) to choose what failure the test must catch.

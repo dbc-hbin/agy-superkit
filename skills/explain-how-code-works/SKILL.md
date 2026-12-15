@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Read the code to give a senior engineer unfamiliar with this part of the project a mental model they can use to start working in it. Do not change it. If the question could refer to several paths, state your interpretation and proceed so the user can redirect you.
 
-Have one read-only native worker explore and draft the explanation in one pass when available, or do both yourself. Give the investigator the user's question and the following brief. Present their explanation with only light edits for clarity and conversation context.
+Trace a single path yourself. If a separate investigation would help, give a [read-only worker](../super/references/agy-contract.md#subagent-depth) the user's question, that path and the brief below. Check the cited code before integrating the explanation.
 
 1. Start with a real input or entry point. Follow it through the code that owns the decision and across relevant process, module, or storage boundaries. End at what the caller or user sees. Trace the exact path for the case they asked about.
 2. Name who owns each important state change. Explain inputs, outputs, invariants, and relevant failure branches. For a placement question, show which layer already owns the rule, how its callers depend on it, and why that supports the recommended placement.

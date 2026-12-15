@@ -12,14 +12,11 @@ data, prompts, labels, or study operations. Begin with exactly one verdict line 
 line and do not restate the verdict later in the report. A favorable score is not itself evidence
 of integrity.
 
-Use the advertised native read tools under the host and project permission rules. This skill does not
-change tool access, delegation roles, approval requirements or native modes. Missing evidence stays
-explicitly unresolved; do not infer permission to collect restricted data.
+Use [native code mode](../code-mode/SKILL.md) for permitted reads. Before delegating an independent audit slice, give the assessor a read-only [subagent brief](../super/references/agy-contract.md#subagent-depth) with the claim, permitted sources and evidence to return. Keep the single verdict with the lead. Missing evidence stays unresolved. Do not collect restricted data to fill a gap.
 
 ## Route correctly
 
-- **NOT for code review:** route implementation, correctness, security, or maintainability review to
-  [review-work](../review-work/SKILL.md).
+- **NOT for code review:** use [review-work](../review-work/SKILL.md) for an explicit completed-work gate only. For a scoped correctness or compatibility claim, use [change-risk](../review-work/references/change-risk.md).
 - **NOT for data processing:** route cleaning, transforming, joining, modeling, or analyzing data to
   [data-scientist](../data-scientist/SKILL.md).
 - Use this skill for the independence and validity of the measurement setup, not for producing a

@@ -6,16 +6,16 @@ disable-model-invocation: true
 
 # Superstack
 
-This is the complete Superstack procedure for AGY. Reuse it for an unchanged decision.
+Apply [turn entry](../super/references/agy-contract.md#turn-entry) first. A bare `/superstack` selects this method for the current conversation while retained, not a persistent branch setting. For `/superstack off` alone, acknowledge the opt-out without starting work. A request to use Superstack for one task does not select it for an unrelated task.
 
 ## Route the request
 
 1. Identify the goal, target and constraints. Preserve the chosen workflow and order. Explanation, diagnosis, comparison and review authorize no product edits; scoped prototypes, reproductions and evaluations may create disposable evidence. Mode-only, status and continuation messages are not new tasks.
 2. Choose the narrowest workflow from native skill descriptions or the table below. Read its full current procedure before use. Native expansion or a full body already delivered counts; reuse it for an unchanged decision. Add skills only for a distinct contract.
-3. Read packaged files through the advertised native file tool, resolving links relative to their containing file or using an observed absolute path. Resolve links from the document containing them, dropping heading fragments from read paths. References are not commands: do not replay slash commands or substitute a same-name package for an unavailable source.
+3. Read packaged files through [native code mode](../code-mode/SKILL.md) when supported. Resolve links relative to their containing file, dropping heading fragments. References are not commands: do not replay slash commands or substitute a same-name package for an unavailable source.
 4. Before the first substantive choice, consult the [decision-principle table](references/pstack-catalog.md#decision-principles). Match the decision you must make, not words in the request. Read only matching references in full before deciding or delegating; no match is fine. Reuse a full body for an unchanged decision. Revisit the table when the task moves to a different decision or new evidence changes the choice. Follow the host's pre-edit route. If a needed reference is unavailable, report the limit.
-5. Use AGY native subagents or Dynamic Workflows for useful distinct slices. Moonshot engineering is delegated only through the managed OMP lane skill. Brief each with goal, input, ownership, completion proof and this reply contract. Explicitly supply applicable policy and full procedure text the worker cannot discover; respect its tool permissions. Use configured roles, models, effort and host limits. Verify required terminal results; the lead owns integration and distinguishes worker-reported decisions from its own.
-6. Lead with the requested outcome, checks and limits; distinguish observation from inference. Apply [Unslop](../unslop/SKILL.md) to prose and [Technical writing](../technical-writing/SKILL.md) to docs, PRs and commits. In the closing section, name only principles and skills read in full and applied to a substantive choice this turn. For each, state the choice it changed or confirmed and the evidence or remaining limit. Preserve requested schemas and closing sections. Omit the note if no procedure shaped a choice or exact output leaves no place for it. Do not count a worker's read as your own or invent choices for status or mode-only replies.
+5. Give useful independent assignments to native AGY subagents or Dynamic Workflows using the [worker brief](../super/references/agy-contract.md#subagent-depth). Keep Moonshot on a managed OMP lane. Verify terminal results and distinguish worker evidence from your own.
+6. Lead with the requested outcome, checks and limits. Distinguish observation from inference. Apply [Unslop](../unslop/SKILL.md) to prose and [Technical writing](../technical-writing/SKILL.md) to docs, PRs and commits. If a principle or skill you read in full changed or confirmed a substantive choice this turn, you must report it in the closing section. Name each one and state what you chose because of it, with evidence or a remaining limit. A list of checks alone is not enough. Include earlier reads you applied again this turn, not unused reads or a worker's reads. Preserve requested schemas and closing sections. Omit this report only if no such choice was made or the exact output format precludes it.
 
 ## Pick the playbook
 
@@ -58,7 +58,7 @@ Inspect the actual input and real consumer, then state the observable done condi
 
 ### Boundaries and help
 
-Superstack selects a method. It does not create a goal, change native mode, resume paused work or start unattended execution. Use SUPER Run, Graph or Research only when explicitly selected. Retain the current workflow's state owner; consult the [AGY contract](../super/references/agy-contract.md) only for an unresolved host behavior.
+Superstack selects a method. It does not create a goal, change native mode, resume paused work or start unattended execution. Use SUPER Run, Graph or Research only when explicitly selected. Retain the current workflow's state owner; use the [AGY execution contract](../super/references/agy-contract.md#code-execution) for supported tool routes.
 
 Follow current project rules, user authorization and live tool schemas. Use ordinary reversible defaults inside that scope and carry authorized work through verification. Respect approvals for consequential actions without asking again for authority already given. Upstream Cursor agents, model slugs, installers, transcript paths and watchers are not dependencies of this plugin.
 

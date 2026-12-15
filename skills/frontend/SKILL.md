@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Frontend
 
-Resolve references relative to this skill directory through the advertised file-reading tool. Follow sibling Markdown links for other skills. Skill labels are not shell commands; gateway command admission is separate from native AGY discovery.
+Apply [turn entry](../super/references/agy-contract.md#turn-entry) before routing UI work.
 
 This file is a router, not a rulebook. The rules live in four rulesets under `references/`, and reading them is the work, not the preamble to it. Before touching any file, name the references the request routes to and the one reason each is needed, then read exactly those. Declaring the set first is what makes the choice reviewable: a reference you never named is one you decided to skip, and a reference you named but never opened is a gap you still owe. Freestyling past the routed set produces the generic AI-slop output this skill exists to prevent.
 
@@ -67,7 +67,7 @@ choose one of these branches before UI code changes.
    Final QA for both runs `/visual-qa` in reference-fidelity mode: compare the actual UI against the reference pixel-by-pixel and verify the code is an extensible design-system implementation, not a screenshot-matched one-off.
 2. **Greenfield or explicit high-craft/design-system setup:** start with the brief and any existing project conventions. When a design decision remains open, use the lightest applicable source before writing `DESIGN.md`:
    - Use `references/design/_INDEX.md` to choose an applicable style or brand reference. Read a selected reference in full. Use `ui-ux-db` when you need palette, type, or domain options.
-   - Use `references/design/lazyweb.md` when you need examples from shipped products, or `references/design/stylegallery.md` when you need a spatial pattern. Follow the selected reference's retrieval and evidence steps. Use `read` for other static sources; use `../browser/SKILL.md` for live interaction or rendering.
+   - Use `references/design/lazyweb.md` when you need examples from shipped products, or `references/design/stylegallery.md` when you need a spatial pattern. Follow the selected reference's retrieval and evidence steps under [runtime constraints](references/runtime.md#research-and-audits). Use advertised web readers for static sources and `../browser/SKILL.md` for live interaction or rendering.
    - Use the image-first route when the brief calls for image concepts or when a visual decision needs images to compare. An explicit high-craft brief alone does not require image generation. Do not generate a competing target for a supplied reference.
    Record the sources you used, the decisions they informed, and the resulting project tokens and primitives in `DESIGN.md`. Order content by the visitor's task, not by the reference's visual symmetry. Do not copy brand assets or text. Run the Primitive Showcase Gate when `references/design/README.md` requires it.
 3. **Existing project with `DESIGN.md` or a component system:** read it, follow it, and update it before implementation only when the requested work needs a new token, primitive, state, motion rule, accessibility constraint, accepted debt, or reference-fidelity requirement. Existing rendered UI evidence is sufficient to establish taste direction for ordinary work.
@@ -101,7 +101,7 @@ Read the [reference catalog](references/catalog.md) when selecting a style/brand
 
 | Situation | Load |
 |---|---|
-| Brand/style not among the 70 in `references/design/`, or the user says "Open Design" | external design research with `read` for static sources or `../browser/SKILL.md` for advertised browser interaction/rendering under host routing; record provenance |
+| Brand/style not among the 70 in `references/design/`, or the user says "Open Design" | Use advertised web readers for static sources or `../browser/SKILL.md` for interaction or rendering. Record provenance. |
 | Driving a browser or native app for the Design QA phase | `../visual-qa/SKILL.md` plus `../browser/SKILL.md` for the advertised browser route. Desktop work needs an actual native UI capability or project/device tool; do not assume one is bundled. |
 | Pure TypeScript/logic work with zero visual surface | Follow the project's coding guidance; load only relevant skills actually available in AGY. |
 

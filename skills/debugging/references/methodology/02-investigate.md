@@ -62,7 +62,7 @@ If two hypotheses have identical distinguishing evidence, they aren't actually d
 
 ## Native investigation workers
 
-Use the [native dispatch procedure](../../../run-parallel-work-batch/references/native-dispatch.md)
+Use the [subagent depth](../../../super/references/agy-contract.md#subagent-depth)
 and [code-mode](../../../code-mode/SKILL.md) for independent evidence assignments. Keep one
 hypothesis per worker. Runtime State Inspector, Log Archaeologist, Reproduction Engineer and
 Trace Correlator are responsibilities, not installed agent names or task-schema fields.
@@ -88,9 +88,9 @@ The parent may normalize results to an object with `hypothesis`, `status`
 (confirmed/refuted/inconclusive), `observations` (source/value/interpretation), and `gaps`.
 A schema is an evidence contract, not permission to invent native tool arguments.
 
-Record actual returned child IDs and use native result collection or `manage_subagents` as
-advertised. Inspect terminal output and artifacts before declaring the assignment finished.
-Use `send_message` only for actual native child IDs within the assignment. A status snapshot,
+Follow [native result collection](../../../super/references/agy-contract.md#waiting-for-native-results).
+Inspect terminal output and artifacts before declaring the assignment finished.
+Use only advertised messaging for assigned children with confirmed IDs. A status snapshot,
 acknowledgement or timeout is not a terminal assessment; do not replay uncertain effects.
 
 ## Evidence capture discipline (both paths)

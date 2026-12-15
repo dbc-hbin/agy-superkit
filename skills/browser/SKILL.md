@@ -6,7 +6,10 @@ disable-model-invocation: true
 
 # Browser
 
-Read the current browser tool descriptions before the first operation. Use the browser route
+Apply [turn entry](../super/references/agy-contract.md#turn-entry) before selecting a connection.
+Read the advertised browser schemas before use. For MCP, follow
+[native discovery](../super/references/agy-contract.md#session-scoped-mcp-connections).
+Use the browser route
 advertised in this AGY session, or the user's explicitly selected installed integration. This
 skill supplies an evidence workflow, not a browser implementation. Do not assume an Eval
 prelude, Playwright objects, a relay, CDP attachment or desktop control exists.
@@ -39,14 +42,13 @@ action does not authorize switching tools, identities or accounts.
 
 ## Delegated page work
 
-Use [native dispatch](../run-parallel-work-batch/references/native-dispatch.md) only when useful.
+Follow [subagent depth](../super/references/agy-contract.md#subagent-depth) before dispatch.
 Give a child the exact source or criterion, allowed actions, required browser capabilities,
 authorized account/target, evidence paths and cleanup ownership. Include this skill and the
 specific reference as actual readable paths. Skill availability, browser handles and permission
 are separate facts; a child must verify its own advertised capability and access.
 
-Keep a single driver for shared state. A native AGY child is not a managed Superagent lane and
-does not inherit HEAD management authority. Return observed results and redacted artifact paths;
+Keep a single driver for shared state. Return observed results and redacted artifact paths;
 missing capabilities stay gaps or lead-owned work.
 
 ## Evidence and cleanup

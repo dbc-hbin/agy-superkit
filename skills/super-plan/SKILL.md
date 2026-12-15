@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # SUPER Plan
 
+Before the first decision, apply [turn entry](../super/references/agy-contract.md#turn-entry) with any active Superstack selection.
+
 Produce one grounded plan. A skill expansion does not activate native plan mode.
 Honor a reported native planning mode and its actual approval interface; otherwise
 return the plan under the user's existing read-only scope. Follow the

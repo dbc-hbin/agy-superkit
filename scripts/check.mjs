@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = realpathSync(resolve(dirname(fileURLToPath(import.meta.url)), '..'));
 const errors = [];
 const linkedMarkdown = new Set();
+const checkedMarkdown = new Set();
 const skills = `
   super superstack super-plan super-run super-research super-graph
   assess-change-impact audit-agent-guidance check-and-diagram-formal-models
@@ -93,14 +94,19 @@ function checkLink(file, line, raw) {
   if (statSync(path).isFile() && /\.md$/i.test(path)) linkedMarkdown.add(relative(root, path));
 }
 
-function checkMarkdown(file, active = true) {
+function checkMarkdown(file) {
+  checkedMarkdown.add(file);
   const text = readFileSync(join(root, file), 'utf8');
-  for (const [line, value] of visibleLines(text)) {
-    if (active) for (const match of value.matchAll(/\b(?:skill|help|local|agent):\/\/[^\s\x60"'<>()[\]{}]*/gi)) {
-      if (file !== 'skills/moonshot/references/omp-lane.md' || match[0] !== 'skill://moonshot') {
-        fail(file, `unsupported active URI ${match[0]}`, line);
+  if (!file.endsWith('/ATTRIBUTION.md')) {
+    // Procedures can put tool instructions inside fenced examples too.
+    for (const match of text.matchAll(/\b(?:skill|help|local|agent|proc|history|session|cfg|omp):\/\/[^\s\x60"'<>()[\]{}]*/gi)) {
+      const uri = match[0].replace(/[.,;:!?]$/, '');
+      if (file !== 'skills/moonshot/references/omp-lane.md' || uri !== 'skill://moonshot') {
+        fail(file, `unsupported active URI ${match[0]}`, text.slice(0, match.index).split('\n').length);
       }
     }
+  }
+  for (const [line, value] of visibleLines(text)) {
     const prose = value.replace(/(`+).*?\1/g, '');
     for (const match of prose.matchAll(/!?\[[^\]\n]*\]\(/g)) {
       checkLink(file, line, destination(prose.slice(match.index + match[0].length)));
@@ -119,7 +125,7 @@ try {
   if (result.error) throw result.error;
   const native = JSON.parse(result.stdout);
   if (result.status !== 0) fail('native validator', `exit ${result.status}${result.stderr ? `: ${result.stderr.trim()}` : ''}`);
-  const expected = { agents: 0, hooks: 0, mcpServers: 0, rules: 1, sidecars: 0, skills: 56 };
+  const expected = { agents: 0, hooks: 1, mcpServers: 0, rules: 1, sidecars: 0, skills: 56 };
   for (const [component, count] of Object.entries(expected)) {
     if (native.components?.[component] !== count) fail('native validator', `${component}: expected ${count}, received ${native.components?.[component]}`);
   }
@@ -132,6 +138,15 @@ try {
   }
 
   for (const name of ['agents', 'prompts', 'src']) if (existsSync(join(root, name))) fail(name, 'must not ship in the native plugin');
+  const hooks = JSON.parse(readFileSync(join(root, 'hooks.json'), 'utf8'));
+  const group = hooks['superkit-turn-entry'];
+  const handlers = group?.PreInvocation;
+  if (Object.keys(hooks).length !== 1 || !Array.isArray(handlers) || handlers.length !== 1 ||
+      Object.keys(group).length !== 1 || handlers[0]?.type !== 'command' ||
+      handlers[0].command !== 'node ./scripts/turn-entry.mjs' || !Number.isInteger(handlers[0].timeout) ||
+      handlers[0].timeout <= 0 || !statSync(join(root, 'scripts/turn-entry.mjs')).isFile()) {
+    fail('hooks.json', 'expected only the bounded native PreInvocation turn reminder');
+  }
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
   for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) {
     for (const name of Object.keys(pkg[field] || {})) {
@@ -142,6 +157,11 @@ try {
 
   inventory('skills', skills, (entry) => entry.isDirectory() || entry.isSymbolicLink());
   inventory('skills/superstack/references/principles', principles, (entry) => entry.isFile() && entry.name.endsWith('.md'));
+  const catalog = 'skills/superstack/references/pstack-catalog.md';
+  const routes = [...readFileSync(join(root, catalog), 'utf8').matchAll(/^\| \[.*?\]\(principles\/([\w-]+\.md)\)/gm)];
+  if (routes.length !== principles.length || principles.some(name => !routes.some(match => match[1] === name))) {
+    fail(catalog, 'each packaged principle needs exactly one decision row');
+  }
   for (const name of skills) {
     const file = `skills/${name}/SKILL.md`;
     if (!existsSync(join(root, file))) { fail(file, 'missing native entry'); continue; }
@@ -153,8 +173,7 @@ try {
     if (!/^disable-model-invocation:\s*true\s*(?:#.*)?$/m.test(frontmatter)) fail(file, 'explicit-only invocation must be preserved');
   }
   for (const file of ['rules/AGENTS.md', 'skills/super/references/agy-contract.md', 'skills/moonshot/references/omp-lane.md', 'README.md', 'README.ko.md']) checkMarkdown(file);
-  // Follow referenced Markdown too; historical notices are not active tool instructions.
-  for (const file of linkedMarkdown) checkMarkdown(file, false);
+  for (const file of linkedMarkdown) if (!checkedMarkdown.has(file)) checkMarkdown(file);
 } catch (error) {
   errors.push(error.message);
 }
@@ -163,6 +182,6 @@ if (errors.length) {
   console.error(`Package check failed (${errors.length}):\n${errors.map((message) => `- ${message}`).join('\n')}`);
   process.exitCode = 1;
 } else {
-  console.log('Package check passed: native AGY validation; 56 skills; 24 principles; 1 rule; no agents, hooks, MCP servers or sidecars.');
+  console.log('Package check passed: native AGY validation; 56 skills; 24 principles; 1 rule; 1 PreInvocation hook; no agents, MCP servers or sidecars.');
   console.log(`Active entry names, explicit invocation and local links through ${linkedMarkdown.size} referenced Markdown files are valid. Root AGENTS.md is contributor guidance only.`);
 }

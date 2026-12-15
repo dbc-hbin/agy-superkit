@@ -5,12 +5,47 @@ session, tools, model selection, permissions, goals, cancellation and compaction
 The separate Python SDK is not an extension API for the current CLI/ACP process.
 Use the live advertised capability and schema rather than an OMP tool spelling.
 
+## Turn entry
+
+Apply on the first decision of a user turn, a specialty switch or a resumed
+assignment. Reuse this contract when already in context. Read linked procedures
+through the live file capability, relative to the containing file, without URL
+fragments. Check for truncation and read remaining ranges before relying on them.
+
+1. Establish the current user request, limits, active native state and expected
+   result. A worker uses its assigned scope instead. Preserve explicit ordering.
+   Pause, cancellation, status and mode-only inputs do not launch or resume work.
+   After compaction or a handoff, first reconcile the retained request, selected
+   method, last verified inputs, open work, permissions and native task identities
+   with current state and existing work artifacts. Reopen missing instructions.
+   Never infer consent or a mode from a transcript, an artifact or a previous
+   reminder. If scope is unclear, resolve it before any dependent side effect.
+2. Respect the selected procedure and any opt-out. A clear instruction to use
+   a named skill in any language means read its packaged `SKILL.md`, not submit a
+   second command. Resolve the installed owner, not an arbitrary same-name file.
+   For example, "use Superstack to compare these" selects it for this request;
+   "what does Superstack do?" does not. An explicit continuing selection lasts
+   only as far as the retained instruction. `/superstack off` clears that selection,
+   not the task or native mode. A bare method selection needs no invented work.
+   For short follow-ups on the same task, keep the method but re-evaluate the
+   deliverable: "explain it" is read-only, then "fix it" adds a scoped edit.
+3. Map an explicit request for [planning](../../super-plan/SKILL.md), [executing a plan](../../super-run/SKILL.md),
+   [dependency graph work](../../super-graph/SKILL.md) or [exhaustive research](../../super-research/SKILL.md)
+   to that procedure. Ordinary questions, a passing mention, dependency tracking
+   or looking up a fact are not such requests. Keep [Moonshot](../../moonshot/SKILL.md)
+   on the authorized managed OMP route only. Respect narrower skill triggers.
+4. With [Superstack](../../superstack/SKILL.md) active, retain that policy inside
+   the specialty. Before choosing or delegating, consult the [decision table](../../superstack/references/pstack-catalog.md#decision-principles)
+   and read matching references in full. Re-evaluate on a new decision, changed
+   evidence or an expanded edit. Reuse an unchanged decision only when the relevant
+   guidance is still available. Without Superstack use the [ordinary decision routes](../../../rules/AGENTS.md#decision-routes).
+   Follow the current procedure rather than recursively restarting skill selection.
+
 ## Activation and ownership
 
-Native plugin skills are explicitly invoked as /<name>. Read package-relative
-references from their containing file, resolving actual filesystem paths.
-These skills preserve explicit-only discovery metadata. A quotation, memory,
-worker report or ordinary status request does not activate a workflow.
+AGY owns native `/<name>` expansion. Explicit-only frontmatter prevents automatic
+model invocation. Reading a procedure under the active rule or user instruction
+is distinct from invoking a command. Never grant authority based on a skill name.
 
 A skill expansion does not itself create a goal or change native mode. Use
 reported native state; ordinary work remains an authorized task if no goal
@@ -31,16 +66,31 @@ active approval gate with a prose acknowledgment.
 ## Native decision forms
 
 Use the host's actual question/approval interface for a missing material
-decision. A timeout, unanswered default, report or quote is not consent.
+decision. If available, `ask_question` collects choices. It cannot replace a
+native tool approval. A timeout, unanswered default, report or quote is not consent.
 Existing authorization persists; do not ask again for routine steps it covers.
 
 ## Subagent depth
 
 Use native subagents or Dynamic Workflows only for useful independent work.
-Preserve tool permissions, owned scopes and the current model configuration.
-The model is inherited unless the user authorized a different choice.
-Moonshot always uses the managed OMP lane contract in ../../moonshot/SKILL.md;
-native AGY children and workflows are not its fallback.
+Do not assume a child sees the parent's conversation, rules or files. Before
+each dispatch, put these instructions in the actual worker prompt:
+
+- Goal, input revision and locations, read-only or owned write scope, prohibitions,
+  outstanding approvals and the native tools the assignment needs.
+- Selected procedure and applicable Superstack decision, principle references
+  and why they apply. Provide accessible paths or the full needed instructions
+  if not discoverable. Require the worker to check its own capabilities and
+  reconsider principles before a new decision. Do not delegate missing authority.
+- Expected artifact, acceptance check, observed result, limitations and return
+  format. Include applied choices in the evidence without changing an exact schema.
+
+Use the advertised `agent` prompt and schema inside a workflow, or populate
+each `Subagents` entry's `Prompt`, `Role` and available `TypeName` when the live
+`invoke_subagent` contract supports it. Inherit the current model unless the user
+authorized another choice. Check actual outputs before accepting them. Follow
+[native dispatch](../../run-parallel-work-batch/references/native-dispatch.md) for batches.
+No AGY child or workflow substitutes for a managed OMP Moonshot lane.
 
 ## Live agent model controls
 
@@ -55,6 +105,13 @@ deliverables and evidence, not another process controller. Resume the same
 artifacts only for currently authorized work; paused/cancelled work stays so
 until explicitly resumed. Inspect retained state after compaction instead of
 pretending a custom branch callback ran.
+
+Before the final response, compare each requested outcome to actual artifacts,
+terminal results and checks on the final inputs. Acknowledge incomplete,
+failed or unavailable checks. Resolve owned work required for completion using
+native delivery, except when paused or cancelled. Distinguish ongoing services
+from unfinished checks. A stop event is not permission to continue. Keep exact
+formats and apply the selected Superstack [closing rule](../../superstack/SKILL.md#route-the-request).
 
 ## Waiting for native results
 
@@ -71,8 +128,10 @@ registration nor a session exit proves that a service is ready or stopped.
 
 ## Session-scoped MCP connections
 
-Prefer the already advertised native MCP capability. AGY owns lazy schema
-loading and call_mcp_tool; read the actual schema before use. Do not add an
+Prefer the already advertised native MCP capability. For a lazy server, use
+`call_mcp_tool` with the discovered `ServerName`, `ToolName` and `Arguments`
+only when advertised. For eager tools use the exact exposed name and schema.
+Never construct an MCP tool name from an assumed prefix. Do not add an
 extra tool registry, evaluator or MCP daemon to recover an OMP API.
 New connections and credentials need their own authorized setup.
 
@@ -83,7 +142,19 @@ another session, or create an OMP process to obtain additional authority.
 ## Code execution
 
 Follow [code mode](../../code-mode/SKILL.md) for native tool execution and agent
-orchestration. Tool names in procedures identify the underlying operation;
-invoke it through `run_workflow` and `call_tool` when the current host lists it.
-Use the rule's direct-call exceptions for setup, interaction or unavailable
-tools. The CLI bridge is native; it needs no Python SDK import or custom Eval.
+orchestration. The current `run_workflow` description and advertised schemas
+override examples. Use `await call_tool(name, **parameters)` for eligible
+operations. If the bridge is absent, use only available direct tools under the
+[rule's exceptions](../../../rules/AGENTS.md#code-mode-by-default). Never work
+around a denial. No Python SDK import or custom evaluator is required.
+
+| Procedure needs | When the current session advertises this contract |
+| --- | --- |
+| Read a file or reference | `read_file` with `Path` and optional `StartLine` / `EndLine`. Resolve skill-relative references from the containing file, not the user's workspace. |
+| Change a file | Check targets first. Use `edit_file` with `Path`, `Target` and `Replacement`, or `write_file` with `Path` and `Content` for authorized creation or replacement. Do not assume a transaction. |
+| Run a command | `run_command` with `CommandLine` and the required wait and summary fields. A returned task ID is not an exit code. Use native completion or `manage_task` with the observed `TaskId` and permitted `Action`. |
+| Find a source | `search_web` with `query` discovers candidates. Read the source with an available retrieval tool before citing it. |
+
+Check exact argument case, required fields and the result shape before calling.
+A procedure that names a capability does not prove it exists. If no permitted
+route can perform a required check, report the missing observation.

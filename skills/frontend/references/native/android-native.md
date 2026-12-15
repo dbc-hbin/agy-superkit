@@ -110,7 +110,7 @@ Use real controls and their built-in semantics before custom gesture surfaces. C
 
 ## Verify the real Android app
 
-Use an available **emulator or physical device** and the project's safe existing launch path with an authorized app/data target. Discover installed tooling and its actual capabilities; host GUI automation is not proof of Android accessibility inspection or input support. Read the applicable tool skill before driving it. Do not install SDKs, emulators or tools, grant permissions or change device/system settings without authority.
+Use an available **emulator or physical device** and the project's safe existing launch path with an authorized app/data target. Discover installed tooling and its actual capabilities; host GUI automation is not proof of Android accessibility inspection or input support. Read the actual controls and any applicable tool instructions before driving the device. Do not install SDKs, emulators or tools, grant permissions or change device/system settings without authority.
 
 Select checks from the changed surface, not a fixed device quota:
 - Inspect actual-size light/dark rendering, relevant dynamic/static schemes, contrast, typography/baselines and status/selection treatment with representative content.

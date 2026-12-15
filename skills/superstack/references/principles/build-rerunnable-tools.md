@@ -1,5 +1,7 @@
 # Build a rerunnable tool
 
+For native AGY workflows, pass task data in `Args` and use either `Script` or an absolute `ScriptPath`. Distinguish a native workflow body from a standalone command. Rerun only where the effects are authorized and contained.
+
 For a nontrivial edit, migration, analysis or check, deliver the smallest reusable tool that performs or proves the work. Even a one-off can warrant a script, codemod or generator when a reviewer needs to reproduce the result. A couple of obvious edits can stay manual. Reuse an existing tool when it fits.
 
 1. Complete one representative unit by hand. From the same starting state, run the tool on that unit and compare its result with the manual result.

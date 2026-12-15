@@ -100,7 +100,7 @@ Motion may clarify hierarchy, maintain continuity or convey product character. K
 
 ## Verify the real native app
 
-Use the project's existing launch path and an available native inspection tool. Read that tool's skill before driving the GUI. Preserve user files, active sessions and permissions. Inspect the selected window, use fresh accessibility state for actions, and check the result after each consequential interaction. A screenshot shows appearance, not that a command or accessibility action works.
+Use the project's existing launch path and an available native inspection tool. Read its advertised controls and any applicable tool instructions before driving the GUI. Preserve user files, active sessions and permissions. Inspect the selected window, use fresh accessibility state for actions, and check the result after each consequential interaction. A screenshot shows appearance, not that a command or accessibility action works.
 
 Choose coverage from the changed surface rather than a mandatory device or variant count:
 

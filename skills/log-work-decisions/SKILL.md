@@ -29,13 +29,13 @@ A run is one agent conversation, including later turns or context summaries of t
 
 - On a new, empty log, start with the header and the first decision. Its first stretch belongs to the creator, up to the first `start` row.
 - Before a new run appends to a log that already has rows, append a `start` row. An earlier run that returns after another run's `start` also appends a new `start` row before continuing. Do not add one merely because the same run has a new turn.
-- In the `start` row, put the timestamp range of the preceding rows this run didn't write in `decision`. Put the current run's resolvable session or agent identifier in `evidence`. Use phase `start` for nothing else. Each stretch ends just before the next `start` or at the end of the file.
+- In the `start` row, put the timestamp range of the preceding rows this run didn't write in `decision`. For `evidence`, use a shareable session or agent ID when exposed. Otherwise cite the dated handoff or task artifact that identifies this writer's stretch. Use phase `start` for nothing else. Each stretch ends just before the next `start` or at the end of the file.
 
 One writer owns the file at a time; hand off the last row before switching writers. If ownership or the last boundary is uncertain, settle it before adding a decision row.
 
 ## Append safely
 
-Use the approved local file mechanism. For example, an authorized project-local Node script can use filesystem APIs to append a row through native `run_command`. The example is ordinary Node code, not an AGY Eval API. Pass the chosen task-owned path and five cell values as data. Determine whether the next row must be `start` before calling the function. Use a private destination and create its parent only if in scope.
+Use the approved local file mechanism. The example below runs in Node through an authorized command tool, not in the workflow interpreter. Pass the chosen task-owned path and five cell values as data. Determine whether the next row must be `start` before calling the function. Use a private destination and create its parent only if in scope. If the append result is uncertain, read the last rows before writing again.
 
 ```js
 const { readFile, appendFile } = await import("node:fs/promises");
@@ -72,6 +72,6 @@ Before handoff, audit this run against its available conversation, supplied tran
 
 Audit only this run's stretches. Map every row to a real action or decision. Resolve its evidence and check that it proves the reported result. Add material forks, pivots, or abandoned approaches the log missed. If a row is wrong or its evidence does not resolve, append a correction with what actually happened and the available evidence. Don't revise an earlier run's rows; if this run proves an earlier claim false, append a superseding decision. For a plain terminal view, use `column -s "$(printf '\t')" -t decisions.tsv` if installed.
 
-Before handoff, dispatch a fresh read-only reviewer through the [native dispatch procedure](../run-parallel-work-batch/references/native-dispatch.md) when the host permits a reviewer from a verifiably different model vendor than the model that did the work. Give them the scoped log and pointers to permitted turns of this run's transcript and evidence, not a transcript dump. Have them flag weak or missing evidence, skipped or unproven verification, risky choices, and omissions. Do not ask them to redo the work. Do not change model settings, install tools, or disclose private evidence to get a review. Self-audit is not independent review; do not claim a cross-vendor review if the vendor or allowed record could not be checked.
+Before handoff, use a fresh [read-only reviewer](../super/references/agy-contract.md#subagent-depth) only if an authorized reviewer from a verifiably different model vendor can access the scoped evidence. Give them the log and pointers to permitted turns and artifacts, not a transcript dump. Have them flag weak or missing evidence, skipped or unproven verification, risky choices, and omissions. Do not ask them to redo the work. Do not change model settings, install tools, or disclose private evidence to get a review. Self-audit is not independent review.
 
 End a reply handing back a run that produced a trail with **Attention**. If independently reviewed, put `reviewed by <model>` on its own line with the actual model, then list flags citing specific rows or turns, or `No flags` if that was the review result. Include the log path and review coverage. If no permitted cross-vendor review ran, say why and distinguish your own audit findings and unresolved checks from independent findings.

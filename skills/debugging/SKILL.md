@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Debugging
 
+Apply [turn entry](../super/references/agy-contract.md#turn-entry) before choosing a probe.
+
 Start with the reported failure, existing code and logs, and the smallest safe reproduction. An investigation-only or debug-only request produces findings, not edits. An explicit “review and fix” or “debug/fix” request authorizes only the minimal root-cause fix within the named scope, plus its regression proof; it does not authorize unrelated cleanup, destructive actions, external writes, or commits. Preserve unrelated user changes and require the applicable authorization for those actions.
 
 ## Working loop
@@ -32,7 +34,7 @@ Use the working loop and [benchmark checklist](references/methodology/benchmark-
 
 ## Load references only when needed
 
-Start the investigation from the loop above; don't reopen references already read or load adjacent workflows. For unresolved native behavior, see the [AGY host reference](../super/references/agy-contract.md).
+Use the [diagnostic workflow](../code-mode/references/patterns.md#diagnose-and-verify) before running checks. Follow [wait and recovery](../code-mode/references/patterns.md#wait-and-recover) for long jobs, interactive commands or uncertain results.
 
 Read the matching runtime reference **before attaching a debugger or instrumenting that runtime**, not merely because code uses that language:
 
@@ -53,7 +55,7 @@ Read a specialist's reference only when the tool can answer a concrete hypothesi
 - Browser reproduction or browser QA: [browser QA](references/tools/browser-qa.md); use the actual installed browser skills and real rendered surface.
 - Native decompilation, debugging, crafted interactions or live instrumentation: [Ghidra](references/tools/ghidra.md), [pwndbg](references/tools/pwndbg.md), [pwntools](references/tools/pwntools.md), or [Frida](references/tools/frida.md), respectively. An unavailable tool is a capability gap, not evidence or a mandatory installation.
 
-Retry a failed reproduction or investigation step only once with a changed, evidence-based setup. If it still fails, or runtime access remains unavailable, record the exact blocked gap and stop that branch; continue only with unrelated authorized work or explicit user-directed recovery. Never retry-to-green or turn an investigation-only request into a fix.
+Stop on denial or cancellation. For a technical failure, reconcile the first attempt before one retry with a changed, evidence-based setup. If it still fails, or runtime access remains unavailable, record the exact gap and stop that branch. Continue only with unrelated authorized work or explicit user-directed recovery.
 
 Use methodology references when the working loop cannot resolve that specific step, rather than reading one before every phase:
 
