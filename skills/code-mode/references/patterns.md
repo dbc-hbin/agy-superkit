@@ -45,11 +45,13 @@ List skipped files and uncertain matches. A review authorizes no writes.
 The script logs one JSON string. `calls` includes the selector, `rawBytes` sums
 the native strings and `results` includes each selected ID, bytes, line count,
 count of lines matching the needle or diagnostic pattern, omitted lines and
-samples `[one-based output line, text, clipped]`. Sample order
-prioritizes signals, not source order. A clipped line counts as sampled. Use
+samples `[one-based output line, text, clipped]`. Across all sources the script
+samples failure signals first, then literal matches, warnings and finally
+ordinary first and last lines. Each line counts once, even if clipped. Use
 the ID to recover the original spec and map output lines to the actual source
 range. For example, output line 3 of an unnumbered slice starting at source
-line 80 is line 82. Never apply this offset to a decorated result.
+line 80 is line 82. LF, CRLF and CR delimit lines. A form feed stays on its
+source line. Never apply this offset to a decorated result.
 
 If an item has no sample, a clipped match, missing context or omitted lines,
 request a narrower read around the relevant symbol or range at the same revision.
@@ -110,18 +112,22 @@ Keep fast checks in the same workflow when they need no intervening decision.
 Use native terminal status and the command's exit result, not a word search,
 to determine success. Include the check identity, outcome and first actionable
 failure even if the output is long. For example, after capturing a finished
-check's plain-text diagnostics in `text`, group exact repeated messages while
-retaining the first output line and frequency:
+check's plain-text diagnostics in `text`, group exact repeats and put failures
+before warnings. Keep each group's first line number and frequency:
 
 ```python
 import re
+from io import StringIO
 
 def diagnostics(text):
-    groups = {}
-    for n, line in enumerate(text.splitlines(), 1):
-        if re.search(r"\b(error|fail(?:ed|ure)?|warning|timeout|traceback)\b", line, re.I):
-            groups.setdefault(line, [n, 0])[1] += 1
-    return groups
+    failures, warnings = {}, {}
+    for n, line in enumerate(StringIO(text, newline=None), 1):
+        line = line.removesuffix("\n")
+        if re.search(r"\b(error|fail(?:ed|ure)?|timeout|traceback)\b", line, re.I):
+            failures.setdefault(line, [n, 0])[1] += 1
+        elif re.search(r"\bwarning\b", line, re.I):
+            warnings.setdefault(line, [n, 0])[1] += 1
+    return failures | warnings
 
 issues = diagnostics(text)
 log({"signals": [(n, count, line[:180], len(line) > 180)

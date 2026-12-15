@@ -47,8 +47,10 @@ function parseTask(line, number, seen) {
   }
   if (failures !== null && retries > failures) reject('retries exceed failures');
   if (batches !== null && direct !== null && (batches === 0 || calls !== null)) {
-    const attempts = batches + direct + (batches === 0 ? 0 : calls);
-    if (failures > attempts || (retries > 0 && retries >= attempts)) {
+    const toolAttempts = direct + (batches === 0 ? 0 : calls);
+    // A workflow submission and its first tool call are both initial attempts.
+    const maxRetries = Math.max(0, batches - 1) + Math.max(0, toolAttempts - 1);
+    if (failures > batches + toolAttempts || retries > maxRetries) {
       reject('failures or retries inconsistent with observed attempts');
     }
   }

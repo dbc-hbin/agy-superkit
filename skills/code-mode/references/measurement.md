@@ -63,6 +63,10 @@ than calls stop the report with a nonzero exit code.
 | `failures` | Count failed, denied or cancelled internal calls and eligible direct attempts. Count a failed workflow itself only when it does not repeat a counted call failure. |
 | `retries` | Count actual reattempts after failures, once per repeated operation. Do not count both the wrapper and its repeated call. |
 
+The first workflow submission and the first tool attempt are not retries of
+each other. One batch with one call and no direct attempts permits no retries.
+An additional submission or tool attempt allows a retry but does not prove one.
+
 For the [read workflow](../scripts/read-evidence.py), use its `rawBytes` and
 `calls` fields, then count the exact JSON string in the log once for
 `projectedBytes`. Check the actual workflow status before counting the batch

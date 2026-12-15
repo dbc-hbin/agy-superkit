@@ -35,8 +35,11 @@ source lines. Do not count formatted headers or truncated results as source.
 
 ```python
 import json
+from io import StringIO
+
 text = await call_tool(args["tool"], **args["parameters"])
-hits = [n for n, line in enumerate(text.splitlines(), 1) if args["needle"] in line]
+hits = [n for n, line in enumerate(StringIO(text, newline=None), 1)
+        if args["needle"] in line.removesuffix("\n")]
 log(json.dumps({"rawBytes": len(text.encode("utf-8")), "matches": len(hits),
                 "lines": hits[:8], "omitted": max(0, len(hits) - 8)}))
 ```

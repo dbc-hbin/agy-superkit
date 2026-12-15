@@ -1,6 +1,7 @@
 """Native AGY run_workflow body. See references/patterns.md for the Args contract."""
 import json
 import re
+from io import StringIO
 from itertools import zip_longest
 
 
@@ -12,36 +13,53 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
+def source_lines(text):
+    # Universal newlines: LF, CRLF and CR. Other separators are file content.
+    return [line.removesuffix("\n") for line in StringIO(text, newline=None)]
+
+
 def select_reads(reads, selection):
     if selection is None:
         return list(reads)
     # Match exact, preauthorized IDs. A tool result never supplies arguments.
-    keys = list(dict.fromkeys(selection.splitlines()))
+    keys = list(dict.fromkeys(source_lines(selection)))
     if any(key not in reads for key in keys):
         raise ValueError("Unknown selection or unexpected output format; inspect the selector")
     return keys
+
+
+def sample_groups(candidates):
+    # Spend each priority across all sources before moving to the next one.
+    for tier in zip(*candidates):
+        yield from zip_longest(*tier)
 
 
 def project(keys, results, selection, needle, budget):
     rows = []
     candidates = []
     for key, result in zip(keys, results, strict=True):
-        lines = result.splitlines()
-        signals = [n for n, line in enumerate(lines, 1)
-                   if (needle and needle in line) or re.search(
-                       r"\b(error|fail(?:ed|ure)?|warning|timeout|traceback)\b", line, re.I)]
-        # Put the first diagnostic or match ahead of the bookends.
-        order = dict.fromkeys(signals[:1] + ([1, len(lines)] if lines else []) + signals[1:])
-        candidates.append([(n, lines[n - 1]) for n in order])
+        lines = source_lines(result)
+        failures, matches, warnings, context = [], [], [], []
+        for n, line in enumerate(lines, 1):
+            if re.search(r"\b(error|fail(?:ed|ure)?|timeout|traceback)\b", line, re.I):
+                failures.append((n, line))
+            elif needle and needle in line:
+                matches.append((n, line))
+            elif re.search(r"\bwarning\b", line, re.I):
+                warnings.append((n, line))
+            elif n == 1 or n == len(lines):
+                context.append((n, line))
+        candidates.append((failures, matches, warnings, context))
+        signals = len(failures) + len(matches) + len(warnings)
         rows.append({"id": key, "bytes": size(result), "lines": len(lines),
-                     "signals": len(signals), "omitted": len(lines), "sample": []})
+                     "signals": signals, "omitted": len(lines), "sample": []})
     report = {"calls": len(keys) + int(selection is not None),
               "rawBytes": size(selection or "") + sum(row["bytes"] for row in rows),
               "results": rows}
     remaining = budget - size(encode(report))
     if remaining < 0:
         raise ValueError("Budget cannot hold the source index; request fewer reads")
-    for group in zip_longest(*candidates):
+    for group in sample_groups(candidates):
         added = False
         for row, item in zip(rows, group):
             if item is None:
