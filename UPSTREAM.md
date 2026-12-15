@@ -17,8 +17,8 @@ The Moonshot procedure is adapted as an OMP lane delegation contract. This
 package supplies no Moonshot agent, no model override and no standalone AGY
 Moonshot execution path. Native code mode is an always-on rule over AGY's
 run_workflow/call_tool bridge, with a small explicit guide. It ships no runner
-or evaluator. The [stateless AGY hook](hooks.json) points to the native rule's
-[turn entry contract](skills/super/references/agy-contract.md#turn-entry).
+or evaluator. The native rule owns [turn entry](skills/super/references/agy-contract.md#turn-entry).
+The [stateless AGY hook](hooks.json) adds request-scoped selection or opt-out hints.
 The closing report follows [OMP Superkit at 17c233a](https://github.com/dbc-hbin/omp-superkit/blob/17c233a79a02c7562216832f050af2e42c82edb0/skills/superstack/SKILL.md#L18).
 OMP branch admission, continuation controls and release notifications are not
 reimplemented. See the README compatibility table for those host differences.

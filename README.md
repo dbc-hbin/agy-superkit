@@ -63,12 +63,17 @@ session; package validation alone does not establish them.
 
 ## How a turn starts and finishes
 
-The [native PreInvocation hook](hooks.json) uses Node.js on PATH. When AGY
-reports invocation zero and a nonempty user input, it adds a short reminder
-pointing to [turn entry](skills/super/references/agy-contract.md#turn-entry).
-It does not copy the prompt, parse transcripts, save session state or start work.
-Later calls in the same invocation sequence add nothing. The rule still applies
-if the hook is disabled. [AGY retains injected messages](https://antigravity.google/docs/hooks/).
+The [always-on rule](rules/AGENTS.md) owns [turn entry](skills/super/references/agy-contract.md#turn-entry).
+The [PreInvocation hook](hooks.json) uses Node.js on PATH. On invocation zero it
+recognizes explicit English and Korean requests such as “use Superstack for this
+comparison” or “don't use Superstack”. It points to the packaged skill or notes
+the opt-out for that request only. It does not replay commands or copy the task.
+
+Ordinary turns, native slash commands, identified children and later invocations
+get no generic reminder. [AGY retains injected messages](https://antigravity.google/docs/hooks/),
+so previous hints never select a method. The hook reads no history and keeps no
+state. Repeating an explicit request can produce another hint. Other phrasing
+and disabled hooks still use the rule.
 
 Use `/superstack` to select the procedure while that instruction remains in
 context, or say “use Superstack for this comparison” for a bounded selection.
@@ -101,7 +106,7 @@ OMP process or replace the lane with an AGY child.
 | --- | --- |
 | Provider/model prompt profiles, payload adapters and model-specific code-mode chains | Excluded. AGY owns models and provider requests. |
 | Eval tool projection and custom MCP discovery | Replaced by the native workflow bridge and native MCP discovery; only currently advertised tools are callable. |
-| Decision-guidance context hooks | A stateless initial-invocation reminder points to the shared contract. Rules and skills guide decisions without rewriting provider requests. |
+| Decision-guidance context hooks | A stateless hook handles explicit method selections and opt-outs. Rules and skills guide other decisions without rewriting provider requests. |
 | Branch-local Superstack toggle, filtered catalog and inherited child admission | No equivalent branch-state gate is implemented. Current authorized conversation selection and explicit worker briefs carry the procedure. |
 | Automatic SUPER goal creation and Plan mode transition | Skill expansion alone does not create a goal or enter native plan mode. Use the host's exposed controls. |
 | Stop/resume continuation commands and recovery hooks | No custom continuation engine. Native goals/cancellation own execution; Research/Graph artifacts retain evidence. One-for-one recovery parity is not claimed. |

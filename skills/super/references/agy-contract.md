@@ -23,6 +23,9 @@ fragments. Check for truncation and read remaining ranges before relying on them
 2. Respect the selected procedure and any opt-out. A clear instruction to use
    a named skill in any language means read its packaged `SKILL.md`, not submit a
    second command. Resolve the installed owner, not an arbitrary same-name file.
+   The stateless hook only recognizes a subset of explicit requests. A missing
+   hint is not an opt-out. Ignore stale hints and resolve ambiguity from the
+   user's actual request. A per-request opt-out is not a lasting mode change.
    For example, "use Superstack to compare these" selects it for this request;
    "what does Superstack do?" does not. An explicit continuing selection lasts
    only as far as the retained instruction. `/superstack off` clears that selection,

@@ -64,12 +64,16 @@
 
 ## 턴 시작과 종료
 
-[PreInvocation 훅](hooks.json)은 PATH에 있는 Node.js를 사용합니다. AGY가
-호출 번호 0과 비어 있지 않은 사용자 입력을 전달하면 [공통 진입 절차](skills/super/references/agy-contract.md#turn-entry)를
-가리키는 짧은 안내를 추가합니다. 사용자 입력을 복사하거나 대화 기록을 읽지 않고,
-세션 상태를 저장하거나 작업을 시작하지도 않습니다. 같은 호출 묶음의 후속 호출에는
-안내를 추가하지 않습니다. [AGY는 삽입한 메시지를 대화에 유지합니다](https://antigravity.google/docs/hooks/).
-훅을 꺼도 상시 규칙은 적용됩니다.
+[상시 규칙](rules/AGENTS.md)이 매 턴 [공통 진입 절차](skills/super/references/agy-contract.md#turn-entry)를
+안내합니다. [PreInvocation 훅](hooks.json)은 PATH에 있는 Node.js를 사용합니다.
+호출 번호 0에서 “Superstack으로 분석해줘”, “이번에는 Superstack을 쓰지 마”처럼
+명확한 한국어·영어 요청을 구분해 해당 스킬 경로나 이번 요청의 제외 지시만 전달합니다.
+사용자 입력을 복사하거나 명령을 대신 실행하지 않습니다.
+
+일반 대화, 슬래시 명령, 식별된 자식 에이전트, 후속 호출에는 공통 안내를 덧붙이지 않습니다.
+[AGY가 이전 안내를 보존하더라도](https://antigravity.google/docs/hooks/) 그 안내로 다음 작업을 선택하지 않습니다.
+훅은 대화 기록을 읽거나 상태를 저장하지 않으므로 명시적으로 다시 요청하면 안내가 다시 나올 수 있습니다.
+훅이 인식하지 못한 표현이나 훅을 끈 경우에도 상시 규칙은 적용됩니다.
 
 `/superstack`으로 선택하면 대화에 그 지시가 남아 있는 동안 유지합니다.
 “이번 비교에만 Superstack을 써줘”는 해당 요청에만 적용하고, “Superstack이 뭐야?”는
@@ -101,7 +105,7 @@ Moonshot을 실행할 수 없습니다. 코드모드는 HEAD 권한을 부여하
 | --- | --- |
 | 모델별 프롬프트·provider payload 변환·모델별 코드모드 처리 | 제외합니다. 모델과 provider 요청은 AGY가 소유합니다. |
 | Eval 도구 노출과 별도 MCP 검색 계층 | 기본 워크플로우 브리지와 MCP 검색으로 대체합니다. 현재 노출된 도구만 호출합니다. |
-| 판단 지침을 주입하는 context 훅 | 상태를 저장하지 않는 첫 호출 훅이 공통 절차를 안내합니다. 모델 요청을 다시 쓰지 않고 규칙과 스킬을 사용합니다. |
+| 판단 지침을 주입하는 context 훅 | 첫 호출 훅은 명시적인 절차 선택과 제외만 안내하고, 나머지 판단에는 상시 규칙과 스킬을 사용합니다. |
 | branch별 Superstack 활성화·카탈로그 필터·자식 admission | 같은 상태 관리 장치를 구현하지 않습니다. 현재 대화의 선택과 명시적인 작업 지시로 절차를 전달합니다. |
 | SUPER의 자동 goal 생성·Plan 모드 전환 | 스킬 호출만으로 goal이나 모드가 생성되지는 않습니다. 실제 호스트 제어 기능을 사용합니다. |
 | Stop/resume continuation 명령·복구 훅 | 별도 continuation 엔진이 없습니다. 실행은 기본 goal·취소 기능이, 근거 보존은 Research·Graph 자료가 맡습니다. 모든 복구 동작이 동일하다고 주장하지 않습니다. |

@@ -65,6 +65,28 @@ function visibleLines(text) {
   return lines;
 }
 
+function checkDecisionTable(file, text) {
+  // Preserve physical gaps: a fence or blank line ends the Markdown table.
+  const lines = [];
+  for (const [number, line] of visibleLines(text)) lines[number - 1] = line;
+  const visible = lines.join('\n').replace(/<!--[\s\S]*?(?:-->|$)/g, comment => comment.replace(/[^\n]/g, ''));
+  const section = visible.split(/^## Decision principles[ \t]*$/m)[1]?.split(/^#{1,6} /m)[0];
+  const table = section?.split(/^\|\s*Reference\s*\|[^|\n]+\|[ \t]*\n\|[ \t]*:?-+:?[ \t]*\|[ \t]*:?-+:?[ \t]*\|[ \t]*\n/m)[1];
+  if (!table) return fail(file, 'missing two-column table under Decision principles');
+
+  const missing = new Set(principles);
+  for (const row of table.split('\n')) {
+    if (!row.startsWith('|')) break;
+    const cells = /^\|\s*\[([^\]]+)\]\(principles\/([\w-]+\.md)\)[^|]*\|([^|]*)\|\s*$/.exec(row);
+    if (!cells || !cells[1].trim() || !cells[3].trim()) {
+      fail(file, 'each decision row needs a principle link and a nonempty criterion');
+    } else if (!missing.delete(cells[2])) {
+      fail(file, 'unknown or duplicate principle: ' + cells[2]);
+    }
+  }
+  if (missing.size) fail(file, 'missing decision rows: ' + [...missing].join(', '));
+}
+
 function destination(text) {
   text = text.trimStart();
   if (text.startsWith('<')) return text.slice(1, text.indexOf('>'));
@@ -158,10 +180,7 @@ try {
   inventory('skills', skills, (entry) => entry.isDirectory() || entry.isSymbolicLink());
   inventory('skills/superstack/references/principles', principles, (entry) => entry.isFile() && entry.name.endsWith('.md'));
   const catalog = 'skills/superstack/references/pstack-catalog.md';
-  const routes = [...readFileSync(join(root, catalog), 'utf8').matchAll(/^\| \[.*?\]\(principles\/([\w-]+\.md)\)/gm)];
-  if (routes.length !== principles.length || principles.some(name => !routes.some(match => match[1] === name))) {
-    fail(catalog, 'each packaged principle needs exactly one decision row');
-  }
+  checkDecisionTable(catalog, readFileSync(join(root, catalog), 'utf8'));
   for (const name of skills) {
     const file = `skills/${name}/SKILL.md`;
     if (!existsSync(join(root, file))) { fail(file, 'missing native entry'); continue; }

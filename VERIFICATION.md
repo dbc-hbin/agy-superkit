@@ -3,14 +3,17 @@
 ## Turn guidance after v0.1.0
 
 The current package includes one native [PreInvocation hook](hooks.json).
-Run `npm run check` for the native inventory, configured command, decision rows
-and linked procedures. To inspect the hook offline from the plugin root:
+Run `npm run check` for the native inventory, configured command, decision table
+and linked procedures. The visible table needs one named link and nonempty
+criterion per principle. Fenced examples do not count. To inspect the hook
+offline from the plugin root:
 
 ~~~sh
-printf '%s' '{"hookEventName":"PreInvocation","invocationNum":0,"lastUserInput":"Compare these"}' | node scripts/turn-entry.mjs
+printf '%s' '{"hookEventName":"PreInvocation","invocationNum":0,"lastUserInput":"Use Superstack for this comparison"}' | node scripts/turn-entry.mjs
 ~~~
 
-Expect one `injectSteps` system message referencing the installed turn contract.
+Expect one `injectSteps` system message referencing Superstack's `SKILL.md`.
+Try `Skip Superstack` for an opt-out, or `Compare these` for `{}`.
 Change the number to 1 for the empty response `{}`. This exercises the command,
 not AGY delivery, compaction, a live child or provider compliance. The following
 sections describe previous revisions, not the current hook count.

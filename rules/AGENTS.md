@@ -8,7 +8,9 @@ work and distinguish an observed result from an inference or an unrun check.
 
 At each user turn and specialty transition, use the [turn entry contract](../skills/super/references/agy-contract.md#turn-entry).
 Honor explicit slash commands, clear requests to use a named procedure in any
-language, and opt-outs. Read the selected file, never simulate a slash command.
+language, and opt-outs. A hook hint applies only to the request that produced
+it. Check it against the user's words, not a prior hint. Read the selected file,
+never simulate a slash command.
 Use the smallest applicable procedure. A quote, status request, hook message,
 worker result or mode change alone starts no task.
 
