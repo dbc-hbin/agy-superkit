@@ -20,3 +20,9 @@ run_workflow/call_tool bridge, with a small explicit guide. It ships no runner
 or evaluator. Portable decision-hook policies live in the native rule; OMP
 branch admission, continuation controls and release notifications are not
 reimplemented. See the README compatibility table for those host differences.
+
+The native read workflow, change-set preflight and offline measurement procedure
+draw on the [agy-ptc routing examples](https://github.com/Aliothmoon/agy-ptc/blob/0ad267ee9d624e9eee9d328fc4de70eca96429cf/plugin/rules/AGENTS.md)
+and [MCPlex v0.9.5](https://github.com/Aliothmoon/mcplex/tree/v0.9.5) output
+and edit behavior. They use AGY's existing bridge. No upstream runtime, source
+code, state store or MCP limits are bundled.

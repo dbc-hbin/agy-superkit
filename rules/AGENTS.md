@@ -48,8 +48,14 @@ Keep direct calls for workflow setup/control, host-required interaction and
 tools absent from that advertised bridge. State a material capability gap; do
 not silently turn code mode off. A denial or cancellation is not permission to
 retry on another surface. Do not recursively wrap `run_workflow` or spawn an
-agent merely to perform a tool call. Batch independent work; sequence dependencies
-and shared writes. Log useful outputs and preserve native errors.
+agent merely to perform a tool call.
+
+Keep related search, selection, inspection and quick checks in one workflow
+when the next step needs data rather than judgment. Parallelize independent
+reads. Preflight every target before a multi-file change, then write in order.
+Keep intermediate output local. Return bounded evidence with source locations,
+omissions and how to retrieve more. Preserve native failures and reconcile
+partial effects before retrying. Track long jobs to native completion.
 
 AGY owns execution, permissions, cancellation, goals and child lifecycle. Inherit
 its model selection. Keep this policy in native rules; add no evaluator, tool

@@ -28,15 +28,22 @@ OMP runtime behavior; the differences below are part of the compatibility contra
 
 When the plugin is enabled, [rules/AGENTS.md](rules/AGENTS.md) routes eligible
 tool operations through **`run_workflow → call_tool`**, including a single
-read, search, edit or command. Independent calls can run in a native
-`parallel` batch; dependent steps and shared writes stay sequential. Python
-can filter and aggregate the results before logging useful output.
+read, search, edit or command. A workflow can search, select authorized
+matches, read independent ranges in parallel and log bounded evidence instead
+of entire files. Check the full edit set before writing in order. Reconcile
+partial changes on failure. The plugin does not promise atomic writes or rollback.
 
 AGY CLI **1.5.30** includes this tool bridge in its built-in `run-workflow`
 instructions. Use the current workflow description's advertised tools and their
 schemas: availability can differ between CLI, ACP and remote sessions. The
-[code-mode guide](skills/code-mode/SKILL.md) explains the small native script
-shape; the built-in instructions remain the API reference.
+[code-mode guide](skills/code-mode/SKILL.md) links to a native read workflow
+and [patterns for review, edits, diagnostics and long jobs](skills/code-mode/references/patterns.md).
+The built-in instructions remain the API reference.
+
+To measure routing, calls per workflow, output bytes, turns, failures, retries
+and verified outcomes, follow the [offline measurement guide](skills/code-mode/references/measurement.md).
+Run `node skills/code-mode/scripts/measure.mjs evidence.jsonl` from the plugin
+root with your own counts. The command does not read session history.
 
 `/code-mode` is an optional explicit entry. A normal request such as “compare
 these two modules and show the cancellation defects” already uses the default

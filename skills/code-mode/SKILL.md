@@ -20,34 +20,44 @@ or review-specific script is needed.
    to `run_workflow`. Pass data in `Args` (available as `args`). Set `Cwd` only
    when a different absolute working directory is needed. A short operation may
    use `WaitMsBeforeAsync` up to 10000; otherwise await native completion.
-3. Await `call_tool` with the same arguments the native tool takes. Its result
-   is a string. Select useful output in Python and `log()` or print it; unlogged
-   tool results are not returned to the parent. Inspect `Logs`, `Output` and
-   native completion status before treating the operation as settled.
+3. Await `call_tool` with native arguments. It returns a string. Interpret the
+   observed format, including any failure or truncation markers. Keep intermediate
+   results in Python. Only log evidence the parent needs. Inspect native terminal
+   status, `Logs` and `Output` before claiming success.
 
-For one operation, supply the observed name and arguments in
-`Args = {"tool": "<advertised name>", "parameters": {"<schema field>": "<value>"}}`:
+## Choose the smallest workflow
 
-```python
-result = await call_tool(args["tool"], **args["parameters"])
-log(result)
-```
-
-For independent operations, pass `Args.calls` with the same per-call shape:
+Use a short inline script for a single call. For example, when the question is
+how many lines contain a literal in a complete plain-text read, pass the observed
+name, arguments and a nonempty literal as `Args.tool`, `Args.parameters` and
+`Args.needle`. The numbers below refer to the returned text, not necessarily
+source lines. Do not count formatted headers or truncated results as source.
 
 ```python
-async def run(call):
-    return await call_tool(call["tool"], **call["parameters"])
-
-results = await parallel(args["calls"], run)
-for call, result in zip(args["calls"], results):
-    log(call["tool"], result)
+import json
+text = await call_tool(args["tool"], **args["parameters"])
+hits = [n for n, line in enumerate(text.splitlines(), 1) if args["needle"] in line]
+log(json.dumps({"rawBytes": len(text.encode("utf-8")), "matches": len(hits),
+                "lines": hits[:8], "omitted": max(0, len(hits) - 8)}))
 ```
 
-Use separate awaits or `pipeline` for dependencies and shared writes. An error
-in native `parallel` cancels remaining work; inspect partial effects before any
-retry. Let `ToolError` and cancellation remain failures. Missing workflow
-capability follows the rule's direct-call exceptions; a denied call does not.
+For independent or data-dependent reads, use the [native evidence script](scripts/read-evidence.py)
+with the [input and selection contract](references/patterns.md#select-and-read).
+Use a short inline workflow instead when the tool returns a different format.
+Filter before logging. Budget the combined output, including metadata, in UTF-8
+bytes. Preserve source IDs, warnings, failed checks, omitted counts and a way to
+retrieve the next range. Never repeat a mutation just to recover its output.
+
+Read the relevant [workflow patterns](references/patterns.md) before a review,
+edit batch, diagnostic run or long job. Keep dependent steps in one workflow
+until a decision, approval or native wait is needed. Use `parallel` for independent
+reads and separate awaits or `pipeline` for ordered steps. Preflight the whole
+edit set before writing. A failure in `parallel` cancels its remaining work.
+Preserve `ToolError` and cancellation, check partial effects, and never retry a
+denial through a direct call. Only the rule's explicit exceptions allow direct calls.
+
+For an authorized evaluation, use the [offline measurement procedure](references/measurement.md).
+No session collection runs by default.
 
 ## Delegate only reasoning work
 

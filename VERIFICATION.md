@@ -1,4 +1,23 @@
-# Verification — 2026-12-14
+# Verification
+
+## Native code-mode revision after 2bec0f6
+
+The [guide](skills/code-mode/SKILL.md) now uses a native read-only workflow
+and links to [task patterns](skills/code-mode/references/patterns.md) and
+[offline measurement](skills/code-mode/references/measurement.md). The Python
+file is a native `ScriptPath` body with top-level await, not a standalone CLI.
+The four new assets are two references, that workflow and a Node.js counter.
+
+Run `npm run check` for native discovery, packaging and reference checks.
+Run the measurement guide's three-row example and compare the totals with
+the worked values. For an authorized live check, compare a small known read,
+a paths-only search with duplicate results and a multi-file edit with one
+ambiguous target. Verify the actual route, selected IDs, byte budget and
+absence of writes on failed preflight. Inspect terminal results, not just
+workflow submission. No live session is required for the offline commands.
+
+The following report records the earlier 2026-12-14 baseline at `2bec0f6`.
+Its inventory, line counts and observed checks apply to that revision only.
 
 ## Scope and source
 
@@ -8,9 +27,8 @@ Reviewed and updated the AGY plugin in
 against omp-superkit v0.7.1 at
 `4d45a1a3323546301fd552462b01ca7379f3366c`. The OMP checkout remained clean.
 
-This report covers the revision containing this file. The earlier companion
-Superagent integration evidence remains in the starting revision's report;
-the companion was not changed or retested in this pass.
+The earlier companion Superagent integration evidence remains in the starting
+revision's report. The companion was not changed or retested in this pass.
 
 ## Inventory
 
