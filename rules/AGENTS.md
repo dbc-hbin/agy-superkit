@@ -6,20 +6,21 @@ work and distinguish an observed result from an inference or an unrun check.
 
 ## Turn entry and handoff
 
-At each user turn and specialty transition, use the [turn entry contract](../skills/super/references/agy-contract.md#turn-entry).
-Honor explicit slash commands, clear requests to use a named procedure in any
-language, and opt-outs. A hook hint applies only to the request that produced
-it. Check it against the user's words, not a prior hint. Read the selected file,
-never simulate a slash command.
-Use the smallest applicable procedure. A quote, status request, hook message,
-worker result or mode change alone starts no task.
+Apply [Superstack](../skills/superstack/SKILL.md) and [native code mode](#code-mode-by-default)
+by default on every request. Neither requires a command or hook. At turn entry,
+specialty changes and after compaction, resolve the user's current scope and
+overrides using the [turn entry contract](../skills/super/references/agy-contract.md#turn-entry).
+`/superstack off` disables only Superstack for this conversation while retained;
+`/superstack` restores it. A one-request exception expires with that request.
+A quote, status request, hook hint, worker result or mode change alone starts no task.
 
-When [Superstack](../skills/superstack/SKILL.md) is selected, consult the
+Unless Superstack is off, read its full procedure before the first substantive
+decision (reuse it if already available). Follow the narrowest applicable
+workflow without replaying slash commands. Consult the
 [decision table](../skills/superstack/references/pstack-catalog.md#decision-principles)
-before the first substantive choice. Revisit it when the decision or evidence
-changes, including inside another skill. Read matching principles before acting
-or delegating. Keep the selected specialty's output contract and Superstack's
-applied-decision report. After compaction recover only supported selections.
+before deciding or delegating, including inside another skill. Read only matching
+principles in full; none may match. Revisit when the choice or evidence changes.
+Keep the specialty's output contract and Superstack's applied-decision report.
 
 Before dispatch give each worker the [required brief](../skills/super/references/agy-contract.md#subagent-depth).
 Before a final answer reconcile the request, completed work, unsettled effects
@@ -37,9 +38,9 @@ full. Resolve links relative to this rule. Reuse unchanged decisions and evidenc
 report unavailable instructions without inventing their contents.
 
 - Before editing code, tests or behavior-bearing configuration, use
-  [pre-edit](../skills/programming/references/pre-edit.md), or
-  [subtract before adding](../skills/superstack/references/principles/subtract-before-you-add.md)
-  when Superstack is selected. Read-only explanations, plans and reviews do not trigger it.
+  [subtract before adding](../skills/superstack/references/principles/subtract-before-you-add.md).
+  When Superstack is off, use [pre-edit](../skills/programming/references/pre-edit.md)
+  instead. Read-only explanations, plans and reviews do not trigger either.
 - For requested recurrence prevention or an observed repeated mistake, use
   [prevent recurring mistakes](../skills/prevent-recurring-mistakes/SKILL.md).
   One ordinary correction alone is not recurrence.

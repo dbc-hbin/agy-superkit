@@ -1,12 +1,15 @@
 ---
 name: superstack
-description: "Explicit Superstack mode: route each user goal to the smallest applicable workflow and deliver the requested result with evidence."
+description: "Default AGY Superkit procedure: choose the smallest applicable workflow and principles. Use /superstack off to opt out or /superstack to restore it."
 disable-model-invocation: true
 ---
 
 # Superstack
 
-Apply [turn entry](../super/references/agy-contract.md#turn-entry) first. A bare `/superstack` selects this method for the current conversation while retained, not a persistent branch setting. For `/superstack off` alone, acknowledge the opt-out without starting work. A request to use Superstack for one task does not select it for an unrelated task.
+The [plugin rule](../../rules/AGENTS.md#turn-entry-and-handoff) applies this procedure by default.
+Resolve [turn entry](../super/references/agy-contract.md#turn-entry) first. For a bare
+`/superstack off` or `/superstack`, acknowledge the change and stop. When opted out,
+skip the routing and closing report below. Native code mode still applies.
 
 ## Route the request
 

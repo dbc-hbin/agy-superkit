@@ -4,8 +4,8 @@
 
 Native Antigravity procedures adapted from **omp-superkit v0.7.1**. All **55
 source skills** and **24 decision principles** are retained, with a small
-`code-mode` guide added for **56 skill entries**. Native rules make code mode
-the default for supported tool operations, without requiring `/code-mode`.
+`code-mode` guide added for **56 skill entries**. With the plugin enabled,
+**Superstack and code mode are on by default**. No startup command is needed.
 
 ## What is included
 
@@ -75,13 +75,19 @@ so previous hints never select a method. The hook reads no history and keeps no
 state. Repeating an explicit request can produce another hint. Other phrasing
 and disabled hooks still use the rule.
 
-Use `/superstack` to select the procedure while that instruction remains in
-context, or say “use Superstack for this comparison” for a bounded selection.
-Asking what it means does not select it. Skill commands stay explicit. A request
-to use a procedure tells the model to read its instructions, not run a command.
-Specialties recheck the selection before decisions. Workers receive a scoped
-brief rather than assuming parent context. Before delivery, the agent checks
-outstanding work and evidence. No Stop hook forces another turn.
+Superstack chooses a procedure and reads only the principles relevant to the
+decision. Reading a procedure does not invoke a slash command or start a task.
+
+- `/superstack off` skips Superstack for this conversation. `/superstack` restores
+  it. Neither changes code mode. New conversations start with both on.
+- “Skip Superstack for this comparison” affects only that request. Asking about
+  Superstack does not change the setting.
+- After compaction, the defaults apply with any overrides still in context.
+  Worker prompts carry the effective setting and native code-mode instructions.
+  No switch is stored outside the conversation.
+
+Before delivery, the agent checks outstanding work and evidence. No Stop hook
+forces another turn.
 
 ## Moonshot through OMP
 

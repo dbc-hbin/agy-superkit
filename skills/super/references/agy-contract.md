@@ -20,29 +20,31 @@ fragments. Check for truncation and read remaining ranges before relying on them
    with current state and existing work artifacts. Reopen missing instructions.
    Never infer consent or a mode from a transcript, an artifact or a previous
    reminder. If scope is unclear, resolve it before any dependent side effect.
-2. Respect the selected procedure and any opt-out. A clear instruction to use
-   a named skill in any language means read its packaged `SKILL.md`, not submit a
-   second command. Resolve the installed owner, not an arbitrary same-name file.
-   The stateless hook only recognizes a subset of explicit requests. A missing
-   hint is not an opt-out. Ignore stale hints and resolve ambiguity from the
-   user's actual request. A per-request opt-out is not a lasting mode change.
-   For example, "use Superstack to compare these" selects it for this request;
-   "what does Superstack do?" does not. An explicit continuing selection lasts
-   only as far as the retained instruction. `/superstack off` clears that selection,
-   not the task or native mode. A bare method selection needs no invented work.
-   For short follow-ups on the same task, keep the method but re-evaluate the
-   deliverable: "explain it" is read-only, then "fix it" adds a scoped edit.
+2. Start each conversation with [Superstack and native code mode](../../../rules/AGENTS.md#turn-entry-and-handoff)
+   on. After compaction, reapply those defaults with any retained, still-applicable
+   overrides. A worker follows its scoped brief. Never treat a hook hint, quote
+   or question about a method as a change to the defaults.
+   - `/superstack off` turns off Superstack for this conversation until restored
+     with `/superstack`. Honor equivalent user instructions in any language.
+     A mode change alone only needs acknowledgment. It does not affect code mode,
+     native goals, permissions or the user's requested deliverable.
+   - A one-request instruction to use or skip Superstack overrides the conversation
+     setting for that request only, including its specialties and workers. Then
+     return to the conversation setting. Do not persist switches across chats.
+   - For a named procedure, read its installed `SKILL.md`, not a same-name file or
+     a replayed command. Re-evaluate the deliverable on follow-ups: "explain it"
+     is read-only, then "fix it" adds a scoped edit.
 3. Map an explicit request for [planning](../../super-plan/SKILL.md), [executing a plan](../../super-run/SKILL.md),
    [dependency graph work](../../super-graph/SKILL.md) or [exhaustive research](../../super-research/SKILL.md)
    to that procedure. Ordinary questions, a passing mention, dependency tracking
    or looking up a fact are not such requests. Keep [Moonshot](../../moonshot/SKILL.md)
    on the authorized managed OMP route only. Respect narrower skill triggers.
-4. With [Superstack](../../superstack/SKILL.md) active, retain that policy inside
-   the specialty. Before choosing or delegating, consult the [decision table](../../superstack/references/pstack-catalog.md#decision-principles)
-   and read matching references in full. Re-evaluate on a new decision, changed
-   evidence or an expanded edit. Reuse an unchanged decision only when the relevant
-   guidance is still available. Without Superstack use the [ordinary decision routes](../../../rules/AGENTS.md#decision-routes).
-   Follow the current procedure rather than recursively restarting skill selection.
+4. Unless opted out, apply [Superstack](../../superstack/SKILL.md) within the
+   chosen specialty. Consult the [decision table](../../superstack/references/pstack-catalog.md#decision-principles)
+   before choosing or delegating. Read only matching references in full. Reuse
+   available guidance for an unchanged decision. Do not restart skill selection
+   when a procedure links back here. With Superstack off, follow the specialty
+   and the [ordinary decision routes](../../../rules/AGENTS.md#decision-routes) instead.
 
 ## Activation and ownership
 
@@ -81,10 +83,14 @@ each dispatch, put these instructions in the actual worker prompt:
 
 - Goal, input revision and locations, read-only or owned write scope, prohibitions,
   outstanding approvals and the native tools the assignment needs.
-- Selected procedure and applicable Superstack decision, principle references
-  and why they apply. Provide accessible paths or the full needed instructions
-  if not discoverable. Require the worker to check its own capabilities and
-  reconsider principles before a new decision. Do not delegate missing authority.
+- Selected procedure and effective Superstack setting for this assignment,
+  including any opt-out. When on, pass applicable decisions, matching principles
+  and why they apply. Require the worker to revisit the decision table for new
+  choices. When off, pass the ordinary decision routes instead.
+- [Native code mode](#code-execution) in either case: use `run_workflow` and
+  `await call_tool` for supported operations under the worker's own advertised
+  capabilities and direct-call exceptions. Provide accessible paths or the full
+  needed instructions for both policies. Do not delegate missing authority.
 - Expected artifact, acceptance check, observed result, limitations and return
   format. Include applied choices in the evidence without changing an exact schema.
 
@@ -114,7 +120,7 @@ terminal results and checks on the final inputs. Acknowledge incomplete,
 failed or unavailable checks. Resolve owned work required for completion using
 native delivery, except when paused or cancelled. Distinguish ongoing services
 from unfinished checks. A stop event is not permission to continue. Keep exact
-formats and apply the selected Superstack [closing rule](../../superstack/SKILL.md#route-the-request).
+formats. Unless opted out, apply the Superstack [closing rule](../../superstack/SKILL.md#route-the-request).
 
 ## Waiting for native results
 
