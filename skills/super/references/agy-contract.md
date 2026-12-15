@@ -39,12 +39,11 @@ fragments. Check for truncation and read remaining ranges before relying on them
    to that procedure. Ordinary questions, a passing mention, dependency tracking
    or looking up a fact are not such requests. Keep [Moonshot](../../moonshot/SKILL.md)
    on the authorized managed OMP route only. Respect narrower skill triggers.
-4. Unless opted out, apply [Superstack](../../superstack/SKILL.md) within the
-   chosen specialty. Consult the [decision table](../../superstack/references/pstack-catalog.md#decision-principles)
-   before choosing or delegating. Read only matching references in full. Reuse
-   available guidance for an unchanged decision. Do not restart skill selection
-   when a procedure links back here. With Superstack off, follow the specialty
-   and the [ordinary decision routes](../../../rules/AGENTS.md#decision-routes) instead.
+4. Unless opted out, use the [Superstack selector](../../superstack/SKILL.md#decision-principles)
+   within the chosen specialty. Reassess matches when the decision or evidence
+   changes. Do not restart workflow selection when a link returns here.
+   With Superstack off, follow the specialty and the
+   [ordinary decision routes](../../../rules/AGENTS.md#decision-routes) instead.
 
 ## Activation and ownership
 
@@ -85,7 +84,7 @@ each dispatch, put these instructions in the actual worker prompt:
   outstanding approvals and the native tools the assignment needs.
 - Selected procedure and effective Superstack setting for this assignment,
   including any opt-out. When on, pass applicable decisions, matching principles
-  and why they apply. Require the worker to revisit the decision table for new
+  and why they apply. Require the worker to reapply the selector for new
   choices. When off, pass the ordinary decision routes instead.
 - [Native code mode](#code-execution) in either case: use `run_workflow` and
   `await call_tool` for supported operations under the worker's own advertised

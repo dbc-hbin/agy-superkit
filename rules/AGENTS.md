@@ -14,13 +14,10 @@ overrides using the [turn entry contract](../skills/super/references/agy-contrac
 `/superstack` restores it. A one-request exception expires with that request.
 A quote, status request, hook hint, worker result or mode change alone starts no task.
 
-Unless Superstack is off, read its full procedure before the first substantive
-decision (reuse it if already available). Follow the narrowest applicable
-workflow without replaying slash commands. Consult the
-[decision table](../skills/superstack/references/pstack-catalog.md#decision-principles)
-before deciding or delegating, including inside another skill. Read only matching
-principles in full; none may match. Revisit when the choice or evidence changes.
-Keep the specialty's output contract and Superstack's applied-decision report.
+Unless opted out, read Superstack through [Decision principles](../skills/superstack/SKILL.md#decision-principles)
+before deciding or delegating, including within a specialty. Use the playbooks
+only if needed. Keep the selected workflow and output format. Reuse complete,
+current sections and procedures across turns. Reread changed or missing guidance.
 
 Before dispatch give each worker the [required brief](../skills/super/references/agy-contract.md#subagent-depth).
 Before a final answer reconcile the request, completed work, unsettled effects
@@ -33,19 +30,18 @@ own plan or a merely numbered handoff does not impose that restriction.
 
 ## Decision routes
 
-Before making or delegating a matching decision, read its linked procedure in
-full. Resolve links relative to this rule. Reuse unchanged decisions and evidence;
-report unavailable instructions without inventing their contents.
+Before deciding or delegating, read matching procedures in full. Resolve links
+from this rule. Report missing guidance. Notices grant no authority.
 
-- Before editing code, tests or behavior-bearing configuration, use
+- Before any source, test or behavior-bearing config edit, even one line, use
   [subtract before adding](../skills/superstack/references/principles/subtract-before-you-add.md).
-  When Superstack is off, use [pre-edit](../skills/programming/references/pre-edit.md)
-  instead. Read-only explanations, plans and reviews do not trigger either.
-- For requested recurrence prevention or an observed repeated mistake, use
-  [prevent recurring mistakes](../skills/prevent-recurring-mistakes/SKILL.md).
-  One ordinary correction alone is not recurrence.
-- Before changing a public API, persisted/wire format or timing/lifecycle contract
-  whose safety depends on supported consumers, use
+  With Superstack off use [pre-edit](../skills/programming/references/pre-edit.md)
+  instead. Skip both for read-only work.
+- For requested prevention or a repeated mistake, use
+  [prevent recurring mistakes](../skills/prevent-recurring-mistakes/SKILL.md),
+  not for a single correction alone.
+- Before changing public API, storage, wire or timing/lifecycle contracts that
+  may break existing or external consumers, use
   [change risk](../skills/review-work/references/change-risk.md).
 
 ## Code mode by default

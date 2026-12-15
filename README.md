@@ -2,7 +2,8 @@
 
 [한국어](README.ko.md)
 
-Native Antigravity procedures adapted from **omp-superkit v0.7.1**. All **55
+Native Antigravity procedures based on **omp-superkit v0.7.1** with the
+[Superstack guidance from v0.7.3](UPSTREAM.md). All **55
 source skills** and **24 decision principles** are retained, with a small
 `code-mode` guide added for **56 skill entries**. With the plugin enabled,
 **Superstack and code mode are on by default**. No startup command is needed.
@@ -11,7 +12,7 @@ source skills** and **24 decision principles** are retained, with a small
 
 | Area | AGY behavior |
 | --- | --- |
-| Superstack | Selects the appropriate procedure and principles; preserves the applied-decision closing report across selected workflows. |
+| Superstack | Selects a procedure and reports only the principles that shaped a choice and what they changed. |
 | SUPER, Plan, Run and Graph | Authorized execution, grounded plans, dependency tracking, verified handoffs and resume reconciliation. Native AGY owns goals and planning controls. |
 | Research | Source evidence, research checkpoints, claim verification, report generation and the retained report validators. |
 | Engineering and review | Programming, debugging, refactoring, performance, independent review and verification procedures with their support assets. |
@@ -76,8 +77,10 @@ so previous hints never select a method. The hook reads no history and keeps no
 state. Repeating an explicit request can produce another hint. Other phrasing
 and disabled hooks still use the rule.
 
-Superstack chooses a procedure and reads only the principles relevant to the
-decision. Reading a procedure does not invoke a slash command or start a task.
+The [Superstack selector](skills/superstack/SKILL.md#decision-principles) lists
+when to read each principle, even inside another workflow. The playbooks and
+catalog are for lookup only. Reuse current procedures across turns. Reading a
+procedure does not invoke a slash command or start a task.
 
 - `/superstack off` skips Superstack for this conversation. `/superstack` restores
   it. Neither changes code mode. New conversations start with both on.

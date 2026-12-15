@@ -19,7 +19,11 @@ Moonshot execution path. Native code mode is an always-on rule over AGY's
 run_workflow/call_tool bridge, with a small explicit guide. It ships no runner
 or evaluator. The native rule owns [turn entry](skills/super/references/agy-contract.md#turn-entry).
 The [stateless AGY hook](hooks.json) hints at selections and opt-outs without setting their duration.
-The closing report follows [OMP Superkit at 17c233a](https://github.com/dbc-hbin/omp-superkit/blob/17c233a79a02c7562216832f050af2e42c82edb0/skills/superstack/SKILL.md#L18).
+The routing policy, closing report, 24 principles and 17 specialty guides follow
+[OMP Superkit v0.7.3](https://github.com/dbc-hbin/omp-superkit/tree/091d38c2b50ea51daa80acdf8f053bf5eef247f8),
+specifically [the prompt reduction](https://github.com/dbc-hbin/omp-superkit/commit/07ba95456903ec6338320c4b3d8128ad830898d5).
+AGY reads the policy from the packaged skill rather than injecting an OMP
+request prefix. The optional index retains the validated decision criteria.
 OMP branch admission, continuation controls and release notifications are not
 reimplemented. See the README compatibility table for those host differences.
 
