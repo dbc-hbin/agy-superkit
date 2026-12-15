@@ -50,11 +50,11 @@ function reminder(event) {
     entry.isDirectory() && entry.name === route.name && /^[a-z][a-z0-9-]*$/.test(entry.name));
   if (!skill) return {};
 
-  const path = fileURLToPath(new URL(skill.name + '/SKILL.md', root));
-  const systemMessage = route.skip
-    ? 'This request only: respect the opt-out. Do not apply ' + skill.name + '.'
-    : 'This request only: read ' + JSON.stringify(path) +
-      ' for the selected method. Respect opt-outs and scope. No new permission or automatic execution.';
+  const hint = route.skip
+    ? 'Respect the opt-out for ' + skill.name + '.'
+    : 'Read ' + JSON.stringify(fileURLToPath(new URL(skill.name + '/SKILL.md', root))) +
+      ' for the selected method. No new permission or automatic execution.';
+  const systemMessage = hint + " Follow the scope and duration of the user's instruction, not this hint.";
   return { injectSteps: [{ systemMessage: { systemMessage } }] };
 }
 

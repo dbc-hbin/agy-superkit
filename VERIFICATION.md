@@ -13,7 +13,9 @@ printf '%s' '{"hookEventName":"PreInvocation","invocationNum":0,"lastUserInput":
 ~~~
 
 Expect one `injectSteps` system message referencing Superstack's `SKILL.md`.
-Try `Skip Superstack` for an opt-out, or `Compare these` for `{}`.
+Compare `Skip Superstack for this comparison` with `Skip Superstack for this
+conversation`. Both hints should defer to the user's scope and duration rather
+than impose a one-request limit. Try `Compare these` for `{}`.
 Change the number to 1 for the empty response `{}`. This exercises the command,
 not AGY delivery, compaction, a live child or provider compliance. The following
 sections describe previous revisions, not the current hook count.

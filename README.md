@@ -67,7 +67,8 @@ The [always-on rule](rules/AGENTS.md) owns [turn entry](skills/super/references/
 The [PreInvocation hook](hooks.json) uses Node.js on PATH. On invocation zero it
 recognizes explicit English and Korean requests such as “use Superstack for this
 comparison” or “don't use Superstack”. It points to the packaged skill or notes
-the opt-out for that request only. It does not replay commands or copy the task.
+the opt-out. The user's instruction determines how long it applies, not the hint.
+The hook does not replay commands or copy the task.
 
 Ordinary turns, native slash commands, identified children and later invocations
 get no generic reminder. [AGY retains injected messages](https://antigravity.google/docs/hooks/),
@@ -80,8 +81,9 @@ decision. Reading a procedure does not invoke a slash command or start a task.
 
 - `/superstack off` skips Superstack for this conversation. `/superstack` restores
   it. Neither changes code mode. New conversations start with both on.
-- “Skip Superstack for this comparison” affects only that request. Asking about
-  Superstack does not change the setting.
+- “Skip Superstack for this comparison” affects only that request. “Skip Superstack
+  for this conversation” works like `/superstack off`. Asking about Superstack
+  does not change the setting.
 - After compaction, the defaults apply with any overrides still in context.
   Worker prompts carry the effective setting and native code-mode instructions.
   No switch is stored outside the conversation.
