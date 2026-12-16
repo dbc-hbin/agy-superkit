@@ -7,6 +7,12 @@ files, and the root MIT license. Skill-local attribution and licenses remain.
 Generated frontend references were copied as materialized selected assets, not
 full upstream repositories. Their adjacent source notices remain authoritative.
 
+The [UI/UX database](skills/frontend/references/ui-ux-db/README.md) includes
+the Three.js documentation links from [OMP Superkit `b6fc3c8`](https://github.com/dbc-hbin/omp-superkit/commit/b6fc3c8f096b687e4868a04c136fd9e38e2d6bde)
+and the search, design system and preview fixes from [OMP Superkit `fbc8293c`](https://github.com/dbc-hbin/omp-superkit/commit/fbc8293c0cd56be6329aac4f8d89b23e6a3dea76).
+All four files match [UI/UX Pro Max `221ca2ca`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/221ca2ca90b6df76718e14ba60e00266eefb4fd1/src/ui-ux-pro-max)
+apart from OMP's Python bytecode guards.
+
 Excluded: OMP index.ts, src runtime/request adapters, model-specific prompt
 subtree, prompt-template duplicates, agents/moonshot-task.md, upstream installers
 and the OMP compatibility-test matrix. No OMP dependency is installed by this

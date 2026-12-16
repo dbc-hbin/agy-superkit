@@ -109,6 +109,9 @@ SOFTWARE.
 
 ## 3. UI/UX Pro Max — Design Intelligence Skill (Next Level Builder) — ui-ux-db
 
+For the AGY copies of `threejs.csv`, `search.py`, `design_system.py` and
+`preview.py`, see the [pinned source revisions](../../UPSTREAM.md).
+
 The build materializes the UI/UX Pro Max search engine, design-system and preview
 scripts, and datasets under `frontend/references/ui-ux-db/`. The manifest maps the
 Python modules and CSV datasets from `src/ui-ux-pro-max/` in the pinned submodule
