@@ -27,6 +27,11 @@ request prefix. The optional index retains the validated decision criteria.
 OMP branch admission, continuation controls and release notifications are not
 reimplemented. See the README compatibility table for those host differences.
 
+The [Korean prose](skills/unslop/SKILL.md#korean-prose) and
+[Korean technical terms](skills/technical-writing/SKILL.md#korean-technical-terms)
+sections come from [OMP Superkit commit `44fd46c`](https://github.com/dbc-hbin/omp-superkit/commit/44fd46cbf4641d1eb17e7cbd7dcd6f243f2492c0).
+The [Superstack attribution](skills/superstack/ATTRIBUTION.md) credits the original Korean editing guide.
+
 The native read workflow, change-set preflight and offline measurement procedure
 draw on the [agy-ptc routing examples](https://github.com/Aliothmoon/agy-ptc/blob/0ad267ee9d624e9eee9d328fc4de70eca96429cf/plugin/rules/AGENTS.md)
 and [MCPlex v0.9.5](https://github.com/Aliothmoon/mcplex/tree/v0.9.5) output
