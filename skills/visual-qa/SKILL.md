@@ -6,7 +6,23 @@ disable-model-invocation: true
 
 # Visual QA
 
-Apply [turn entry](../super/references/agy-contract.md#turn-entry) before scoping captures.
+## Explain a verdict or run QA?
+
+**Supplied facts only:** If asked what scope or verdict follows from stated facts, answer
+conditionally from this entry. Don't use tools, open references, delegate or claim verification.
+Name any missing fact that would change the answer, then stop.
+
+- An ordinary before image supports matched regression comparison, not a new fidelity target.
+  Static styling still needs rendered checks and two independent reviews, not a new flow matrix.
+  Only explicit pixel-exact parity demands equal dimensions and zero differing pixels.
+- Missing applicable evidence is UNVERIFIED on the affected item, page or dimension. Give the
+  reason, verifier and resolution. Missing reviewer access is `blocked_capability`, not PASS or N/A.
+- A defect or locally obtainable missing proof means NEEDS WORK even alongside external gaps.
+  External gaps alone mean NEEDS HUMAN REVIEW. GOOD requires the whole gate on the same build.
+
+**Actual verification:** To inspect artifacts, run checks, validate a report or approve a build,
+apply [turn entry](../super/references/agy-contract.md#turn-entry) and follow the method below.
+Supplied claims cannot replace evidence.
 
 Verify the actual rendered surface against the user's intent, applicable platform rules and
 the reference when one exists. A successful build, source review or image-diff number does not
@@ -15,16 +31,20 @@ CLI; AGY owns tools, native workers, approvals and cancellation.
 
 ## Load the method at the relevant phase
 
-Resolve paths from this skill directory through the advertised file-reading tool. The method is
-split to fit native AGY's skill-body limit; the linked sections remain required instructions.
+Resolve links from their containing file. Load only applicable tracks, reusing current copies
+and matched evidence from the frontend handoff. Feed every affected surface to both reviewers.
 
 | Phase | Read before acting |
 | --- | --- |
-| Existing UI baseline and all rendered captures | [Capture procedure](references/capture.md), including scope, freshness and reference hygiene |
+| All captures, including baselines | [Capture procedure](references/capture.md): enumerate every affected page, state and shared consumer; check freshness and hygiene |
+| Web | [Detector coverage and web captures](references/web.md); reuse matching frontend detect JSON, run missing or changed rows |
+| Native app or device | [Native capture](references/browser-setup.md#native-or-unsupported-browser) |
+| Terminal | [Rendered TUI and width check](references/terminal.md) |
+| Reference, matched before image or target pair | [Image comparison](references/image-diff.md); a concrete target or explicit fidelity request also requires planning [Step 5](references/review.md#step-5---reference-fidelity-mode-when-the-task-has-a-concrete-visual-target) before capture |
+| Motion or interaction in scope | [Frame sequences and interruption](references/motion.md) |
+| Affected read, write, visible precondition, saved/restored state or multi-step flow | [State and flow capture](references/state-and-flow.md) and [behaviour evidence](references/behaviour-evidence.md); skip for unrelated copy or styling alone |
 | Judging the surface | [Complete checklist](references/checklist.md), with the applicable bundled craft-floor criteria |
 | Delegating and collecting independent reviews | [Review procedure](references/review.md) and [both reviewer charters](references/review-charters.md) |
-| A changed read/write/state/flow | [Behaviour evidence](references/behaviour-evidence.md) |
-| Browser, native app or terminal setup | [Capture capabilities](references/browser-setup.md) |
 
 Read each required file in full, using bounded continuations if the file tool clips it.
 Do not silently replace an unread section with its heading or this summary.
@@ -33,7 +53,8 @@ Do not silently replace an unread section with its heading or this summary.
 
 Before editing, capture the affected current surface when available; follow the
 [baseline and parity rules](references/capture.md#pre-change-baseline-for-existing-ui).
-Explicit pixel-exact parity requires an authentic untouched baseline before implementation.
+For explicit visual parity or pixel-exact migration read [parity requirements](references/parity.md)
+before implementation. Stop if any required authentic untouched baseline is missing or suspect.
 For ordinary regression QA, an unavailable baseline is a disclosed comparison limit; current
 captures still need verification. Keep reference and actual input, state, geometry and theme
 matched. Never fabricate a before capture or resize evidence to force a passing diff.

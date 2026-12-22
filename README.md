@@ -2,10 +2,10 @@
 
 [한국어](README.ko.md)
 
-Native Antigravity procedures based on **omp-superkit v0.7.1** with the
-[Superstack guidance from v0.7.3](UPSTREAM.md). All **55
-source skills** and **24 decision principles** are retained, with a small
-`code-mode` guide added for **56 skill entries**. With the plugin enabled,
+Native Antigravity procedures based on **omp-superkit v0.7.1** with
+[selected updates through v0.8.5](UPSTREAM.md). The plugin includes **58 skill
+entries** (57 adapted procedures plus `code-mode`) and **24 decision principles**.
+With the plugin enabled,
 **Superstack and code mode are on by default**. No startup command is needed.
 
 ## What is included
@@ -15,7 +15,9 @@ source skills** and **24 decision principles** are retained, with a small
 | Superstack | Selects a procedure and reports only the principles that shaped a choice and what they changed. |
 | SUPER, Plan, Run and Graph | Authorized execution, grounded plans, dependency tracking, verified handoffs and resume reconciliation. Native AGY owns goals and planning controls. |
 | Research | Source evidence, research checkpoints, claim verification, report generation and the retained report validators. |
-| Engineering and review | Programming, debugging, refactoring, performance, independent review and verification procedures with their support assets. |
+| Engineering and review | [Reduce a reproducer](skills/debugging/references/methodology/01-minimize.md), compare failing and passing cases, and [triage existing findings](skills/review-work/references/triage-findings.md) without starting a full review. |
+| Selective updates | [Upstream sync](skills/upstream-sync/SKILL.md) compares the imported revision, target and local behavior. A comparison does not authorize edits. |
+| Agent evaluation | [Agent evals](skills/agent-evals/SKILL.md) scores first-choice routing and task outcomes separately. Supplied records do not trigger new runs. |
 | Frontend, browser, data and visualization | Retained procedures and selected assets; use the actual host capabilities and installed project tools. |
 | Decision policy | Pre-edit review, recurrence prevention, consumer-risk review and explicit user step ordering are always available through native rules. |
 | Code mode | Native `run_workflow` with `call_tool`, plus native agent orchestration when reasoning work should be delegated. |
@@ -84,6 +86,8 @@ when to read each principle, even inside another workflow. The playbooks and
 catalog are for lookup only. Reuse current procedures across turns. Reading a
 procedure does not invoke a slash command or start a task.
 
+- Copying, extracting, calculating or formatting supplied data alone needs no
+  procedure lookup. Explicit skill requests, judgment and checks still do.
 - `/superstack off` skips Superstack for this conversation. `/superstack` restores
   it. Neither changes code mode. New conversations start with both on.
 - “Skip Superstack for this comparison” affects only that request. “Skip Superstack

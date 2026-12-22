@@ -74,7 +74,7 @@ Page/state verdicts: {each required page/state, verdict, capture paths and outst
 
 ## Step 5 - Reference-fidelity mode (when the task has a concrete visual target)
 
-Run this step IN ADDITION to Steps 1-4 when the original user task has a concrete visual target: "clone this site", "move this Figma design to code", "rebuild this screen", "make it look exactly like X", or "build this Imagen/Stitch/generated mockup and overview". For these tasks the normal dual-oracle is necessary but NOT sufficient. Obtain both additional assessments below on the applicable reference-fidelity matrix. Repairs remain subject to Step 4's shared bound; neither this step nor an oracle restarts it.
+Run this step IN ADDITION to Steps 1-4 for explicit visual fidelity or when the original user task has a concrete visual target: "clone this site", "move this Figma design to code", "rebuild this screen", "make it look exactly like X", or "build this Imagen/Stitch/generated mockup and overview". For these tasks the normal dual-oracle is necessary but NOT sufficient. Obtain both additional assessments below on the applicable reference-fidelity matrix. Repairs remain subject to Step 4's shared bound; neither this step nor an oracle restarts it.
 
 1. Pixel-perfect design-compare assessment (visual oracle). Assign a compatible worker with image inspection and comparison capabilities and explicit no-edit scope. It must crop/zoom BOTH the reference (target / Figma export / source-site screenshot / generated page snapshot) and the ACTUAL screenshot into matching regions and inspect header, nav, each card, spacing, type ramp and color tokens. It also compares overview text or annotations against rendered content and DOM text. Anchor claims with the bundled tool:
 
@@ -82,9 +82,9 @@ Run this step IN ADDITION to Steps 1-4 when the original user task has a concret
 node "$SKILL_DIR/scripts/visual-qa.mjs" image-diff <reference.png> <actual.png>
 ```
 
-   It judges whether layout geometry, spacing, design tokens (color, type, radius, shadow), and the design itself are identical to the target, region by region. Anything off by more than rounding is a finding. If this track also requires explicit pixel-exact parity, give the visual oracle the same Step 2 verdict criteria supplied to Pass B and apply them instead of rounding tolerance.
+   It judges whether layout geometry, spacing, design tokens (color, type, radius, shadow), and the design itself are identical to the target, region by region. Anything off by more than rounding is a finding. If this track also requires explicit pixel-exact parity, give the visual oracle the same [parity verdict criteria](parity.md) supplied to Pass B and apply them instead of rounding tolerance.
 
-2. Code-level design-system fidelity (code oracle). Assign a compatible native read-only code reviewer using the [native dispatch procedure](../../run-parallel-work-batch/references/native-dispatch.md#2-fan-out). Use the advertised worker contract; do not assume an OMP reviewer role or batch schema. If that route cannot provide the required independent code review, record the oracle as incomplete; a missing required assessment blocks reference-fidelity completion.
+2. Code-level design-system fidelity (code oracle). Assign a compatible native read-only code reviewer using the [native dispatch procedure](../../run-parallel-work-batch/references/native-dispatch.md#2-fan-out). Use the advertised worker contract. If that route cannot provide the required independent code review, record the oracle as incomplete; a missing required assessment blocks reference-fidelity completion.
 
    Its charter is code-diff bugs that violate the stated source/token/DOM/layer fidelity contract: inspect the current diff, consumers and reference artifacts, and report concrete regressions such as a pasted-image substitute or a hierarchy that cannot implement the target. General aesthetic judgments belong to the visual oracle. Both return assessments with concrete blockers and inspected evidence. The parent preserves each raw response, including the code reviewer's native format, and normalizes supported findings into `verdict-schema.json`; neither oracle must emit that custom schema. Missing evidence or coverage blocks completion.
 
@@ -94,37 +94,4 @@ Reference-fidelity completion requires BOTH the pixel-compare and code-level des
 
 The script quantifies pixels and columns. It cannot judge whether the result is a real design system, whether features work, or whether intent was met. A 99/100 `similarityScore` can still hide a pasted-image fake, a broken interaction, or clipped CJK descenders. Use the numbers to aim the oracles, then trust the synthesized review.
 
-Illustrative output (locked field names):
-
-```json
-{
-  "command": "image-diff",
-  "dimensionsMatch": true,
-  "reference": { "width": 1440, "height": 900 },
-  "actual": { "width": 1440, "height": 900 },
-  "totalPixels": 1296000,
-  "diffPixels": 38880,
-  "diffRatio": 0.03,
-  "similarityScore": 97,
-  "alphaChannelIntact": true,
-  "hotspots": [
-    { "gridX": 2, "gridY": 0, "x": 960, "y": 0, "width": 480, "height": 300, "diffRatio": 0.21 }
-  ],
-  "summary": "97/100 similarity; one hotspot in the top-right header region."
-}
-```
-
-```json
-{
-  "command": "tui-check",
-  "expectedColumns": 80,
-  "lineCount": 24,
-  "lineWidths": [80, 80, 82, 80],
-  "maxWidth": 82,
-  "overflowLines": [ { "line": 3, "width": 82 } ],
-  "borderMisaligned": true,
-  "wideCharColumns": [12, 13],
-  "hasAnsi": false,
-  "summary": "Line 3 overflows 80 cols by 2; borders misaligned at wide-char columns 12-13."
-}
-```
+See the illustrative [image comparison](image-diff.md) and [terminal](terminal.md) results only for their respective tracks.

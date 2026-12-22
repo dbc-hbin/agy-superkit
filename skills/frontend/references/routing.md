@@ -1,22 +1,18 @@
 # Frontend routing
 
-Read this table before UI work and load the applicable references in full. Paths in this table are relative to this reference directory. Preserve the entry skill's scope and existing-project exceptions.
+Follow the [entry's scope](../SKILL.md#design-system-and-component-workflow). Ordinary existing UI changes skip the design router and research. Read only matching mechanics; keep the project's stack and visual language. A missing matching component or a named registry can justify [component catalogs](design/component-catalogs.md). Read a borrowed mechanism before adapting it; don't vendor the catalog.
 
-| Request involves… | Read |
-|---|---|
-| Greenfield UI, an explicit design-system/high-craft request, or a concrete visual reference | `design/README.md` FIRST. It scopes the design-system, research, image/reference, and showcase gates to the requested level of craft, then routes to the taste and brand references below. |
-| Ordinary UI implementation or styling in an existing project | `design/README.md` for the smallest applicable routing guidance; infer taste, tokens, and patterns from the existing UI and preserve them unless the user asks for a new direction. |
-| Spatial structure: app shells, scroll ownership, or a layout that breaks | ALSO `design/layout-skill.md`. Consult `design/stylegallery.md` if a spatial decision remains unresolved. |
-| Paged output — a PDF report, a print stylesheet, a headless-Chrome print pipeline, an HTML deck printed to paper, or any "why is this page half empty" break defect | ALSO `design/print-paged-media.md` for the page box, the fragmentation properties, the atomic-block set, and the keep-together side effect that strands a block on a near-empty page. It adds no visual direction and stacks on the routed style skill. |
-| Interaction or motion work: animated controls, transitions, gestures, or state feedback | ALSO `design/interaction-skill.md`. Follow existing project patterns first. Consult beui.dev or another applicable catalog only when you need an external pattern. |
-| Hero atmosphere, typographic reveals, scroll storytelling, or decorative surface effects | ALSO `design/ambience-skill.md`. Follow the project’s motion and accessibility rules. Consult React Bits only when you need an external pattern. |
-| Apple Liquid Glass on a web surface, including a browser or webview UI | ALSO `web/liquid-glass.md` for refraction, fallback, and browser verification. Do not use the Soft style as an Apple Liquid Glass substitute. |
-| Adopting, styling, or reviewing Apple Liquid Glass in a native Apple app | ALSO `native/apple-liquid-glass.md` with the native workflow and Apple platform reference. Skip web effects and web QA. |
-| Editing Tailwind configuration or tokens, shadcn components or registries, or Starlight theme or layout in a project using that stack | ALSO `web/stack-guidance.md`. Read only its applicable sections. Do not install a framework just because the guide mentions it. |
-| An explicit performance/audit request, OR writing code where the project already has an audit gate | ALSO `perfection/README.md`. Lighthouse guidance is conditional on that audit scope and uses real Playwright Chromium (never the `lighthouse` CLI); ordinary implementation still retains accessibility and behavior checks. |
-| Writing or modifying web frontend code (HTML/CSS/JSX/Vue/Svelte/Astro) | ALSO `perfection/craft-floor.md` (computed-value floors for browser surfaces, type and spacing) and `perfection/detect.md` (the rendered-page lint run before `/visual-qa`). Native surfaces skip both. |
-| A new screen or flow, a redesign ("this looks bad", "make it better"), or design-system creation or rework | ALSO `design/grounding.md` FIRST: guideline source read in full, ideal state, gap ledger (see "Ground, build floors, detect and WCAG" below). |
-| New visual direction, redesign, or "remove AI slop" / "make this less generic" | ALSO [product-grounded anti-slop review](design/anti-slop.md): choose the surface's purpose, inspect evidence, preserve product identity and content, then make scoped corrections. Existing-UI polish applies only relevant checks; behavior-only edits do not trigger a redesign. |
-| A change to a user-visible read, write, precondition, saved or restored state, or multi-step flow | ALSO `perfection/state-and-flow.md` before implementing the changed path. Write the scoped state table below. Copy, color or spacing alone still needs rendered QA, not a state table. |
-| Looking up a concrete style, palette, font pairing, chart type, landing structure, or UX guideline — or generating a design system from keywords | `ui-ux-db/README.md`. A searchable CSV database with a CLI: a lookup tool, not a posture. `design` stays the source of truth for taste and the `DESIGN.md` contract. |
-| Designpowers requested, or the task specifically needs a persona study, heuristic critique, design-debt record, handoff, or synthetic user test | `designpowers/README.md` and the lane for that deliverable. Creating or updating `DESIGN.md` does not activate Designpowers by itself. |
+## Mechanics
+
+- App shell, scrolling, containment or broken layout: [layout](design/layout-skill.md); add [Style Gallery](design/stylegallery.md) only for unresolved spatial choices. PDF, print, paginated decks or page-break defects: [paged media](design/print-paged-media.md).
+- Controls, gestures, transitions or state feedback: [interaction](design/interaction-skill.md). Hero atmosphere, reveals, scroll storytelling or decorative effects: [ambience](design/ambience-skill.md), including retrofit checks. Keep the motion stack, reduced-motion and runtime checks. Animate only transform, opacity or filter, never layout. Favor task feedback over competing motion.
+- Tailwind configuration or tokens, shadcn components or registries, Starlight themes or layout: applicable sections of [stack guidance](web/stack-guidance.md). Don't install a framework just because it's mentioned.
+
+## Specialized deliverables
+
+- Web performance/audit requests and code subject to project audit gates require [perfection](perfection/README.md) and Lighthouse under [web delivery](web-delivery.md). Ordinary implementation keeps accessibility and behavior checks without an audit.
+- Image only: [web](design/imagegen-frontend-web.md), [mobile](design/imagegen-frontend-mobile.md) or [brand board](design/imagegen-brandkit.md), plus a named brand via the [index](design/_INDEX.md); no code. Stitch or DESIGN.md export adds [Stitch](design/stitch-skill.md). Shipped-product research: [Lazyweb](design/lazyweb.md) and index shortlist.
+- Style, palette, type, chart, landing, UX or stack lookup or keyword-generated system: [UI/UX database](ui-ux-db/README.md). Run Python with `-B` from the user's project; `--persist` writes there. Research doesn't replace the design contract.
+- Designpowers, persona study, heuristic critique, design debt, handoff or synthetic user test: design router plus [Designpowers](designpowers/README.md) and the selected lane. Creating DESIGN.md alone doesn't trigger it. Record findings in the existing artifact, never substitute for planning, execution, QA or review.
+
+Use the [reference catalog](catalog.md) when selecting a style or brand document, database, Designpowers deliverable or named quick route. The entry's scoped gates apply.

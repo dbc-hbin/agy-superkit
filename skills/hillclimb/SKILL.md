@@ -1,12 +1,14 @@
 ---
 name: hillclimb
-description: "Use for sustained improvement of one metric under fixed test conditions. Keep improvements that exceed measurement noise, do equivalent work, and pass regression checks. Declare success only when the target and minimum number of verified attempts are met. For one reported slowdown, use perf-issue."
+description: "Iteratively improve one metric under fixed conditions. Pair with Agent evals for LLM workflows. Use Perf issue for one slowdown."
 disable-model-invocation: true
 ---
 
 # Hillclimb
 
 The lead owns the metric, experiment and verdict. For one slowdown use [Perf issue](../perf-issue/SKILL.md), for measurement alone the [benchmark checklist](../debugging/references/methodology/benchmark-checklist.md). This procedure does not start a native `/goal` or a watcher.
+
+For LLM workflows, use [Agent evals](../agent-evals/SKILL.md#choose-one-path) to select the evaluation method and score trials. Run the loop below only for authorized iterative work, not a fixed comparison.
 
 ## Set the target and freeze the harness
 
@@ -20,8 +22,8 @@ The lead owns the metric, experiment and verdict. For one slowdown use [Perf iss
 - Predict a metric change from a specific traced mechanism. For performance, try the [seven mantras](../perf-issue/SKILL.md#performance-mantras) in order but keep Hillclimb's exit criteria.
 - Make or delegate one bounded change with authorized tools and review its diff. Retain delegated results and evidence links, not raw data. Prepare independent candidates in parallel only with disjoint writes or isolated checkouts. Never time concurrent runs that interfere with one another. Recheck candidates against the accepted state if their baseline changed before integration.
 - Measure before and after on the real consumer with the frozen harness. Run the candidate's regression gate. Finish verification and log the decision before dependent attempts.
-- Count only gains beyond noise with equivalent successful work and a green gate. Inspection, blocked checks and changed workloads cannot prove a gain. You may keep in-scope simplifications that demonstrably preserve metric and behavior without counting them as gains. Fully revert rejects, preserving unrelated work. Keep accepted changes separately reviewable in landing order. Commit one at a time only when authorized.
-- After several rejects or a plateau, revisit the mechanism and run evidence. Switch categories, revisit source or test a justified combination of near-misses as one candidate against the accepted state. Favor correctness and simplicity over larger gains. Don't repeat the same premise or stack unverified changes.
+- Count only gains beyond noise with equivalent successful work and a green gate. Inspection, blocked checks and changed workloads cannot prove a gain. Outside LLM tuning, you may keep in-scope simplifications that demonstrably preserve metric and behavior without counting them as gains. Fully revert rejects, preserving unrelated work. Keep accepted changes separately reviewable in landing order. Commit one at a time only when authorized.
+- Stop LLM tuning at a plateau. After several rejects within the agreed limits, revisit the mechanism and run evidence. Switch categories, revisit source or test a justified combination of near-misses as one candidate against the accepted state. Favor correctness and simplicity over larger gains. Don't repeat the same premise or stack unverified changes.
 
 ## Exit and hand off
 

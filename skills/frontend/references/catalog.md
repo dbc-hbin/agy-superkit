@@ -28,7 +28,7 @@ The reference library has an architecture guide, taste skills (Layer A), and bra
 
 ### Layer B — brand design systems (orthogonal to Layer A; stack freely)
 
-When the user names a brand or site — "Linear-style", "like Stripe's landing", "Aside-style browser agent" — load `design/<brand>.md` as the token source of truth (palette, type scale, components, do/don'ts). [The design index](design/_INDEX.md) lists 69 Open Design brand references and OMP's own Aside reference, with mood shortcuts. Extract the tokens and apply them to the project's own content — never copy logos or trademarked imagery. If the named brand is missing, fall back to a Layer A mood match or the external design research through the exposed browser tools.
+When the user names a brand or site — "Linear-style", "like Stripe's landing" — load `design/<brand>.md` as the token source of truth (palette, type scale, components, do/don'ts). [The design index](design/_INDEX.md) lists 69 Open Design brand references, with mood shortcuts. Extract the tokens and apply them to the project's own content — never copy logos or trademarked imagery. If the named brand is missing, fall back to a Layer A mood match or the external design research through the exposed browser tools.
 
 ### React dev tooling
 
@@ -71,7 +71,6 @@ Apply Phase 0 scope to these shortcuts: `perfection/README.md` loads for explici
 | Request | Load |
 |---|---|
 | "Build a company landing page" (no direction given) | `design/README.md` + `design/taste-skill.md` if its marketing approach fits. Apply Phase 0 before adding brand or audit guidance. |
-| "Aside-style AI browser / browser agent launch page" | `design/README.md` + `design/aside.md` + `design/taste-skill.md` + `perfection/README.md` |
 | "Linear-style landing page" | `design/README.md` + `design/linear.app.md` + `design/taste-skill.md` + `perfection/README.md` |
 | "Premium SaaS hero like Stripe" | `design/README.md` + `design/stripe.md` + `design/soft-skill.md` + `perfection/README.md` |
 | "Improve this existing dashboard" | `design/README.md` + [anti-slop review](design/anti-slop.md); inspect the current surface first, preserve its identity for polish, and keep audit guidance scoped as above |

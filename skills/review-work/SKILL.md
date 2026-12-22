@@ -10,7 +10,7 @@ Consult [the responsibility boundary](../super/references/agy-contract.md) for n
 
 ## Choose the review scope
 
-For a targeted compatibility or blast-radius question, or a request to challenge a design, diff or suspected shortcut, use [change-risk](references/change-risk.md) without invoking the full gate. Return evidence about the requested premise or counterexamples, not an approval or edits. For an explicit completed-work gate, continue below; targeted risk work can inform the gate but cannot replace either lane.
+For existing findings alone, [triage the reported claims](references/triage-findings.md) and stop. For a targeted compatibility or blast-radius question, or a challenge to a design, diff or suspected shortcut, use [change-risk](references/change-risk.md) for evidence, not approval or edits. Neither replaces either lane of an explicit completion gate.
 
 ## Phase 0 - Gather context and bind the scope
 
@@ -101,9 +101,11 @@ Audit existing proof first. If a material suspicion remains, name only the missi
 
 Track each required scope with the native identity actually returned. For a workflow batch, map results to the assigned inputs in input order. Use the [native wait contract](../super/references/agy-contract.md#waiting-for-native-results). Retain terminal raw responses and normalize supported assessments into the parent-owned receipt; remove only terminal entries. Messages, acknowledgements, silence, timeout and running snapshots are not verdicts. Unsupported coverage remains unresolved. Do not replace a live assessor merely because it is slow.
 
-After terminal failure or missing substantive assessment, retain current QA; permit at most one authorized replacement for each failed assessment scope with the exact failure context. A batch failure does not reset this bound or authorize retrying a denial or cancellation. Do not respawn merely because native output is not workflow JSON. Authorized fixes require fresh affected review with the delta and updated evidence. Report unresolved evidence or capability gaps as INCONCLUSIVE; accepting a disclosed gap does not turn it into PASS.
+After terminal failure or missing substantive assessment, retain current QA; permit at most one authorized replacement for each failed assessment scope with the exact failure context. A batch failure does not reset this bound or authorize retrying a denial or cancellation. Never respawn for format alone. Report unresolved evidence or capability gaps as INCONCLUSIVE; accepting a disclosed gap does not turn it into PASS.
 
-For review-only requests, root fixes require separate authorization; for an explicit review-and-fix request, apply only the minimal confirmed blocker fixes described above. Changed content stales dependent QA and approval. Run affected QA/checks and collect a fresh review after fixes. Stop only root-owned service/browser handles, preserve requested artifacts and cleanup receipts; optional owned worktree cleanup waits for terminal reviewer collection and must preserve user work. No force removal.
+The root [triages returned findings](references/triage-findings.md) before acting. Only explicit review-and-fix permits the root to apply minimal FIX or SIMPLIFY changes to confirmed in-scope blockers. Changes invalidate affected QA and approval: rerun affected checks and obtain fresh independent review of the delta and updated evidence.
+
+Stop only root-owned service/browser handles, preserve requested artifacts and cleanup receipts; optional owned worktree cleanup waits for terminal reviewer collection and must preserve user work. No force removal.
 
 ## Phase 4 - Verdict
 

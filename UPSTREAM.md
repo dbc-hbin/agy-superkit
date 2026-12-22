@@ -7,6 +7,26 @@ files, and the root MIT license. Skill-local attribution and licenses remain.
 Generated frontend references were copied as materialized selected assets, not
 full upstream repositories. Their adjacent source notices remain authoritative.
 
+## Selective imports through v0.8.5
+
+The target for these changes is [OMP Superkit v0.8.5](https://github.com/dbc-hbin/omp-superkit/tree/4714fd1f8154438e63713085e82366f3ea7ad153).
+This is not a replacement of the original import or a runtime sync.
+
+- `117db85`, `b525ea0`, `880a143`: review triage, paired controls and outcome-based routing.
+  [Review attribution](skills/superstack/ATTRIBUTION.md#review-triage) covers the source criteria.
+- `683da62`, `77527f1`, `c0dc143`, `4b71748`: past-failure evaluations,
+  [upstream sync](skills/upstream-sync/SKILL.md), the [line reducer](skills/debugging/references/methodology/01-minimize.md)
+  and [agent evals](skills/agent-evals/SKILL.md). AGY uses authorized observations,
+  not the OMP event collector or tuning runtime.
+- `518d8bc`, `f8d0880`: Go marker checks, on-demand programming and UI guidance,
+  and a completion check against native results. No session interceptors were imported.
+- `77527f1` retired the local Aside reference. The [Taste Skill 2.6 reference](skills/frontend/references/design/taste-skill.md)
+  keeps companion links pinned to [bada7b7](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb).
+  For `63278e1`, `scripts/core.py` and `data/stacks/{nuxt-ui,swiftui}.csv`
+  in the UI/UX database come directly from [UI/UX Pro Max `435d25c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/435d25c34b0667df8b62fd31f18866adf9fd948a/src/ui-ux-pro-max).
+
+## Earlier imports and host boundaries
+
 The [UI/UX database](skills/frontend/references/ui-ux-db/README.md) includes
 the Three.js documentation links from [OMP Superkit `b6fc3c8`](https://github.com/dbc-hbin/omp-superkit/commit/b6fc3c8f096b687e4868a04c136fd9e38e2d6bde)
 and the search, design system and preview fixes from [OMP Superkit `fbc8293c`](https://github.com/dbc-hbin/omp-superkit/commit/fbc8293c0cd56be6329aac4f8d89b23e6a3dea76).

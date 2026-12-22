@@ -65,7 +65,7 @@ The build materializes these MIT-licensed Markdown references to flat paths unde
 `frontend/references/design/`. The mapped references retain applicable OMP adaptations
 through `upstream/adapt-frontend-refs.mjs`.
 
-- [Taste Skill](https://github.com/Leonxlnx/taste-skill)
+- [Taste Skill 2.6](https://github.com/Leonxlnx/taste-skill/blob/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb/skills/taste-skill/SKILL.md)
   (`upstream/skills/taste-skill`): `skills/taste-skill/SKILL.md` maps to `taste-skill.md`.
   OMP redistributes the `design-taste-frontend` Markdown as a reference, not the kit's
   scripts, companion files, or assets. The upstream workflow requires the
@@ -111,6 +111,8 @@ SOFTWARE.
 
 For the AGY copies of `threejs.csv`, `search.py`, `design_system.py` and
 `preview.py`, see the [pinned source revisions](../../UPSTREAM.md).
+AGY also includes `scripts/core.py`, `data/stacks/swiftui.csv` and
+`data/stacks/nuxt-ui.csv` verbatim from [UI/UX Pro Max `435d25c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/435d25c34b0667df8b62fd31f18866adf9fd948a/src/ui-ux-pro-max).
 
 The build materializes the UI/UX Pro Max search engine, design-system and preview
 scripts, and datasets under `frontend/references/ui-ux-db/`. The manifest maps the
@@ -118,7 +120,7 @@ Python modules and CSV datasets from `src/ui-ux-pro-max/` in the pinned submodul
 under `upstream/skills/ui-ux-pro-max`. Dataset filenames match the search engine's
 registry.
 The generated quick reference comes from `src/ui-ux-pro-max/templates/base/quick-reference.md`.
-The local `README.md` is an OMP integration guide, not the upstream skill entrypoint.
+The local `README.md` is an AGY integration guide, not the upstream skill entrypoint.
 The build preserves the CSV files verbatim. It inserts `sys.dont_write_bytecode = True`
 before each Python script's first sibling import so normal searches do not modify the
 installed skill.
@@ -197,19 +199,13 @@ SOFTWARE.
 
 ## 5. Project-original files
 
-`frontend/SKILL.md`, `frontend/references/design/README.md`, `_INDEX.md`, `aside.md`,
+`frontend/SKILL.md`, `frontend/references/design/README.md`, `_INDEX.md`,
 `design-system-architecture.md`, `react-dev-tooling-skill.md`,
 `frontend/references/perfection/README.md`, `react-perf-tooling.md`, and
 `frontend/scripts/perfection/lighthouse-audit.py` are original to this project and require
 no third-party attribution. The perfection docs and script only invoke third-party tools
 (react-scan, react-doctor, react-grab, playwright-lighthouse, lighthouse, chrome-launcher)
 at runtime; no source from those tools is vendored, so their licenses are not carried here.
-
-`frontend/references/design/aside.md` is a project-original synthesis from live browser
-capture evidence and a local reconnaissance run following the MIT-licensed
-`JCodesMore/ai-website-cloner-template` workflow; it is not copied from Aside or from the
-template. Aside names, trademarks, product text, and visual assets remain the property of
-their respective owners and are referenced only for descriptive design-analysis purposes.
 
 `frontend/references/design/lazyweb.md` is a project-original, curl-only operating guide
 for the Lazyweb (lazyweb.com) design-research API, written from live endpoint verification;
@@ -235,9 +231,9 @@ it into references, design documents, or this repository. React Bits names remai
 of their owner.
 
 `frontend/references/design/clone-from-url.md` is a project-original runtime-extraction
-workflow guide. Its browser + `getComputedStyle` clone approach follows the same
-MIT-licensed `JCodesMore/ai-website-cloner-template` clone-website workflow that `aside.md`
-cites; no source from that template is copied. It carries no third-party attribution beyond
+workflow guide. Its browser + `getComputedStyle` clone approach follows the
+MIT-licensed `JCodesMore/ai-website-cloner-template` workflow. No source from that
+template is copied. It carries no third-party attribution beyond
 that lineage note, and it grants no license to copy any target site's trademarks, brand
 assets, or proprietary copy.
 

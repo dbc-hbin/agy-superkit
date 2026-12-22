@@ -114,8 +114,10 @@ artifacts only for currently authorized work; paused/cancelled work stays so
 until explicitly resumed. Inspect retained state after compaction instead of
 pretending a custom branch callback ran.
 
-Before the final response, compare each requested outcome to actual artifacts,
-terminal results and checks on the final inputs. Acknowledge incomplete,
+Before the final response, reconcile pending user input, required deliveries
+and the current task's open checklist against the latest authorized scope.
+Compare each requested outcome to artifacts, terminal results and checks on
+the final inputs. Never mark blocked work complete. Acknowledge incomplete,
 failed or unavailable checks. Resolve owned work required for completion using
 native delivery, except when paused or cancelled. Distinguish ongoing services
 from unfinished checks. A stop event is not permission to continue. Keep exact

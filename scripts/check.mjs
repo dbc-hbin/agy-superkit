@@ -21,7 +21,7 @@ const skills = `
   technical-writing unslop arena run-parallel-work-batch solve-open-ended-tasks
   log-work-decisions recap-current-session recap-session-video reconstruct-prior-work
   browser frontend data-scientist reflect-on-mnemopi-memory visual-qa visualize
-  build-bot-webhook-ui code-mode
+  build-bot-webhook-ui code-mode agent-evals upstream-sync
 `.trim().split(/\s+/);
 const principles = `
   attack-the-premise validate-system-boundaries build-rerunnable-tools enforce-recurring-rules
@@ -147,7 +147,7 @@ try {
   if (result.error) throw result.error;
   const native = JSON.parse(result.stdout);
   if (result.status !== 0) fail('native validator', `exit ${result.status}${result.stderr ? `: ${result.stderr.trim()}` : ''}`);
-  const expected = { agents: 0, hooks: 1, mcpServers: 0, rules: 1, sidecars: 0, skills: 56 };
+  const expected = { agents: 0, hooks: 1, mcpServers: 0, rules: 1, sidecars: 0, skills: skills.length };
   for (const [component, count] of Object.entries(expected)) {
     if (native.components?.[component] !== count) fail('native validator', `${component}: expected ${count}, received ${native.components?.[component]}`);
   }
@@ -201,6 +201,6 @@ if (errors.length) {
   console.error(`Package check failed (${errors.length}):\n${errors.map((message) => `- ${message}`).join('\n')}`);
   process.exitCode = 1;
 } else {
-  console.log('Package check passed: native AGY validation; 56 skills; 24 principles; 1 rule; 1 PreInvocation hook; no agents, MCP servers or sidecars.');
+  console.log(`Package check passed: native AGY validation; ${skills.length} skills; ${principles.length} principles; 1 rule; 1 PreInvocation hook; no agents, MCP servers or sidecars.`);
   console.log(`Active entry names, explicit invocation and local links through ${linkedMarkdown.size} referenced Markdown files are valid. Root AGENTS.md is contributor guidance only.`);
 }

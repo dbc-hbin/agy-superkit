@@ -20,6 +20,8 @@ Read the named skill or closest existing owner, its callers, applicable project 
 2. Match the requested destination. Return editable source for a draft. Apply a requested revision to its editable source. For a requested project installation, use the project's supported discovery path (AGY workspace skills use `.agents/skills/<name>/SKILL.md`; plugin source assets use the plugin's `skills/<name>/SKILL.md`). If the destination is managed, locate its editable source or return the draft with the specific missing access.
 3. Parse frontmatter and resolve every reference from its containing file. Keep `name` in lowercase kebab-case, equal to its directory, and at most 64 characters; keep `description` at most 1024 characters. Set `disable-model-invocation: true` for explicit-only workflows. Validate the containing plugin with the native validator when applicable; do not edit an installed plugin cache. For a structural change, check the intended use and non-use, then check the changed output or effect on a representative input. For a subjective style skill, use concrete examples and the user's feedback. Distinguish a walkthrough from an observed run.
 
+Drafting and validation alone don't start a tuning loop. For requested iterative improvement use [Agent evals](../agent-evals/SKILL.md#choose-one-path). Tune the Superstack selector for explicit-only plugin skills separately from the body. Track first-choice misses, false triggers on neighboring tasks and output quality. A direct invocation tests the body, not discovery.
+
 Return the source or edited path, key design decisions, and the validation result. Include a PR or installation only when requested.
 
 [Source and MIT notice](../superstack/ATTRIBUTION.md).

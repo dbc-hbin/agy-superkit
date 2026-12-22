@@ -35,8 +35,8 @@ Use [code mode](../code-mode/SKILL.md) for suitable native orchestration and the
 
 ## Completion
 
-Verify the requested artifact or behavior at its real consumer. Use current
-evidence and preserve valid earlier checks. Report completed work, actual checks,
-unresolved gaps and owned work still running. A native final response or child
-return alone does not establish correctness. Do not replay an uncertain effect,
-resume a cancelled task, or broaden scope to force a success claim.
+Before marking a goal complete, apply the [completion checks](references/agy-contract.md#continuation-and-evidence)
+to that goal alone. Unrelated tasks and intentionally running services do not
+block completion. Verify each requested artifact or behavior at its real
+consumer. A child return alone does not establish correctness. Do not replay
+an uncertain effect, resume a cancelled task or broaden scope to finish.

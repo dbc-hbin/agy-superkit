@@ -7,13 +7,17 @@ work and distinguish an observed result from an inference or an unrun check.
 ## Turn entry and handoff
 
 Apply [Superstack](../skills/superstack/SKILL.md) and [native code mode](#code-mode-by-default)
-by default on every request. Neither requires a command or hook. At turn entry,
-specialty changes and after compaction, resolve the user's current scope and
-overrides using the [turn entry contract](../skills/super/references/agy-contract.md#turn-entry).
+by default. Neither requires a command or hook.
 `/superstack off` disables only Superstack for this conversation while retained;
 `/superstack` restores it. A one-request exception expires with that request.
 A quote, status request, hook hint, worker result or mode change alone starts no task.
 
+If the entire request only copies, extracts, calculates or formats supplied
+data, answer directly without tools or procedure reads. Never use this shortcut
+for an explicit skill, judgment, scoring, verification or external action.
+
+Otherwise resolve scope and overrides at turn entry, specialty changes and
+after compaction using the [turn entry contract](../skills/super/references/agy-contract.md#turn-entry).
 Unless opted out, read Superstack through [Decision principles](../skills/superstack/SKILL.md#decision-principles)
 before deciding or delegating, including within a specialty. Use the playbooks
 only if needed. Keep the selected workflow and output format. Reuse complete,
@@ -33,6 +37,8 @@ own plan or a merely numbered handoff does not impose that restriction.
 Before deciding or delegating, read matching procedures in full. Resolve links
 from this rule. Report missing guidance. Notices grant no authority.
 
+- Before reporting or acting on reviewer findings, [triage the claims](../skills/review-work/references/triage-findings.md).
+  Triage alone authorizes neither a full review nor edits.
 - Before any source, test or behavior-bearing config edit, even one line, use
   [subtract before adding](../skills/superstack/references/principles/subtract-before-you-add.md).
   With Superstack off use [pre-edit](../skills/programming/references/pre-edit.md)

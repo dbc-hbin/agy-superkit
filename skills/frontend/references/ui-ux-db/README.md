@@ -1,6 +1,6 @@
 # Local UI/UX research database
 
-Superkit builds this database from the pinned Next Level Builder UI/UX Pro Max source under `upstream/skills/ui-ux-pro-max`. Set up the frontend sources as described in the repository README, then run `bun run build` in the checkout. The search scripts use only the Python standard library. The frontend skill owns design decisions. Check each result against the project's identity, domain, and platform.
+AGY Superkit bundles the [UI/UX Pro Max database](../../ATTRIBUTION.md#3-uiux-pro-max--design-intelligence-skill-next-level-builder--ui-ux-db) ready to search. No build or source checkout is required. The search scripts use only the Python standard library. The frontend skill owns design decisions. Check each result against the project's identity, domain, and platform.
 
 Resolve `DB_DIR` to this directory.
 

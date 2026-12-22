@@ -84,7 +84,7 @@ SCRIPT EVIDENCE (required only for applicable rows):
 {Paste the applicable image-diff, tui-check and detect JSON, with the detect coverage record, or say which do not apply. For explicit pixel-exact parity, include the untouched baseline identity and capture route, matched input/state record, and per-pair diff or missing proof from Step 2.}
 
 PIXEL-EXACT PARITY CRITERIA (only when required):
-{Copy the pixel-diff verdict paragraph from Step 2's pre-change baseline section into this packet so the reviewer can apply it without opening another skill.}
+{Copy the pixel-diff verdict paragraph from [parity requirements](parity.md) into this packet so the reviewer can apply it without opening another skill.}
 
 CHECKLIST (sections A-F, with shared criteria expanded):
 {Paste sections A-F. From the bundled craft floor read for the checklist above, include the body-measure criterion inline in A3 alongside its margin check, and expand A13, B8, E7, F8 and F9 with their applicable criteria. Preserve each item ID, QA scope and evidence requirements; do not send a bare pointer or require the reviewer to open another skill.}
