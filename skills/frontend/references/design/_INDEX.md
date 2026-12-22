@@ -2,7 +2,7 @@
 
 All reference files live flat in this directory. Three layers:
 - **Layer 0 — design system architecture** (1 file): the conditional design-system gate. Defines `DESIGN.md` structure, creation workflow, validation rules. Load when the scoped Phase 0 gate applies and no design system exists, or when extracting a design system.
-- **Layer A — taste skills:** 10 skill references for style, image workflows, and Stitch export, plus the worked Stitch example.
+- **Layer A — taste skills:** 9 skill references for style, image workflows, and Stitch export, plus the worked Stitch example.
 - **Layer B — design systems:** 69 Open Design brand references.
 
 **Resolve Phase 0 scope first.** Greenfield, explicit design-system/high-craft, and concrete-reference work follow the gate in the sibling `README.md`; ordinary existing-UI changes follow current rendered UI and component patterns without creating `DESIGN.md` or selecting a new brand direction. When a new direction is required, most non-trivial tasks load **one Layer A + one Layer B** together. Specialized phases (interaction and motion, app-shell layout, URL clones, real-product screen research) load the matching operating reference routed by `README.md`. [Anti-slop review](anti-slop.md) is a bundled procedure for new directions and redesigns, not another Layer A style or Layer B brand. Rendered visual QA and accessibility/behavior checks remain required.
@@ -30,7 +30,8 @@ Materialized from [taste-skill](https://github.com/Leonxlnx/taste-skill), [taste
 | `soft-skill.md` | Soft contrast, generous whitespace, and calm motion. | An explicitly requested calm, soft, refined aesthetic. Apple Liquid Glass has a separate web and native route. |
 | `minimalist-skill.md` | Editorial product UI inspired by Notion/Linear. Restrained monochrome palette, crisp structure, generous whitespace. | The user says "minimal", "clean", "Notion-style", "Linear-style", "editorial", "boring is good", "remove decoration". |
 | `brutalist-skill.md` | BETA. Mechanical visual language. Swiss typography, sharp contrast, raw structure, experimental composition. | The user says "brutalist", "raw", "Swiss", "experimental", "industrial", "unstyled", "anti-design". |
-| `stitch-skill.md` | Google Stitch-compatible semantic design rules. Includes the extra DESIGN.md export format; a complete worked export ships alongside as `stitch-design-example.md`. | The user is working with Google Stitch, or explicitly wants Stitch-format output, or wants a DESIGN.md alongside the code. |
+| `stitch-skill.md` | Google Stitch-compatible semantic design rules and DESIGN.md export format. | The user is working with Google Stitch, or explicitly wants Stitch-format output, or wants a DESIGN.md alongside the code. |
+| `stitch-design-example.md` | Worked Stitch export, not a separate style. | Check an export against a complete example. |
 
 ### Image-generation skills (do NOT write code, only produce reference imagery)
 
@@ -56,6 +57,11 @@ These project-original references cover specialized phases. They stack with the 
 
 | File | Purpose | Load when |
 |---|---|---|
+| `anti-slop.md` | Review the existing visual direction. | Redesigns, new directions or requests to remove generic styling. |
+| `component-catalogs.md` | Compare component patterns. | A project pattern is missing or the brief names a registry. |
+| `grounding.md` | Establish user goals and evidence before the brief. | New screens, flows, redesigns or design-system work. |
+| `print-paged-media.md` | Page geometry and fragmentation. | Print, PDF, paginated decks or broken page boundaries. |
+| `react-dev-tooling-skill.md` | React diagnostics and authorized setup. | React tooling issues, setup or audits. |
 | `interaction-skill.md` | Motion and interaction mechanics, with beui.dev as an optional source. | Animated controls, transitions, gestures, or state feedback. |
 | `ambience-skill.md` | Atmosphere, reveal, scroll, and surface effects, with React Bits as an optional source. | Hero atmosphere, typographic reveals, visual storytelling, or decorative surface effects. |
 | `../web/liquid-glass.md` | Web refraction and fallbacks. | Apple Liquid Glass in the browser or a webview. |

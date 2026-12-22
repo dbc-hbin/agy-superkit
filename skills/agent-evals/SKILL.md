@@ -13,7 +13,13 @@ Use authorized, sanitized evidence. This procedure does not launch live tasks, c
 - **Plan only:** describe the experiment and checks without initializing it.
 - **Supplied records:** score only those attempts. Identify gaps without replaying tasks, filling missing arms or changing the rubric.
 - **Regression or fixed A/B:** freeze the cases, variants and decision rule. Compare matched attempts without adapting the candidates. For blinded comparisons apply [masking and judging](../compare-approaches/SKILL.md#blinded-evaluation).
-- **Authorized iterative tuning:** use the [Hillclimb loop](../hillclimb/SKILL.md#set-the-target-and-freeze-the-harness). Freeze the baseline, grader, regression limits, budget and stopping rule. Split development and held-out cases before editing. Tune only on development failures. Keep a candidate only if independent held-out gains exceed noise and required checks pass. Otherwise undo only that candidate's edits. Stop at the agreed limit, a plateau or a missing gate. Never feed holdout results back into development.
+- **Authorized iterative tuning:** use the [Hillclimb loop](../hillclimb/SKILL.md#set-the-target-and-freeze-the-harness) for development, then [evaluate the frozen winner](#evaluate-the-frozen-winner). Before editing, separate development cases from the final holdout. Freeze the baseline, grader, regression limits, noise threshold, budget, stopping rule and final comparison protocol. Use only development scores and non-holdout regression checks to select, revert or combine candidates and decide when to stop.
+
+## Evaluate the frozen winner
+
+End development before opening the holdout. Freeze one candidate and its inputs. If none qualifies, stop without using the holdout. Compare that candidate with the frozen baseline once on untouched cases, including all predeclared repetitions and both orders. Do not inspect partial scores to choose more trials.
+
+Recommend adoption only if the gain exceeds noise and all required checks pass. Otherwise report the negative or inconclusive result and restore the baseline for any provisional edits you own. Preserve unrelated work. Do not try a runner-up or resume tuning from the result. A new tuning experiment needs a fresh holdout and its own authorization.
 
 ## Exercise the real entry point
 

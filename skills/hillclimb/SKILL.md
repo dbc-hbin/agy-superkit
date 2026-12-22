@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 The lead owns the metric, experiment and verdict. For one slowdown use [Perf issue](../perf-issue/SKILL.md), for measurement alone the [benchmark checklist](../debugging/references/methodology/benchmark-checklist.md). This procedure does not start a native `/goal` or a watcher.
 
-For LLM workflows, use [Agent evals](../agent-evals/SKILL.md#choose-one-path) to select the evaluation method and score trials. Run the loop below only for authorized iterative work, not a fixed comparison.
+For LLM workflows, use [Agent evals](../agent-evals/SKILL.md#choose-one-path) to select the evaluation method. Run this loop only for authorized iterative work, not a fixed comparison. Keep the final holdout out of the harness, regression gate and iteration log. A kept candidate is provisional until development ends and [the frozen winner is evaluated](../agent-evals/SKILL.md#evaluate-the-frozen-winner).
 
 ## Set the target and freeze the harness
 

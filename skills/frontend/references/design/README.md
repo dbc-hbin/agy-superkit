@@ -15,7 +15,7 @@ Choose a reference for the surface's purpose and the requested visual direction.
 
 The library lives flat in this directory (`references/design/`, max depth 1) and has two conceptual layers, and **most non-trivial tasks load one from each layer**:
 
-- **Layer A — taste skills:** 10 skill references for style, image workflows, and Stitch export, plus the worked Stitch example.
+- **Layer A — taste skills:** 9 skill references for style, image workflows, and Stitch export, plus the worked Stitch example.
 - **Layer B — design systems:** 69 Open Design brand references. Each gives concrete color, type, and component tokens for a named aesthetic.
 
 Read [_INDEX.md](_INDEX.md) before choosing references unless the route is obvious. It lists the design layers, mood shortcuts, and operating references.

@@ -179,6 +179,15 @@ try {
 
   inventory('skills', skills, (entry) => entry.isDirectory() || entry.isSymbolicLink());
   inventory('skills/superstack/references/principles', principles, (entry) => entry.isFile() && entry.name.endsWith('.md'));
+  const design = 'skills/frontend/references/design';
+  const index = readFileSync(join(root, design, '_INDEX.md'), 'utf8');
+  // The first column lists local files as code spans, not Markdown links.
+  const references = ['README.md', '_INDEX.md'];
+  for (const [, row] of visibleLines(index)) {
+    const match = /^\|\s*`([^`/]+\.md)`\s*\|/.exec(row);
+    if (match) references.push(match[1]);
+  }
+  inventory(design, references, (entry) => entry.isFile() && entry.name.endsWith('.md'));
   const catalog = 'skills/superstack/references/pstack-catalog.md';
   checkDecisionTable(catalog, readFileSync(join(root, catalog), 'utf8'));
   for (const name of skills) {

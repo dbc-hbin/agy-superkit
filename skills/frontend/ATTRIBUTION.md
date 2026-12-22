@@ -111,8 +111,10 @@ SOFTWARE.
 
 For the AGY copies of `threejs.csv`, `search.py`, `design_system.py` and
 `preview.py`, see the [pinned source revisions](../../UPSTREAM.md).
-AGY also includes `scripts/core.py`, `data/stacks/swiftui.csv` and
-`data/stacks/nuxt-ui.csv` verbatim from [UI/UX Pro Max `435d25c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/435d25c34b0667df8b62fd31f18866adf9fd948a/src/ui-ux-pro-max).
+AGY imports `scripts/core.py`, `data/stacks/swiftui.csv` and
+`data/stacks/nuxt-ui.csv` from [UI/UX Pro Max `435d25c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/435d25c34b0667df8b62fd31f18866adf9fd948a/src/ui-ux-pro-max).
+The CSV files are unchanged. AGY's `core.py` distinguishes filtered-out results
+from low confidence and shares theme aliases with `design_system.py`.
 
 The build materializes the UI/UX Pro Max search engine, design-system and preview
 scripts, and datasets under `frontend/references/ui-ux-db/`. The manifest maps the

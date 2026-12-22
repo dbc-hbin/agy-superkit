@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Optional
 import sys
 sys.dont_write_bytecode = True
-from core import search, DATA_DIR
+from core import DATA_DIR, normalize_theme_query, search
 from reasoning_contract import apply_decision_rules, parse_decision_rules
 
 # Force UTF-8 for stdout/stderr to handle emojis/box-drawing chars on Windows (cp1252 default)
@@ -753,9 +753,10 @@ class DesignSystemGenerator:
         variance_info = _resolve_dial("variance", variance)
         motion_info = _resolve_dial("motion", motion)
         density_info = _resolve_dial("density", density)
-        light_mode_query = _light_mode_search_query(query)
+        theme_query = normalize_theme_query(query)
+        light_mode_query = _light_mode_search_query(theme_query)
         explicit_light = light_mode_query is not None
-        search_query = light_mode_query if explicit_light else _strip_negated_dark(query)
+        search_query = light_mode_query if explicit_light else _strip_negated_dark(theme_query)
 
         # Step 1: First search product to get category
         product_result = search(search_query, "product", 1)
@@ -765,7 +766,7 @@ class DesignSystemGenerator:
             category = product_results[0].get("Product Type", "General")
 
         # Step 2: Get reasoning rules for this category
-        reasoning = self._apply_reasoning(category, query)
+        reasoning = self._apply_reasoning(category, theme_query)
         style_priority = reasoning.get("style_priority", [])
 
         # DESIGN_VARIANCE dial: bias style retrieval/selection toward
@@ -813,7 +814,7 @@ class DesignSystemGenerator:
         # agrees with it. Ranking colors independently is what let a dark-primary
         # style ship with a light background.
         color_mode = "light" if explicit_light else (
-            reasoning.get("preferred_mode") or _resolve_color_mode(query, best_style)
+            reasoning.get("preferred_mode") or _resolve_color_mode(theme_query, best_style)
         )
         best_color = _select_palette_for_mode(
             color_results, color_mode, category, explicit_light=explicit_light)

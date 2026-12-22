@@ -23,15 +23,17 @@ This is not a replacement of the original import or a runtime sync.
 - `77527f1` retired the local Aside reference. The [Taste Skill 2.6 reference](skills/frontend/references/design/taste-skill.md)
   keeps companion links pinned to [bada7b7](https://github.com/Leonxlnx/taste-skill/tree/bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb).
   For `63278e1`, `scripts/core.py` and `data/stacks/{nuxt-ui,swiftui}.csv`
-  in the UI/UX database come directly from [UI/UX Pro Max `435d25c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/435d25c34b0667df8b62fd31f18866adf9fd948a/src/ui-ux-pro-max).
+  in the UI/UX database come from [UI/UX Pro Max `435d25c`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/435d25c34b0667df8b62fd31f18866adf9fd948a/src/ui-ux-pro-max).
+  Preserve AGY's theme alias handling in `core.py` and `design_system.py`
+  and the `filtered-out` diagnostic for an RTL filter that removes every match.
 
 ## Earlier imports and host boundaries
 
 The [UI/UX database](skills/frontend/references/ui-ux-db/README.md) includes
 the Three.js documentation links from [OMP Superkit `b6fc3c8`](https://github.com/dbc-hbin/omp-superkit/commit/b6fc3c8f096b687e4868a04c136fd9e38e2d6bde)
 and the search, design system and preview fixes from [OMP Superkit `fbc8293c`](https://github.com/dbc-hbin/omp-superkit/commit/fbc8293c0cd56be6329aac4f8d89b23e6a3dea76).
-All four files match [UI/UX Pro Max `221ca2ca`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/221ca2ca90b6df76718e14ba60e00266eefb4fd1/src/ui-ux-pro-max)
-apart from OMP's Python bytecode guards.
+The four files were imported from [UI/UX Pro Max `221ca2ca`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/221ca2ca90b6df76718e14ba60e00266eefb4fd1/src/ui-ux-pro-max)
+with OMP's Python bytecode guards. See the local adaptations above.
 
 Excluded: OMP index.ts, src runtime/request adapters, model-specific prompt
 subtree, prompt-template duplicates, agents/moonshot-task.md, upstream installers

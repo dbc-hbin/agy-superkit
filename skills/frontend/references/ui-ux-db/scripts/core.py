@@ -544,11 +544,22 @@ _SYNONYM_RULES = [
     for variant, canonical in _SORTED_SYNONYMS
     for pattern_str, replacement in [_synonym_rule(variant, canonical)]
 ]
+_THEME_RULES = tuple(
+    (pattern, replacement) for pattern, replacement in _SYNONYM_RULES
+    if replacement in ("light mode", "dark mode")
+)
 
 _SYNONYM_CANDIDATE_RE = re.compile(
     "(?:" + "|".join(_synonym_rule(variant, canonical)[0] for variant, canonical in _SORTED_SYNONYMS) + ")",
     re.IGNORECASE,
 )
+
+
+def normalize_theme_query(query: str) -> str:
+    """Expand theme phrases without rewriting product names or reducing light-mode to light."""
+    for pattern, replacement in _THEME_RULES:
+        query = pattern.sub(replacement, query)
+    return query
 
 
 def _normalize(text):
@@ -759,12 +770,15 @@ def _search_csv_detailed(filepath, search_cols, output_cols, query, max_results,
             row = data[idx]
             results.append({col: row.get(col, "") for col in output_cols if col in row})
 
+    reason = "low-confidence" if abstain else "matched"
+    if ranked_filter is not None and not abstain and not results:
+        reason = "filtered-out"
     diagnostic = {"normalized_query": _normalize(query), "search_query": search_query,
                   "query_rewrites": rewrites, "top_score": top_score,
                   "runner_up_score": runner_up_score, "margin": top_score - runner_up_score,
-                  "token_coverage": coverage, "abstained": abstain,
+                  "token_coverage": coverage, "abstained": not results,
                   "calibration_version": _SEARCH_CALIBRATION_VERSION,
-                  "reason": "low-confidence" if abstain else "matched"}
+                  "reason": reason}
     return results, bm25, diagnostic
 
 
