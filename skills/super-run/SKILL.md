@@ -14,9 +14,10 @@ scheduler or run database. See the [AGY contract](../super/references/agy-contra
 
 ## Select and resume
 
-Read the supplied plan or authoritative inline plan. Reuse an unambiguous plan
-already in context; ask only when a material selection remains. A foreign host
-URI is not a local path. Request its content if the current host cannot read it.
+Use the user's explicit selection, otherwise the unambiguous plan in context.
+Prefer authoritative inline content. Inspect saved plans only as needed.
+A foreign host URI is not a local path. Ask only if an ambiguous selection
+or inaccessible plan content affects execution.
 
 With no plan, perform the necessary [planning](../super-plan/SKILL.md) within
 the existing execution request. Honor the current native approval boundary.
@@ -35,10 +36,10 @@ resume paused work, and an old transcript does not authorize replay.
   actual commands, results and artifacts in existing progress or the final report.
 - Diagnose failures at the responsible boundary. Preserve blocked work and
   finish independent authorized scope; a missing prerequisite is not a pass.
-- Perform requested review and real-consumer checks without a fixed ceremony.
-  Commit, publish, deploy or remove work only within its existing authorization.
+- Run each phase's acceptance checks and any required independent review.
+  Permission to work in a checkout does not authorize discarding it. Commit,
+  push, merge, deploy, contact others or remove work only as authorized.
 
-Finish with the plan identity, outcome, evidence, unresolved gaps and state of
-owned workers/services. Let native AGY own completion and continuation. Historical
-run files may supply evidence for an explicitly resumed task, not a new scheduler
-or permission to revive terminal work.
+Report the plan identity, outcome, artifacts, checks and results, gaps and
+outstanding workers or services. Read historical run files only on explicit
+resume of that run. Preserve them as evidence, not permission to replay work.

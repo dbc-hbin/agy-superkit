@@ -7,6 +7,27 @@ files, and the root MIT license. Skill-local attribution and licenses remain.
 Generated frontend references were copied as materialized selected assets, not
 full upstream repositories. Their adjacent source notices remain authoritative.
 
+## Selective imports after v0.8.5
+
+Compared v0.8.5 with [OMP Superkit main at `b927a69`](https://github.com/dbc-hbin/omp-superkit/tree/b927a69596883724a4f55ec1bc07b72112a201cc).
+The last tagged release in that range is v0.8.10.
+
+- `0cf8f40`: [SUPER](skills/super/SKILL.md), Plan, Run, Graph and Research
+  use AGY for execution. The lead saves read-only workers' handoffs.
+  Checkpoints record the inputs and evidence needed to reuse verified work.
+  Report inspection uses advertised browser and file tools, not OMP Eval.
+- `ed49ad3`: the [TypeScript checker](skills/programming/scripts/typescript/check-no-excuse-rules.ts)
+  and its [catch analysis](skills/programming/scripts/typescript/catch-handling.ts)
+  resolve symbols to distinguish aliases from unrelated or shadowed names.
+- `b927a69` pins [UI/UX Pro Max `5d580c3`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/5d580c32798bb449a667760551e4aeec8c257093/src/ui-ux-pro-max).
+  The [UI/UX database](skills/frontend/references/ui-ux-db/README.md) takes
+  `data/stacks/{react,threejs}.csv` and `scripts/{design_system,search}.py`
+  from that revision. The scripts retain the bytecode guards and theme aliases.
+
+The Open Design changes affect CI, documentation and tests outside the bundled
+assets. OMP model presets, request caching, tool projection and host tests stay
+upstream. AGY supplies the live tool catalog and result contracts.
+
 ## Selective imports through v0.8.5
 
 The target for these changes is [OMP Superkit v0.8.5](https://github.com/dbc-hbin/omp-superkit/tree/4714fd1f8154438e63713085e82366f3ea7ad153).

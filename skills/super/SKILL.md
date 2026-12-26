@@ -28,10 +28,11 @@ loop. An explicit pause remains effective until the user resumes that work.
 - [Moonshot](../moonshot/SKILL.md): delegate the ambitious engineering target to
   a managed OMP lane. Do not execute Moonshot on AGY or an AGY native child.
 
-Specialized workflows are selected by the user's request, not by an incidental
-word in a report or memory. Follow-up corrections retain the existing objective.
-Use [code mode](../code-mode/SKILL.md) for suitable native orchestration and the
-[AGY contract](references/agy-contract.md) for unresolved host questions.
+Plain SUPER selects no specialized workflow. Use only the artifacts the
+requested workflow needs. Follow-up corrections retain the existing objective.
+Give workers a scoped [assignment](references/agy-contract.md#subagent-depth),
+not ownership of the goal. Use [code mode](../code-mode/SKILL.md) for supported
+operations.
 
 ## Completion
 
