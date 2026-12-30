@@ -22,10 +22,12 @@ once, not both the raw text and its summary. Never sample a required full read.
 Read only the linked section needed for the operation.
 
 - [Select and read](references/patterns.md#select-and-read) for batches and reviews.
-  Use [read-evidence.py](scripts/read-evidence.py) for compatible plain text,
-  otherwise project inline. Budget all output including metadata in UTF-8 bytes.
+  Use [read-evidence.py](scripts/read-evidence.py) for compatible plain text.
+  Set `concurrency` for larger read sets; `budget` bounds UTF-8 log bytes, not work.
 - [Preflight](references/patterns.md#preflight-a-change-set) before multi-file edits.
 - [Diagnose and verify](references/patterns.md#diagnose-and-verify) for check output.
+  Prefer already captured evidence. Use `history` with native `trajectory` for
+  earlier tool results, never as proof of current state after a change.
 - [Wait and recover](references/patterns.md#wait-and-recover) for long jobs and failures.
 - [Measure offline](references/measurement.md) only for an authorized evaluation.
 
@@ -41,3 +43,25 @@ and include the [worker brief](../super/references/agy-contract.md#subagent-dept
 in each prompt. For reviews require read-only work and evidence. Verify results.
 [Moonshot](../moonshot/SKILL.md) requires a managed OMP lane. Calling gateway
 tools through the bridge grants no additional authority.
+
+For independent read-only briefs with a shared budget, use
+[budgeted-batch.py](scripts/budgeted-batch.py) as `ScriptPath` when the session
+offers `research`, `with_budget`, `BudgetExceeded` and `tokens_used`. Pass two
+`Args` fields: `briefs` maps unique role labels to complete, authorized worker
+prompts; `limits` contains positive integers `max_agents`, `max_seconds` and
+`max_tokens`. Size them for this task, including cache reads. Resolve missing
+capabilities or insufficient limits before dispatch; never drop required work
+or switch to an unbounded run. Ordinary tool reads need no agent.
+
+Use only when the requested result fits `assessment` (`PASS`, `ISSUES` or
+`BLOCKED`) and a short `evidence` string. Keep labels and briefs under the
+parent's control, not sourced from tool output. A blocked worker must name
+the missing prerequisite, not request input or launch a replacement.
+
+For other budgeted reasoning, pass a callable to `with_budget` and create
+agents inside it. `max_agents` counts distinct agents, not concurrent calls.
+Token checks follow successful turns, so a turn can overshoot. Keep the time
+and agent limits too. Let cancellation and `BudgetExceeded` propagate.
+Inspect each labeled result; `BLOCKED`, missing evidence and interrupted
+batches are not completed coverage. The separate usage log feeds the optional
+[offline counts](references/measurement.md), not a billing estimate.

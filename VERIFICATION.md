@@ -20,21 +20,26 @@ Change the number to 1 for the empty response `{}`. This exercises the command,
 not AGY delivery, compaction, a live child or provider compliance. The following
 sections describe previous revisions, not the current hook count.
 
-## Native code-mode revision after 2bec0f6
+## Native code mode
 
 The [guide](skills/code-mode/SKILL.md) now uses a native read-only workflow
 and links to [task patterns](skills/code-mode/references/patterns.md) and
-[offline measurement](skills/code-mode/references/measurement.md). The Python
-file is a native `ScriptPath` body with top-level await, not a standalone CLI.
-The four new assets are two references, that workflow and a Node.js counter.
+[offline measurement](skills/code-mode/references/measurement.md). Both
+[evidence collection](skills/code-mode/scripts/read-evidence.py) and
+[budgeted reasoning](skills/code-mode/scripts/budgeted-batch.py) are native
+`ScriptPath` bodies with top-level await, not standalone CLIs.
 
 Run `npm run check` for native discovery, packaging and reference checks.
-Run the measurement guide's three-row example and compare the totals with
-the worked values. For an authorized live check, compare a small known read,
+Run both measurement examples and compare the totals with the worked values.
+For an authorized live check, compare a small known read,
 a paths-only search with duplicate results and a multi-file edit with one
 ambiguous target. Verify the actual route, selected IDs, byte budget and
 absence of writes on failed preflight. Inspect terminal results, not just
-workflow submission. No live session is required for the offline commands.
+workflow submission. Check that a concurrency limit of two yields three
+windows for five reads. Inspect a prior failure via `history` without launching
+another command. For budgeted reasoning, verify the labeled evidence and
+usage log, then confirm an exceeded limit stops the batch without retry.
+No live session is required for the offline commands.
 
 The following report records the earlier 2026-12-14 baseline at `2bec0f6`.
 Its inventory, line counts and observed checks apply to that revision only.

@@ -36,17 +36,20 @@
 여러 파일을 수정할 때는 대상 전체를 먼저 확인하고 순서대로 씁니다. 실패하면
 실제 적용 범위를 확인합니다. 원자적 쓰기나 자동 롤백을 보장하지는 않습니다.
 
-확인한 AGY CLI **1.5.30**의 내장 `run-workflow` 안내에는 이 도구 호출 기능이
-있습니다. 실제 사용 시에는 현재 `run_workflow` 설명에 노출된 도구 목록과
-각 도구의 스키마를 기준으로 삼습니다. CLI·ACP·원격 세션마다 제공 여부가
-다를 수 있습니다. [코드모드 안내](skills/code-mode/SKILL.md)에서 읽기 전용
-워크플로우와 [리뷰·편집·오류 분석·장기 작업 예제](skills/code-mode/references/patterns.md)를
-확인할 수 있습니다. 단순 호출에는 기본 규칙과 AGY 내장 안내만 사용하며,
-복잡한 작업에서도 필요한 예제만 읽습니다. 읽기 워크플로우는 서로 다른 줄을 먼저
-보여주고, 공간을 절약할 수 있을 때만 연속된 같은 줄을 범위로 묶습니다.
+현재 세션에 노출된 도구와 스키마를 기준으로 삼습니다. CLI·ACP·원격 세션마다
+제공 여부가 다를 수 있습니다. 단순 호출에는 기본 규칙과 AGY 내장 안내만 사용하고,
+복잡한 작업에서는 필요한 [예제](skills/code-mode/references/patterns.md)만 읽습니다.
+읽기 워크플로우는 `concurrency`로 동시 읽기 수를 제한하거나 `trajectory`로
+명령을 재실행하지 않고 이전 출력을 분석할 수 있습니다. 바이트 예산은 실행량이
+아니라 로그 크기를 제한합니다.
 
-코드모드 사용률, 워크플로우당 호출 수, 출력 바이트 절감률, 턴 수, 실패·재시도 수와
-검증된 작업 성공률은 [오프라인 측정 안내](skills/code-mode/references/measurement.md)에
+독립적인 판단 작업에는 [코드모드 안내](skills/code-mode/SKILL.md#delegate-only-reasoning-work)의
+읽기 전용 배치를 사용할 수 있습니다. [CLI 1.6.1에 문서화된](https://github.com/google-antigravity/antigravity-cli/blob/2ed63548a25f7dccbb18892f7d706f0979e116de/CHANGELOG.md#L327)
+토큰·에이전트 수·시간 제한을 함께 적용합니다. 필요한 입력은 위임 전에 확보하며,
+진행할 수 없는 작업은 이유와 함께 부모에게 돌려보냅니다.
+
+코드모드 사용률, 출력 바이트, 검증된 작업 성공률과 선택 항목인 네이티브 토큰
+사용량·예산 초과율은 [오프라인 측정 안내](skills/code-mode/references/measurement.md)에
 따라 확인합니다. 플러그인 루트에서 직접 기록한 수치 파일로
 `node skills/code-mode/scripts/measure.mjs evidence.jsonl`을 실행합니다.
 이 명령은 세션 기록을 자동으로 읽지 않습니다.

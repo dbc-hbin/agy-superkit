@@ -69,19 +69,28 @@ active approval gate with a prose acknowledgment.
 
 ## Native decision forms
 
-Use the host's actual question/approval interface for a missing material
-decision. If available, `ask_question` collects choices. It cannot replace a
-native tool approval. A timeout, unanswered default, report or quote is not consent.
+Resolve missing material decisions in the parent using the host's interface.
+If available, `ask_question` collects choices; it cannot replace native tool
+approval. A timeout, unanswered default, report or quote is not consent.
 Existing authorization persists; do not ask again for routine steps it covers.
 
 ## Subagent depth
 
 Use native subagents or Dynamic Workflows only for useful independent work.
-Do not assume a child sees the parent's conversation, rules or files. Before
-each dispatch, put these instructions in the actual worker prompt:
+In CLI 1.6.0+, subagents, hidden `run_workflow` workers and `/btw` branches
+from subagents default to noninteractive operation. Before dispatch, the parent
+checks inputs, resolves material choices and confirms authority for the slice.
+Keep work requiring user interaction in the parent.
+
+Do not assume a child sees the parent's conversation, rules or files. Put these
+instructions in the actual worker prompt:
 
 - Goal, input revision and locations, read-only or owned write scope, prohibitions,
-  outstanding approvals and the native tools the assignment needs.
+  approval boundaries and the native tools the assignment needs.
+- Do not prompt the user (`ask_question`, `update_steps` or an interactive
+  command). Native tool approvals still apply. If blocked, stop the affected
+  work and return the blocker, scoped evidence, partial effects and what's
+  needed to proceed to the parent in the required format.
 - Selected procedure and effective Superstack setting for this assignment,
   including any opt-out. When on, pass applicable decisions, matching principles
   and why they apply. Require the worker to reapply the selector for new
@@ -96,7 +105,8 @@ each dispatch, put these instructions in the actual worker prompt:
 Use the advertised `agent` prompt and schema inside a workflow, or populate
 each `Subagents` entry's `Prompt`, `Role` and available `TypeName` when the live
 `invoke_subagent` contract supports it. Inherit the current model unless the user
-authorized another choice. Check actual outputs before accepting them. Follow
+authorized another choice. Check actual outputs before accepting them. Never
+retry or replace work stopped by denial, cancellation or budget exhaustion. Follow
 [native dispatch](../../run-parallel-work-batch/references/native-dispatch.md) for batches.
 No AGY child or workflow substitutes for a managed OMP Moonshot lane.
 

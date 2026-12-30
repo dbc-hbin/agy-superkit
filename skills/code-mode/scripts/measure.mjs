@@ -4,6 +4,8 @@ const counts = [
   'routed', 'direct', 'batches', 'calls', 'rawBytes', 'projectedBytes',
   'turns', 'failures', 'retries',
 ];
+const tokenParts = ['input_tokens', 'output_tokens', 'cache_read_tokens'];
+const countsWithUsage = [...counts, ...tokenParts, 'total_tokens', 'budgetExceeded'];
 
 class EvidenceError extends Error {}
 
@@ -21,9 +23,11 @@ function parseTask(line, number, seen) {
   }
   // JSON.parse overwrites duplicate keys and can round fractions to integers.
   // This flat schema has no colons in strings and uses decimal integer literals.
-  if (!row || typeof row !== 'object' || Array.isArray(row) ||
-      Object.keys(row).length !== counts.length + 2 ||
-      line.split(':').length - 1 !== Object.keys(row).length) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) reject('expected a task object');
+  const hasUsage = Object.hasOwn(row, 'total_tokens');
+  const fields = hasUsage ? countsWithUsage : counts;
+  if (Object.keys(row).length !== fields.length + 2 ||
+      line.split(':').length - 1 !== fields.length + 2) {
     reject('expected exactly the documented fields, once each');
   }
   if (/:\s*(?:-|\d+[.eE])/.test(line)) reject('use unsigned decimal integers for counts and task IDs');
@@ -33,10 +37,22 @@ function parseTask(line, number, seen) {
   if (!['verified', 'failed', 'incomplete'].includes(row.outcome)) {
     reject('expected verified, failed or incomplete outcome');
   }
-  for (const field of counts) {
+  for (const field of fields) {
     const value = row[field];
     if (value !== null && (!Number.isSafeInteger(value) || value < 0)) {
       reject(`${field} must be a nonnegative safe integer or null`);
+    }
+  }
+  if (hasUsage) {
+    if (row.budgetExceeded > 1) reject('budgetExceeded must be 0, 1 or null');
+    const parts = tokenParts.map(field => row[field]);
+    const known = sum(parts.filter(value => value !== null));
+    if (row.batches === 0 && (known > 0 || row.total_tokens > 0 || row.budgetExceeded === 1)) {
+      reject('workflow tokens and budget breaches require a workflow batch');
+    }
+    if (row.total_tokens !== null &&
+        (known > row.total_tokens || (!parts.includes(null) && known !== row.total_tokens))) {
+      reject('total_tokens must include input, output and cache reads');
     }
   }
   const { routed, direct, calls, batches, rawBytes, projectedBytes, failures, retries } = row;
@@ -59,10 +75,9 @@ function parseTask(line, number, seen) {
 }
 
 function sum(values) {
-  if (values.includes(null)) return null;
-  const total = values.reduce((a, b) => a + b, 0);
+  const total = values.reduce((a, b) => b === null ? a : a + b, 0);
   if (!Number.isSafeInteger(total)) throw new EvidenceError('Count total exceeds safe integer range');
-  return total;
+  return values.includes(null) ? null : total;
 }
 
 function compare(row) {
@@ -85,12 +100,18 @@ function summarize(text) {
   if (lines.at(-1) === '') lines.pop();
   if (!lines.length) throw new EvidenceError('Expected at least one task');
   const tasks = lines.map((line, i) => parseTask(line, i + 1, seen));
-  const totals = Object.fromEntries(counts.map(field => [field, sum(tasks.map(row => row[field]))]));
+  const hasUsage = tasks.some(row => Object.hasOwn(row, 'total_tokens'));
+  const fields = hasUsage ? countsWithUsage : counts;
+  const totals = Object.fromEntries(fields.map(field => [field, sum(tasks.map(row => row[field] ?? null))]));
   const verified = tasks.filter(row => row.outcome === 'verified').length;
   return {
     attempts: tasks.length,
     verified,
     successRate: verified / tasks.length,
+    ...(hasUsage && {
+      budgetExceededRate: totals.budgetExceeded === null ? null : totals.budgetExceeded / tasks.length,
+      tokensPerVerifiedSuccess: verified && totals.total_tokens !== null ? totals.total_tokens / verified : null,
+    }),
     totals: compare(totals),
     tasks: tasks.map(compare),
   };

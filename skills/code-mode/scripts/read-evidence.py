@@ -6,6 +6,10 @@ from io import StringIO
 from itertools import zip_longest
 
 
+class InvalidRequest(ValueError):
+    """The requested evidence scope or limit is invalid."""
+
+
 class UnknownSelection(ValueError):
     """The selector returned an ID outside the authorized read set."""
 
@@ -56,10 +60,10 @@ def sample_groups(candidates):
         yield from zip_longest(*(line_runs(items) for items in tier))
 
 
-def project(keys, results, selection, needle, budget):
+def project(sources, report, needle, budget):
     rows = []
     candidates = []
-    for key, result in zip(keys, results, strict=True):
+    for identity, result in sources:
         lines = source_lines(result)
         failures, matches, warnings, context = [], [], [], []
         for n, line in enumerate(lines, 1):
@@ -73,14 +77,14 @@ def project(keys, results, selection, needle, budget):
                 context.append((n, line))
         candidates.append((failures, matches, warnings, context))
         signals = len(failures) + len(matches) + len(warnings)
-        rows.append({"id": key, "bytes": size(result), "lines": len(lines),
+        rows.append({**identity, "bytes": size(result), "lines": len(lines),
                      "signals": signals, "omitted": len(lines), "sample": []})
-    report = {"calls": len(keys) + int(selection is not None),
-              "rawBytes": size(selection or "") + sum(row["bytes"] for row in rows),
-              "results": rows}
+    if report["calls"]:
+        report["rawBytes"] += sum(row["bytes"] for row in rows)
+    report["results"] = rows
     remaining = budget - size(encode(report))
     if remaining < 0:
-        raise IndexTooLarge("Budget cannot hold the source index; request fewer reads")
+        raise IndexTooLarge("Budget cannot hold the source index; request fewer reads or steps")
     repeats = []
     for group in sample_groups(candidates):
         added = False
@@ -128,8 +132,51 @@ async def read_one(spec):
     return await call_tool(spec["tool"], **spec["parameters"])
 
 
-reads = args["reads"]
-selection = await read_one(args["select"]) if "select" in args else None
-keys = select_reads(reads, selection)
-results = await parallel([reads[key] for key in keys], read_one) if keys else []
-log(project(keys, results, selection, args.get("needle"), args["budget"]))
+def positive(value: int, name: str) -> int:
+    if type(value) is not int or value < 1:
+        raise InvalidRequest(f"{name} must be a positive integer")
+    return value
+
+
+budget = positive(args.get("budget"), "budget")
+needle = args.get("needle")
+if needle is not None and not isinstance(needle, str):
+    raise InvalidRequest("needle must be a string")
+
+sources = []
+if "history" in args:
+    if set(args) - {"history", "budget", "needle"}:
+        raise InvalidRequest("history accepts only budget and optional needle")
+    history = args["history"]
+    if not isinstance(history, dict) or set(history) != {"tools", "last"}:
+        raise InvalidRequest("history requires tools and last")
+    tools = history["tools"]
+    if not isinstance(tools, list) or not tools or any(
+        not isinstance(tool, str) or not tool.strip() for tool in tools
+    ):
+        raise InvalidRequest("history.tools must list authorized tool names")
+    last = positive(history["last"], "history.last")
+    for step in await trajectory(tools=tools, last=last):
+        if step.tool not in tools:
+            raise InvalidRequest("Unexpected step outside history.tools")
+        output = step.output
+        sources.append(({"index": step.index, "tool": step.tool, "status": step.status,
+                         "missing": output is None, "possiblyCapped": len(output or "") >= 200_000},
+                        output or ""))
+    report = {"calls": 0, "rawBytes": 0}
+else:
+    if set(args) - {"reads", "budget", "needle", "select", "concurrency"} or not isinstance(
+        args.get("reads"), dict
+    ):
+        raise InvalidRequest("expected a reads map and only documented read options")
+    reads = args["reads"]
+    width = positive(args.get("concurrency", len(reads) or 1), "concurrency")
+    selection = await read_one(args["select"]) if "select" in args else None
+    keys = select_reads(reads, selection)
+    for start in range(0, len(keys), width):
+        window = keys[start:start + width]
+        results = await parallel([reads[key] for key in window], read_one)
+        sources.extend(({"id": key}, text) for key, text in zip(window, results, strict=True))
+    report = {"calls": len(keys) + int(selection is not None), "rawBytes": size(selection or "")}
+
+log(project(sources, report, needle, budget))

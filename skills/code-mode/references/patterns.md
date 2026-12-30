@@ -15,13 +15,22 @@ workflow body with top-level await, not a shell command or Python SDK client.
 | --- | --- |
 | `reads` | A small map from unique source IDs to authorized, independent read specifications. Each spec contains `tool` and `parameters` from the live bridge. |
 | `select` | Optional read-only spec returning **only** complete newline-separated IDs. Omit to run all reads. Empty output selects nothing. Unknown IDs abort before the batch. |
+| `concurrency` | Optional positive integer. Limit the number of selected reads per `parallel` call. Omit for one batch. |
 | `needle` | Optional case-sensitive literal to prioritize alongside diagnostic lines. |
-| `budget` | Positive byte limit for the entire JSON log string, excluding host framing. Choose it for this task and session, not another runtime's MCP limit. |
+| `budget` | Positive integer limit in UTF-8 bytes for the entire JSON log string, excluding host framing. Choose it for this task and session, not another runtime's MCP limit. |
 
 Use Python 3.10 or newer for these scripts (`zip` with `strict=True`). Use
 plain-text reads where the bridge raises errors, not commands
 that encode failure or incomplete results in text. Keep the ID list small enough
 that the index fits. Never use a write, a pending job or a long check as a read.
+
+**Bounded reads.** Keep a few short reads in one batch. When the bridge has
+limited capacity or several results are large, narrow the ranges first. For
+five selected IDs `a` through `e`, `"concurrency": 2` runs `a,b` together,
+then `c,d`, then `e`. Each window finishes before the next starts. Results
+stay in selection order. Invalid limits fail before the selector. A tool error
+or cancellation propagates and stops later windows. The limit bounds simultaneous
+calls, not total bytes retained for sampling. Split large inputs across workflows.
 
 **Search example.** To find which of two modules still use a deprecated import,
 key `reads` by their exact repo-relative paths. Give each the observed read spec
@@ -42,7 +51,7 @@ List skipped files and uncertain matches. A review authorizes no writes.
 
 ### Interpret and retrieve evidence
 
-The script logs one JSON string. `calls` includes the selector, `rawBytes` sums
+The script logs one JSON string. For fresh reads, `calls` includes the selector, `rawBytes` sums
 the native strings and `results` includes each selected ID, bytes, line count,
 count of lines matching the needle or diagnostic pattern, omitted lines and
 samples `[one-based output line, text, clipped]`. Across all sources the script
@@ -115,6 +124,30 @@ and uncertain paths. Never replay the whole batch or revert unrelated changes.
 Preflight is not atomicity. A failed test does not undo edits.
 
 ## Diagnose and verify
+
+To inspect an earlier failure without replaying the command, use the same
+[read script](../scripts/read-evidence.py) if the live workflow exposes
+`trajectory`. Use this mode only when the requested slice of prior tool
+results is authorized and safe to sample. For example, pass these `Args`:
+
+```json
+{"history":{"tools":["run_command"],"last":5},"needle":"ImportError","budget":2048}
+```
+
+Supply a nonempty list of exact tool names and a positive integer `last`.
+Omit `reads`, `select` and `concurrency`. The script calls
+`await trajectory(tools=tools, last=last)` once for steps before this workflow
+started. It uses tool outputs, never inputs, messages or transcript files.
+It makes no new tool calls, so `calls` and `rawBytes` are both zero.
+
+Each result identifies the zero-based step `index`, `tool` and `status`.
+`missing: true` means no output was available, as with `CLEARED`.
+`possiblyCapped: true` marks output at the host's 200,000-character limit.
+The [samples and omissions](#interpret-and-retrieve-evidence) count only
+available text. Neither an empty result set nor a missing match proves success.
+Reduce `last` if the index exceeds the budget. For missing evidence, use an
+authorized result handle if available or report the gap. Never replay a tool
+to restore output. Use fresh, bounded reads when you need the current state.
 
 Run the smallest checks that exercise the changed behavior after the last edit.
 Keep fast checks in the same workflow when they need no intervening decision.

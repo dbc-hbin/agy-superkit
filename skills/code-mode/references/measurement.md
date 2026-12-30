@@ -40,14 +40,16 @@ check. These fields are your observations, not an AGY event schema. Include
 stopped attempts. Do not count planned calls, infer execution from a script,
 or assume every parallel branch ran after an error.
 
-Supply exactly the fields above, once per JSON line. Give each `task` a unique
+Supply each field above once per JSON line. The only optional fields are the
+[five usage fields](#record-native-agent-usage) as a group. Give each `task` a unique
 positive integer. Use the same ID for the matching task in other files.
 Set `outcome` to `verified` only if the deliverable passed the agreed check,
 `failed` for a known failure, or `incomplete` for stopped or unverified work.
 Workflow completion alone does not verify the task. All rows count toward
 `successRate`, the fraction verified.
 
-Use nonnegative safe integers for counts. Enter `null` when evidence is missing
+Use unsigned decimal integers up to 9007199254740991 for counts and task IDs.
+Enter `null` for counts when evidence is missing
 or partial, including truncated output. Use zero only for a known absence.
 An unknown count makes its total and dependent comparisons unknown. Malformed
 rows, duplicate task IDs and inconsistent counts such as more routed operations
@@ -68,15 +70,50 @@ each other. One batch with one call and no direct attempts permits no retries.
 An additional submission or tool attempt allows a retry but does not prove one.
 
 For the [read workflow](../scripts/read-evidence.py), use its `rawBytes` and
-`calls` fields, then count the exact JSON string in the log once for
-`projectedBytes`. Check the actual workflow status before counting the batch
-as complete. For a missing or truncated log, record unknown sizes as `null`.
+`calls` fields. When `calls` is positive, count the exact JSON string in the
+log once for `projectedBytes`. A history-only projection counts as one batch
+but adds no calls, raw bytes or projected bytes to this comparison. Never
+recount the original command. Check terminal status; record unknown sizes
+as `null` if a required log is missing or truncated.
 
 If the bridge or tool is absent, note the gap separately. A permitted direct
 exception adds nothing to either routing count. A denial or cancellation is
 not a capability gap. Stop without switching tools or retrying. Count an
 internal attempt only if you saw it start. If you cannot see the raw lengths,
 use `null` rather than logging private results or running the task again.
+
+## Record native agent usage
+
+For a budgeted workflow, add all five fields below or omit all five. An
+agent-only workflow counts as a batch even when it makes no `call_tool` calls.
+These synthetic attempts include one verified result and one budget breach:
+
+```jsonl
+{"task":1,"outcome":"verified","routed":0,"direct":0,"batches":1,"calls":0,"rawBytes":0,"projectedBytes":0,"turns":2,"failures":0,"retries":0,"input_tokens":80,"output_tokens":10,"cache_read_tokens":30,"total_tokens":120,"budgetExceeded":0}
+{"task":2,"outcome":"failed","routed":0,"direct":0,"batches":1,"calls":0,"rawBytes":0,"projectedBytes":0,"turns":2,"failures":1,"retries":0,"input_tokens":40,"output_tokens":20,"cache_read_tokens":0,"total_tokens":60,"budgetExceeded":1}
+```
+
+The [budgeted batch](../scripts/budgeted-batch.py) logs these five fields
+separately from its findings. Use the final `tokens_used()` counts for each
+workflow. Sum each token field across
+distinct workflows in the attempt. Never add successive snapshots of the same
+counter. `total_tokens` includes `input_tokens`, `output_tokens`, and
+`cache_read_tokens` exactly once. Record `budgetExceeded` as `1` if any workflow
+breached its budget, `0` if you confirmed none did, or `null` if unknown.
+Do not infer a breach from the total. AGY checks the token limit only after
+successful turns. Failed, cancelled, or timed-out agents can report zero even
+when they consumed tokens. These counters measure reported workflow usage,
+not actual spend or the entire parent session.
+
+The example gives `totals.total_tokens` of 180 and `totals.budgetExceeded` of 1.
+`budgetExceededRate` is 1/2 across all attempts. `tokensPerVerifiedSuccess` is
+180 because it divides **all** reported tokens, including failed and incomplete
+attempts, by the number verified. No verified successes means `null`.
+
+Use `null` for each unavailable field. A missing total makes the token ratio
+unknown. A missing flag makes the breach rate unknown. Mixing rows with and
+without usage makes both ratios `null`. Files without usage keep the original
+report format. Compare runs with the same counter coverage and budget policy.
 
 ## Compare equivalent work
 

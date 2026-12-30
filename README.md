@@ -36,17 +36,20 @@ matches, read independent ranges in parallel and log bounded evidence instead
 of entire files. Check the full edit set before writing in order. Reconcile
 partial changes on failure. The plugin does not promise atomic writes or rollback.
 
-AGY CLI **1.5.30** includes this tool bridge in its built-in `run-workflow`
-instructions. Use the current workflow description's advertised tools and their
-schemas: availability can differ between CLI, ACP and remote sessions. The
-[code-mode guide](skills/code-mode/SKILL.md) links to a native read workflow
-and [patterns for review, edits, diagnostics and long jobs](skills/code-mode/references/patterns.md).
-Simple calls need only the rule and AGY's built-in instructions. Larger tasks
-load the relevant pattern on demand. The read workflow prioritizes distinct
-samples and groups consecutive repeats when that saves space.
+Use the tools and schemas advertised in this session: CLI, ACP and remote
+capabilities can differ. Simple calls need only the rule and AGY's built-in
+instructions. For larger tasks, load the relevant [pattern](skills/code-mode/references/patterns.md).
+The read workflow can limit parallel reads with `concurrency` or use
+`trajectory` to inspect prior tool output without rerunning the command.
+Its byte budget limits the log, not execution.
 
-To measure routing, calls per workflow, output bytes, turns, failures, retries
-and verified outcomes, follow the [offline measurement guide](skills/code-mode/references/measurement.md).
+For independent reasoning, the [code-mode guide](skills/code-mode/SKILL.md#delegate-only-reasoning-work)
+offers a read-only batch with native token, agent and time limits
+[documented in CLI 1.6.1](https://github.com/google-antigravity/antigravity-cli/blob/2ed63548a25f7dccbb18892f7d706f0979e116de/CHANGELOG.md#L327).
+Resolve required inputs before dispatch; blocked workers return gaps to the parent.
+
+To measure routing, bytes, verified outcomes and optional native token and
+budget data, follow the [offline measurement guide](skills/code-mode/references/measurement.md).
 Run `node skills/code-mode/scripts/measure.mjs evidence.jsonl` from the plugin
 root with your own counts. The command does not read session history.
 
