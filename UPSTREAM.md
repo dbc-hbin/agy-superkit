@@ -15,9 +15,11 @@ Compared `b927a69` with [OMP Superkit v0.9.0](https://github.com/dbc-hbin/omp-su
   `data/products.csv` and the search changes in `scripts/core.py` from
   [UI/UX Pro Max `c5bf3c9`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6/src/ui-ux-pro-max).
   Keep AGY's theme aliases, `filtered-out` diagnostic and bytecode guards.
+  AGY also normalizes separators in pharmacy and health care queries.
 - `85f18e7` and `37123e8`: [Research](skills/super-research/SKILL.md) shares
   one atomic JSON writer for outcome manifests, receipts and extracts.
-  Only Windows file replacement retries temporary locks.
+  Only Windows file replacement retries temporary locks. AGY reports failed
+  temporary file cleanup even when the requested outcome already exists.
 - `c6aeaa5` and `d4ed10d`: [SUPER](skills/super/SKILL.md) checks the intended
   goal on explicit resume and avoids unnecessary interruptions. The
   [AGY contract](skills/super/references/agy-contract.md#continuation-and-evidence)

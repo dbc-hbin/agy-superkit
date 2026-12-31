@@ -47,9 +47,11 @@ brief, not the gateway's model preset. OMP chooses the methods within those limi
 - For performance and reduction, default to **Standard**: up to two approaches
   within the current design and one structural alternative, for at most two
   rounds. Freeze the workload, checks and resource limits before comparing
-  independent approaches. **Light** compares one of each in one round. Use
-  **Solo** for one attempt when only one approach is viable or a fair comparison
-  is impossible. Reserve **Heavy** for explicit requests: up to two of each for
+  independent approaches. Use **Solo** for one attempt when only one approach
+  is viable or a fair comparison is impossible. Otherwise, use **Light** when
+  the user requests a lower-cost run or when only one orthodox and one
+  structural hypothesis are worth comparing. Compare one of each in one round.
+  Reserve **Heavy** for explicit requests: up to two of each for
   at most three rounds. Never fill a quota with duplicate ideas.
 - For bug history and invariant audits, use **Solo** per independent scope.
   Split by history, path or invariant rather than competing on the same problem.

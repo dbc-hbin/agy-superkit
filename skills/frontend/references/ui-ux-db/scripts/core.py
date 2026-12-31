@@ -278,6 +278,7 @@ _SYNONYMS = {
     "ux/ui": "ux ui",
     "drug store": "drug store pharmacy",
     "medical store": "medical store pharmacy",
+    "health care": "healthcare",
     # Arabic & MENA bilingual domain/style/product synonyms
     "تداول": "trading crypto fintech",
     "مالية": "fintech finance banking",
@@ -540,7 +541,11 @@ def _synonym_rule(variant, canonical):
             left = r"(?:(?<!供)|(?<=提供))"
         pattern_str = f"{left}{re.escape(variant)}{right}"
         return pattern_str, f" {canonical} "
-    return r"(?<!\w)" + re.escape(variant) + r"(?!\w)", canonical
+    if variant in ("drug store", "medical store", "health care"):
+        pattern_str = r"(?:\s+|-)".join(map(re.escape, variant.split()))
+    else:
+        pattern_str = re.escape(variant)
+    return r"(?<!\w)" + pattern_str + r"(?!\w)", canonical
 
 
 _SORTED_SYNONYMS = sorted(_SYNONYMS.items(), key=lambda item: len(item[0]), reverse=True)

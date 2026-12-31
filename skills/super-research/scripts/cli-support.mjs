@@ -128,7 +128,10 @@ export function writeJsonAtomic(path, value, { createOnly = false, indent = 2 } 
 		try {
 			rmSync(temp, { force: true })
 		} catch (cleanupError) {
-			error.message += `; temporary file cleanup failed: ${cleanupError.message}`
+			// Only a clean EEXIST can resume an existing outcome.
+			const failure = new CliError(`${error.message}; temporary file cleanup failed: ${cleanupError.message}`)
+			failure.cause = new AggregateError([error, cleanupError])
+			throw failure
 		}
 		throw error
 	}
