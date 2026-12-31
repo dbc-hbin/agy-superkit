@@ -38,8 +38,21 @@ target. Combine modes only on request. Ask OMP to use its native Moonshot skill:
 | Invariant audit | State each assumption and scope. Mark it **Proved** with an argument and source, **Falsified** with a reproducer or **Unverified** with the missing evidence. |
 
 Pin the workspace, owned paths, preserved behavior, baseline or first check,
-refuted options, budget and acceptance criteria. Leave the method open. Require
-a staged plan before sweeping cuts or rewrites. Delegation adds no permissions.
+refuted options, budget and acceptance criteria. Require a staged plan before
+sweeping cuts or rewrites. Delegation adds no permissions.
+
+Honor the user's strategy and tighter limits. Put the search strategy in the
+brief, not the gateway's model preset. OMP chooses the methods within those limits.
+
+- For performance and reduction, default to **Standard**: up to two approaches
+  within the current design and one structural alternative, for at most two
+  rounds. Freeze the workload, checks and resource limits before comparing
+  independent approaches. **Light** compares one of each in one round. Use
+  **Solo** for one attempt when only one approach is viable or a fair comparison
+  is impossible. Reserve **Heavy** for explicit requests: up to two of each for
+  at most three rounds. Never fill a quota with duplicate ideas.
+- For bug history and invariant audits, use **Solo** per independent scope.
+  Split by history, path or invariant rather than competing on the same problem.
 
 ## Delegate once
 
@@ -54,26 +67,32 @@ uncertain delivery and let progress reach HEAD without polling or replay.
 1. **Verify the gain.** Require OMP to rerun the decisive check at the real
    entry point. HEAD inspects the artifact, command and observed result and
    repeats an authorized acceptance check when available. Flag unverified claims.
-2. **Raise the next objective.** Compare the best verified result with the
+2. **Compare alternatives.** For competing approaches, have OMP compare the baseline
+   and candidates on the same checks. Include measured changes, correctness,
+   resource use and verdicts. Reject constraint violations. Ask which mechanisms
+   can transfer even from rejected candidates. Treat unisolated gains as hypotheses.
+   If OMP combines approaches, recheck the combination against both the chosen
+   base and the original baseline. Never add gains together.
+3. **Measure the gap.** Compare the best verified result with the
    original target. Ask what prevents a larger gain. A limit on one component
    is not a limit on the whole system. Require **Next ambition**: a stretch
    target justified by evidence, the strongest remaining approach, a check that
    could refute it and any extra permission needed. For audits, challenge the
    weakest premise. For `none`, require the alternatives ruled out.
-3. **Push past partial wins.** OMP tests the strongest remaining candidate with
-   the original target, updated baseline and rejected approaches. Do not settle
-   for a safe gain, an attempt count or an unsupported claim of impossibility.
-   HEAD challenges `none` against the evidence. A new assignment or clarification
-   requires an authorized original source ID under the same lane contract.
+4. **Respect the search limit.** Within the remaining rounds and budget, have
+   OMP test the strongest viable alternative. Retire approaches that reach a
+   demonstrated ceiling or repeatedly yield only measurement noise. A partial
+   gain does not meet the target. A retry does not reset the round limit.
+   A new assignment or clarification requires an authorized original source ID
+   under the same lane contract.
 
 Example challenge for a 10× target: "800 ms to 400 ms is 2×. The goal is still
 80 ms. What could remove the remaining 320 ms? Test the strongest alternative
 on the same workload and show that the outputs still match."
 
-Stop at the agreed goal unless the user requested further optimization. If no
-worthwhile candidate remains, report what ruled the others out. Pause at scope,
-permission or budget limits. A report, status question or pause never authorizes
-more work.
+Stop on verified success, cancellation, a blocker, exhausted options or the
+agreed limits. Report why the search stopped and what remains unchecked.
+A report, status question or pause never authorizes more work.
 
 ## Report
 

@@ -25,11 +25,13 @@ Conceptual argument shape (replace every placeholder with observed values):
   "preset": "<discovered authorized OMP preset>",
   "modelReason": "<why this native selection fits the request>",
   "kickoff": "<brief user-facing statement of the delegated objective>",
-  "brief": "Read native skill://moonshot. Mode: <mode>. Target: <literal user bar>. Scope: <owned paths or history>. Baseline: <verified result or first check>. Preserve: <contracts>. Limits: <permissions and budget>. Ruled out: <options and evidence>. Verify each result at the real entry point. Keep the full target, update the gap and test the strongest remaining approach within this assignment. Stop at the agreed goal, exhausted options or limits. Return the four Moonshot sections plus Next ambition: evidence-backed stretch target, best candidate, decisive check and permissions, or none with reasons.",
+  "brief": "Read native skill://moonshot. Mode: <mode>. Target: <literal user bar>. Scope: <owned paths or history>. Baseline: <verified result or first check>. Preserve: <contracts>. Search: <strategy and round cap>. Limits: <permissions and budget>. Ruled out: <options and evidence>. Verify at the real entry point. For competing approaches, compare each round on the same workload and checks. Identify transferable mechanisms and recheck any combination against its base and the original baseline. Stop on verified success, cancellation, a blocker, exhausted options or limits. Return the four Moonshot sections with the remaining gap and stop reason, plus Next ambition: evidence-backed stretch target, best candidate, decisive check and permissions, or none with reasons.",
   "acceptance": ["<observable original completion criterion>"]
 }
 ~~~
 
+Use the [mode and search strategy](../SKILL.md#brief-omp-on-the-selected-mode)
+in the brief. Never pass a search strategy as the gateway's `preset`.
 If selecting a model instead, omit preset and supply model with the discovered
 provider and id. Do not invent a model alias or force an AGY model onto OMP.
 Omit workflow: Moonshot is not a supported Superagent workflow enum.

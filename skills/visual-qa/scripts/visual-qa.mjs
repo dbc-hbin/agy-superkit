@@ -346,27 +346,8 @@ function inRanges(codePoint, ranges) {
   return false;
 }
 function charWidth(codePoint) {
-  if (codePoint === 0)
-    return 0;
-  if (codePoint < 32)
-    return 0;
-  if (codePoint >= 127 && codePoint <= 159)
-    return 0;
-  if (inRanges(codePoint, ZERO_WIDTH_RANGES))
-    return 0;
-  if (inRanges(codePoint, WIDE_RANGES))
-    return 2;
-  return 1;
-}
-function stringWidth(text) {
-  let total = 0;
-  for (const char of text) {
-    const codePoint = char.codePointAt(0);
-    if (codePoint === undefined)
-      continue;
-    total += charWidth(codePoint);
-  }
-  return total;
+  if (codePoint < 32 || (codePoint >= 127 && codePoint <= 159) || inRanges(codePoint, ZERO_WIDTH_RANGES)) return 0;
+  return inRanges(codePoint, WIDE_RANGES) ? 2 : 1;
 }
 
 // packages/shared-skills/skills/visual-qa/scripts/tui-grid.ts
@@ -378,29 +359,6 @@ function splitLines(text) {
   if (lines.length > 1 && lines[lines.length - 1] === "")
     lines.pop();
   return lines;
-}
-function isFrameLine(plain) {
-  for (const char of plain) {
-    const codePoint = char.codePointAt(0);
-    if (codePoint !== undefined && codePoint >= BOX_DRAWING_START && codePoint <= BOX_DRAWING_END) {
-      return true;
-    }
-  }
-  return false;
-}
-function wideStartColumns(plain) {
-  const columns = [];
-  let column = 0;
-  for (const char of plain) {
-    const codePoint = char.codePointAt(0);
-    if (codePoint === undefined)
-      continue;
-    const width = charWidth(codePoint);
-    if (width === 2)
-      columns.push(column);
-    column += width;
-  }
-  return columns;
 }
 function summarize(lineCount, maxWidth, expectedColumns, overflowCount, borderMisaligned, containsAnsi) {
   const parts = [`${lineCount} line(s)`, `max width ${maxWidth}/${expectedColumns}`];
@@ -419,17 +377,19 @@ function checkTui(text, expectedColumns) {
   const wideColumns = new Set;
   const frameWidths = new Set;
   for (let index = 0;index < lines.length; index++) {
-    const plain = stripAnsi(lines[index] ?? "");
-    const width = stringWidth(plain);
+    let width = 0;
+    let frame = false;
+    for (const char of stripAnsi(lines[index])) {
+      const point = char.codePointAt(0);
+      if (point >= BOX_DRAWING_START && point <= BOX_DRAWING_END) frame = true;
+      const columns = charWidth(point);
+      if (columns === 2 && wideColumns.size < MAX_WIDE_COLUMNS) wideColumns.add(width);
+      width += columns;
+    }
+    if (frame) frameWidths.add(width);
     lineWidths.push(width);
     if (expectedColumns > 0 && width > expectedColumns) {
       overflowLines.push({ line: index + 1, width });
-    }
-    if (isFrameLine(plain))
-      frameWidths.add(width);
-    for (const column of wideStartColumns(plain)) {
-      if (wideColumns.size < MAX_WIDE_COLUMNS)
-        wideColumns.add(column);
     }
   }
   const maxWidth = lineWidths.reduce((max, width) => width > max ? width : max, 0);

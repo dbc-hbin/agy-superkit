@@ -14,7 +14,7 @@
  */
 
 import { lstatSync, readdirSync, readFileSync, statSync } from "node:fs"
-import { basename, extname, join } from "node:path"
+import { basename, join } from "node:path"
 import process from "node:process"
 
 import {
@@ -49,12 +49,6 @@ const TEST_FILE_PATTERNS: readonly RegExp[] = [
 
 const OPT_OUT = /test-junk-ok:[ \t]*([a-z-]+)[ \t]+\S/
 
-function isTestFile(file: string): boolean {
-  if (!TEST_FILE_PATTERNS.some((pattern) => pattern.test(file))) return false
-  // Rust unit tests live inside source files; only files declaring a test module count.
-  return extname(file) !== ".rs" || /#\[cfg\(test\)\]|#\[test\]/.test(readFileSync(file, "utf8"))
-}
-
 function* walk(root: string): Generator<string> {
   if (statSync(root).isFile()) {
     yield root
@@ -75,9 +69,13 @@ function optedOut(line: string, rule: RuleId): boolean {
 }
 
 function scanFile(file: string): readonly Finding[] {
+  if (!TEST_FILE_PATTERNS.some(pattern => pattern.test(file))) return []
   const language = languageOf(file)
   if (language === undefined) return []
-  const lines = readFileSync(file, "utf8").split("\n")
+  const text = readFileSync(file, "utf8")
+  // Rust unit tests live inside source files; only files declaring tests count.
+  if (language === "rust" && !/#\[cfg\(test\)\]|#\[test\]/.test(text)) return []
+  const lines = text.split("\n")
   const readVariables = collectReadVariables(lines, language)
   const findings: Finding[] = []
   const report = (line: number, rule: RuleId, message: string): void => {
@@ -109,14 +107,6 @@ function gitFiles(paths: readonly string[]): readonly string[] | undefined {
     .filter(path => path !== "" && lstatSync(path, { throwIfNoEntry: false })?.isFile())
 }
 
-function scan(files: Iterable<string>): readonly Finding[] {
-  const findings: Finding[] = []
-  for (const file of files) {
-    if (isTestFile(file)) findings.push(...scanFile(file))
-  }
-  return findings
-}
-
 function main(argv: readonly string[]): number {
   const json = argv.includes("--json")
   const fromGit = argv.includes("--git-files")
@@ -135,7 +125,7 @@ function main(argv: readonly string[]): number {
   }
   const files = fromGit ? gitFiles(paths) : paths.flatMap(path => [...walk(path)])
   if (files === undefined) return 2
-  const findings = scan(files)
+  const findings = files.flatMap(scanFile)
   if (json) {
     console.log(JSON.stringify({ findings, rules: RULE_IDS }, null, 2))
   } else {

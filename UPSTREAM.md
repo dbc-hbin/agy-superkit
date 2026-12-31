@@ -7,6 +7,29 @@ files, and the root MIT license. Skill-local attribution and licenses remain.
 Generated frontend references were copied as materialized selected assets, not
 full upstream repositories. Their adjacent source notices remain authoritative.
 
+## Selective imports through v0.9.0
+
+Compared `b927a69` with [OMP Superkit v0.9.0](https://github.com/dbc-hbin/omp-superkit/tree/2888a4bd475a612a96f4800373fffb9ccedea680).
+
+- The [UI/UX database](skills/frontend/references/ui-ux-db/README.md) takes
+  `data/products.csv` and the search changes in `scripts/core.py` from
+  [UI/UX Pro Max `c5bf3c9`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6/src/ui-ux-pro-max).
+  Keep AGY's theme aliases, `filtered-out` diagnostic and bytecode guards.
+- `85f18e7` and `37123e8`: [Research](skills/super-research/SKILL.md) shares
+  one atomic JSON writer for outcome manifests, receipts and extracts.
+  Only Windows file replacement retries temporary locks.
+- `ddf0129`: [Agent evals](skills/agent-evals/SKILL.md) groups first failures,
+  and [architecture discovery](skills/design-code-architecture/SKILL.md)
+  starts with frequent changes when the user names no target.
+- `af835cf`: [Moonshot](skills/moonshot/SKILL.md) passes search limits and
+  comparison criteria to a managed OMP lane. OMP owns the experiments.
+- `789c2ea`: [Programming](skills/programming/SKILL.md) reduces Python AST
+  walks, Rust shell substitutions and duplicate Rust test reads.
+  [Visual QA](skills/visual-qa/SKILL.md) analyzes terminal frames in one pass.
+
+AGY retains native command routing, code mode and goal control. OMP's updater,
+provider history projection, model prompts and agent definitions stay upstream.
+
 ## Selective imports after v0.8.5
 
 Compared v0.8.5 with [OMP Superkit main at `b927a69`](https://github.com/dbc-hbin/omp-superkit/tree/b927a69596883724a4f55ec1bc07b72112a201cc).

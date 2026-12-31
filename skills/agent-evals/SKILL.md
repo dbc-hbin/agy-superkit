@@ -37,4 +37,6 @@ For prompt reduction, minimize measured input tokens or cost while guarding comp
 - **Outcome:** check the final answer, actual effects and artifacts independently. Distinguish pass, partial, fail, no output and execution error. Flag forbidden effects. Progress or a successful tool exit alone is not completion.
 - **Diagnosis:** label direct replays separately. Never replace a first miss, drop a timeout or count an infrastructure fault as an answer.
 
+When asked to find new failure patterns in supplied runs, note the first observable failure in each failed run without sensitive details. Define categories only after collecting those observations. Group similar failures and prioritize them by frequency and impact. Keep this analysis separate from the original scores.
+
 Report first-attempt route, command, outcome and joint counts with denominators, negatives, omissions, per-case differences, observed model, token usage, elapsed spread and evidence locations. Mark unknowns and untested effects. Keep only authorized, sanitized development evidence by ID outside the candidate workspace. Never retain held-out transcripts, private reasoning or secrets.
