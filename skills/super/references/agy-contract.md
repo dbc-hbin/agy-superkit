@@ -126,6 +126,17 @@ For each checkpoint, record the criterion, input identity, observed result and
 evidence location. Reuse the workflow's verifier. When inputs change, repeat
 only the checks that depend on them.
 
+Count new relevant evidence, changed task inputs, verified steps, observed
+effects even on partial failure, and newly settled task-owned jobs as progress.
+Repeated results, stale deliveries, rewording and a new tool call alone do not
+count. Reconcile partial effects before deciding what remains.
+
+If only pending work remains, wait for native delivery. If active work stalls,
+try a different approach once on the next authorized unfinished step. Respect
+user order and dependencies. Never replay an applied or uncertain effect or
+retry a denied action. Without new progress, report what you observed and
+what must change. Do not loop or claim completion.
+
 Before the final response, reconcile pending user input, required deliveries
 and the current task's open checklist against the latest authorized scope.
 Compare each requested outcome to artifacts, terminal results and checks on

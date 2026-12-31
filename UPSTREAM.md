@@ -18,6 +18,11 @@ Compared `b927a69` with [OMP Superkit v0.9.0](https://github.com/dbc-hbin/omp-su
 - `85f18e7` and `37123e8`: [Research](skills/super-research/SKILL.md) shares
   one atomic JSON writer for outcome manifests, receipts and extracts.
   Only Windows file replacement retries temporary locks.
+- `c6aeaa5` and `d4ed10d`: [SUPER](skills/super/SKILL.md) checks the intended
+  goal on explicit resume and avoids unnecessary interruptions. The
+  [AGY contract](skills/super/references/agy-contract.md#continuation-and-evidence)
+  distinguishes new evidence from repeated results and limits recovery.
+  AGY owns the actual transitions. No OMP commands or session hooks are added.
 - `ddf0129`: [Agent evals](skills/agent-evals/SKILL.md) groups first failures,
   and [architecture discovery](skills/design-code-architecture/SKILL.md)
   starts with frequent changes when the user names no target.

@@ -12,11 +12,27 @@ Use the original request, scope and evidence as the work contract. Reading or
 quoting this skill does not start a goal. Continue authorized work through its
 actual completion; a completed slice is a progress update, not the whole result.
 
-AGY owns tools, permissions, model choice, child conversations and continuation.
-Use its reported active goal when one exists. A skill invocation does not prove
-that a native goal was created; use the advertised native goal interface only
-when requested and available. Never maintain a second execution ledger or wake
-loop. An explicit pause remains effective until the user resumes that work.
+AGY owns goals, tools, permissions, model choice, child conversations and
+continuation. A skill invocation alone does not create or resume a native goal.
+Use native goal controls only when requested and available. Never maintain a
+second execution ledger or wake loop.
+
+## Resume the intended work
+
+Check the current request against the session's reported goal and objective,
+including its ID when available. Reuse a matching active goal. Never replace a
+paused or budget-limited goal to get around the stop.
+
+- Selecting SUPER alone does not lift a pause. Tell the user which work is
+  paused and how to request its resumption. A status check, correction, session
+  reload or worker result is not a resume request.
+- On explicit resume, use only the advertised native control for the matching
+  paused goal. Confirm that the same goal is active before acting. If the goal
+  differs, the control is unavailable or the transition fails, report that
+  limitation without starting substitute work.
+- A paused workflow without a native goal still needs an explicit resume
+  request. Reconcile its checkpoint with current inputs and results. Continue
+  at the first unfinished step. Never reopen cancelled or completed work.
 
 ## Select the deliverable
 
@@ -33,6 +49,18 @@ requested workflow needs. Follow-up corrections retain the existing objective.
 Give workers a scoped [assignment](references/agy-contract.md#subagent-depth),
 not ownership of the goal. Use [code mode](../code-mode/SKILL.md) for supported
 operations.
+
+## Keep active work moving
+
+Honor explicit stops immediately. A correction, partial failure or pending job
+does not justify pausing the whole goal. Use reversible defaults within scope.
+Follow the [progress and recovery rules](references/agy-contract.md#continuation-and-evidence)
+and continue independent work where order and permissions allow.
+
+Respect required approvals and questions the user requested. Otherwise, ask
+only if a missing prerequisite blocks all remaining authorized work and the
+answer would resolve it. If the user cannot resolve the blocker by answering,
+report what must change. Never ask for permission to pause or retry a refused action.
 
 ## Completion
 
